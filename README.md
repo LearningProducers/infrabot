@@ -3,7 +3,7 @@
 infrabot is a single-file HTML console for outreach, built so your AI agent
 does the researching and drafting and you do the sending. It runs on your
 machine: one HTML file, one small Python server, no build step, no
-dependencies beyond Python 3 and a browser. This README describes v0.23.1.
+dependencies beyond Python 3 and a browser. This README describes v0.23.2.
 
 ## What it does
 
@@ -424,6 +424,11 @@ Every check in `tests/` runs standalone from the repo root against the real
   is locked while one is shown and restored when it hides, so the page
   behind can neither show through nor move under it. Small modals keep
   their translucent backdrop.
+- **v0.23.2.** The send date: a comm marked sent through the form, the
+  card's DONE or its revive records the send, a status history entry and
+  a send date on the home day. The went-quiet sweep moves only a comm
+  with a send on record, and the launch toast names any sent comm without
+  one. A draft is never moved to went quiet.
 
 ## Licenses
 

@@ -2,7 +2,7 @@
 <!--
 ╔══════════════════════════════════════════════════════════════════════════════╗
 ║  INFRABOT — FILE MAP                                                       ║
-║  v0.23.1 (THE WIDE BACKDROP) 26-11-04                                        ║
+║  v0.23.2 (THE SEND DATE) 26-12-03                                            ║
 ╠══════════════════════════════════════════════════════════════════════════════╣
 ║                                                                              ║
 ║  Single-file static HTML. Section line ranges below act as a TOC             ║
@@ -11,81 +11,81 @@
 ║  rewrites them; a stale range or a missing anchor fails the check).          ║
 ║                                                                              ║
 ║  ── HEAD ────────────────────────────────────────────────────────────        ║
-║  L     1–  498  DOCTYPE, FILE MAP comment, <html><head>, meta, title         ║
+║  L     1–  504  DOCTYPE, FILE MAP comment, <html><head>, meta, title         ║
 ║                                                                              ║
 ║  ── CSS ─────────────────────────────────────────────────────────────        ║
-║  L   500–  526  :root, CSS variables, fonts, reset, body                     ║
-║  L   527–  584  SHELL — app shell, header, top bar, tabs, main               ║
-║  L   585–  627  *** v3.3 MAP — 1800x900, hover-magnify, city popup           ║
-║  L   628–  645  CLOCKS — live clock grid                                     ║
-║  L   646–  739  CARDS — contact card, comm card, status pills                ║
-║  L   740–  766  TRIAGE BAR (v3.0) — DRAFTS/PIPELINE/ARCHIVE/REPORTS          ║
-║  L   767–  776  REPORTS PANEL (v3.0) — monthly accordion                     ║
-║  L   777–  782  EMPTY: state placeholder                                     ║
-║  L   783–  806  MODAL — bg, box, header, footer                              ║
-║  L   807–  822  DRAWER — settings drawer + backdrop                          ║
-║  L   823–  828  COUNCIL: stream items (legacy reused)                        ║
-║  L   829–  835  TOAST: notification                                          ║
-║  L   836–  911  STATS: grid + profile block                                  ║
-║  L   912–  934  CREW BLOCK — Groq key row, council slots                     ║
-║  L   935–  956  INLINE COUNCIL SURFACE — ctx strip, resp grid                ║
-║  L   957–  962  Per-response copy button (v1.2)                              ║
-║  L   963–  982  MEMORY INSPECTOR (v1.3)                                      ║
-║  L   983–  989  v1.4: Foundation context source blocks                       ║
-║  L   990– 1074  FULLSCREEN OVERLAY for response boxes                        ║
-║  L  1075– 1101  INSIGHT VAULT                                                ║
+║  L   506–  532  :root, CSS variables, fonts, reset, body                     ║
+║  L   533–  590  SHELL — app shell, header, top bar, tabs, main               ║
+║  L   591–  633  *** v3.3 MAP — 1800x900, hover-magnify, city popup           ║
+║  L   634–  651  CLOCKS — live clock grid                                     ║
+║  L   652–  745  CARDS — contact card, comm card, status pills                ║
+║  L   746–  772  TRIAGE BAR (v3.0) — DRAFTS/PIPELINE/ARCHIVE/REPORTS          ║
+║  L   773–  782  REPORTS PANEL (v3.0) — monthly accordion                     ║
+║  L   783–  788  EMPTY: state placeholder                                     ║
+║  L   789–  812  MODAL — bg, box, header, footer                              ║
+║  L   813–  828  DRAWER — settings drawer + backdrop                          ║
+║  L   829–  834  COUNCIL: stream items (legacy reused)                        ║
+║  L   835–  841  TOAST: notification                                          ║
+║  L   842–  917  STATS: grid + profile block                                  ║
+║  L   918–  940  CREW BLOCK — Groq key row, council slots                     ║
+║  L   941–  962  INLINE COUNCIL SURFACE — ctx strip, resp grid                ║
+║  L   963–  968  Per-response copy button (v1.2)                              ║
+║  L   969–  988  MEMORY INSPECTOR (v1.3)                                      ║
+║  L   989–  995  v1.4: Foundation context source blocks                       ║
+║  L   996– 1080  FULLSCREEN OVERLAY for response boxes                        ║
+║  L  1081– 1107  INSIGHT VAULT                                                ║
 ║                                                                              ║
 ║  ── HTML BODY ───────────────────────────────────────────────────────        ║
-║  L  1106– 1124  APP: shell — header, brand, top clock, settings              ║
-║  L  1125– 1132  TABS: nav — OVERVIEW/NETWORK/COMMS/VAULT                     ║
-║  L  1133– 1171  TAB-OVERVIEW — map, clocks, by month, today, profile         ║
-║  L  1172– 1181  TAB-NETWORK — contacts list                                  ║
-║  L  1182– 1275  TAB-COMMS — crew block (Groq) + comms list                   ║
-║  L  1276– 1290  TAB-VAULT — insights                                         ║
-║  L  1291– 1420  MODAL-CONTACT — add/edit contact                             ║
-║  L  1421– 1461  MODAL-COMM — add/edit communication                          ║
-║  L  1462– 1483  MODAL-PROFILE — edit your profile                            ║
-║  L  1484– 1498  MODAL-CLOCK — add world clock                                ║
-║  L  1499– 1514  MODAL-INSIGHT — add/edit insight                             ║
-║  L  1515– 1548  DRAWER — profile, data, version footer                       ║
-║  L  1549– 1568  FS-OVERLAY — fullscreen response viewer                      ║
-║  L  1569– 1580  MODAL-MEM — memory inspector                                 ║
-║  L  1581– 1587  *** MODAL-CITY (v3.3) — city pin popup ***                   ║
-║  L  1588– 1589  TOAST: container                                             ║
+║  L  1112– 1130  APP: shell — header, brand, top clock, settings              ║
+║  L  1131– 1138  TABS: nav — OVERVIEW/NETWORK/COMMS/VAULT                     ║
+║  L  1139– 1177  TAB-OVERVIEW — map, clocks, by month, today, profile         ║
+║  L  1178– 1187  TAB-NETWORK — contacts list                                  ║
+║  L  1188– 1281  TAB-COMMS — crew block (Groq) + comms list                   ║
+║  L  1282– 1296  TAB-VAULT — insights                                         ║
+║  L  1297– 1426  MODAL-CONTACT — add/edit contact                             ║
+║  L  1427– 1467  MODAL-COMM — add/edit communication                          ║
+║  L  1468– 1489  MODAL-PROFILE — edit your profile                            ║
+║  L  1490– 1504  MODAL-CLOCK — add world clock                                ║
+║  L  1505– 1520  MODAL-INSIGHT — add/edit insight                             ║
+║  L  1521– 1554  DRAWER — profile, data, version footer                       ║
+║  L  1555– 1574  FS-OVERLAY — fullscreen response viewer                      ║
+║  L  1575– 1586  MODAL-MEM — memory inspector                                 ║
+║  L  1587– 1593  *** MODAL-CITY (v3.3) — city pin popup ***                   ║
+║  L  1594– 1595  TOAST: container                                             ║
 ║                                                                              ║
 ║  ── JS ──────────────────────────────────────────────────────────────        ║
-║  L  1592– 1802  APP_VERSION + constants: *_KEY, MAX_PRIOR_DRAFTS, TZ         ║
-║  L  1803– 2082  COUNCIL_SYSTEM_BASE doctrine + buildSystemPrompt             ║
-║  L  2083– 2120  g, esc, uid, toast helpers + state globals                   ║
-║  L  2121– 2619  freshState, loadState (migrations), saveState                ║
-║  L  2620– 2845  fmtClockHMS, fmtTzShort, fmtDateShort (clock formatters)     ║
-║  L  2846– 2879  launchApp (gate flow removed in v0.2.5)                      ║
-║  L  2880– 2925  populateTimezoneSelects, startLiveClock (live clock loop)    ║
-║  L  2926– 4665  switchTab, renderAll, renderOverview, renderNetwork          ║
-║  L  4666– 4786  getCommBucket + age helpers, setCommsView                    ║
-║  L  4787– 5158  AUTO_ARCHIVE_DAYS + autoArchiveStaleComms (v3.2)             ║
-║  L  5159– 5320  renderComms — full status/triage rendering                   ║
-║  L  5321– 5348  archiveComm + reviveComm                                     ║
-║  L  5349– 5475  renderReportsPanel + computeMonthStats                       ║
-║  L  5476– 5693  *** v3.3 downloadMonthReport — slim format ***               ║
-║  L  5694– 5967  MAP_W: map data — MAP_W/H, projection, polys, coords         ║
-║  L  5968– 6018  resolveStateFallback, resolveCity, pointInPolygon            ║
-║  L  6019– 6299  *** v3.3 buildMap: map render — pin builders ***             ║
-║  L  6300– 6450  showModal, hideModal, contact CRUD, logTouch, openComm       ║
-║  L  6451– 6518  *** openCityPopup (v3.3) + updateCityHint ***                ║
-║  L  6519– 6808  commitCommRecord, closeCommModal, deleteComm,                ║
+║  L  1598– 1808  APP_VERSION + constants: *_KEY, MAX_PRIOR_DRAFTS, TZ         ║
+║  L  1809– 2088  COUNCIL_SYSTEM_BASE doctrine + buildSystemPrompt             ║
+║  L  2089– 2126  g, esc, uid, toast helpers + state globals                   ║
+║  L  2127– 2629  freshState, loadState (migrations), saveState                ║
+║  L  2630– 2855  fmtClockHMS, fmtTzShort, fmtDateShort (clock formatters)     ║
+║  L  2856– 2894  launchApp (gate flow removed in v0.2.5)                      ║
+║  L  2895– 2940  populateTimezoneSelects, startLiveClock (live clock loop)    ║
+║  L  2941– 4680  switchTab, renderAll, renderOverview, renderNetwork          ║
+║  L  4681– 4802  getCommBucket + age helpers, setCommsView                    ║
+║  L  4803– 5174  AUTO_ARCHIVE_DAYS + autoArchiveStaleComms (v3.2)             ║
+║  L  5175– 5377  renderComms — full status/triage rendering                   ║
+║  L  5378– 5410  archiveComm + reviveComm                                     ║
+║  L  5411– 5537  renderReportsPanel + computeMonthStats                       ║
+║  L  5538– 5755  *** v3.3 downloadMonthReport — slim format ***               ║
+║  L  5756– 6029  MAP_W: map data — MAP_W/H, projection, polys, coords         ║
+║  L  6030– 6080  resolveStateFallback, resolveCity, pointInPolygon            ║
+║  L  6081– 6361  *** v3.3 buildMap: map render — pin builders ***             ║
+║  L  6362– 6512  showModal, hideModal, contact CRUD, logTouch, openComm       ║
+║  L  6513– 6580  *** openCityPopup (v3.3) + updateCityHint ***                ║
+║  L  6581– 6871  commitCommRecord, closeCommModal, deleteComm,                ║
 ║                 commPlainText / COPY ALL helpers                             ║
 ║                 + councilTranscriptText / downloadCouncilTranscript (v4.1.0) ║
-║  L  6809– 6923  *** INSIGHT VAULT *** — render/open/save/delete              ║
-║  L  6924– 6954  saveProfile + clock save/remove                              ║
-║  L  6955– 7108  openCouncil, closeCouncil, refreshUI, renderStream           ║
-║  L  7109– 7288  buildCouncilContext (system+profile+body+intel)              ║
-║  L  7289– 7533  callGroq, fireSlot, clearCouncilHistory, wipeMem             ║
-║  L  7534– 7952  TTS (Web Speech) + Memory Inspector modal                    ║
-║  L  7953– 8316  EXPAND TO FULLSCREEN OVERLAY — open/close/render/size        ║
-║  L  8317– 8328  initCrewBlock, drawer toggle, crew status                    ║
-║  L  8329– 8373  saveGroqKey, clearGroqKey                                    ║
-║  L  8374– 9350  exportAll, importJson, wipeAll                               ║
+║  L  6872– 6986  *** INSIGHT VAULT *** — render/open/save/delete              ║
+║  L  6987– 7017  saveProfile + clock save/remove                              ║
+║  L  7018– 7171  openCouncil, closeCouncil, refreshUI, renderStream           ║
+║  L  7172– 7351  buildCouncilContext (system+profile+body+intel)              ║
+║  L  7352– 7596  callGroq, fireSlot, clearCouncilHistory, wipeMem             ║
+║  L  7597– 8015  TTS (Web Speech) + Memory Inspector modal                    ║
+║  L  8016– 8379  EXPAND TO FULLSCREEN OVERLAY — open/close/render/size        ║
+║  L  8380– 8391  initCrewBlock, drawer toggle, crew status                    ║
+║  L  8392– 8436  saveGroqKey, clearGroqKey                                    ║
+║  L  8437– 9413  exportAll, importJson, wipeAll                               ║
 ║  ·  v4.7.0 READ LOOP: parseDossierText + additiveImportComms +              ║
 ║      importDraftsFile + fetchDossierOnLoad (before wipeAll; grep by name)    ║
 ║  ·  v0.2.0 STATUS MIRROR: buildStatusMirror + exportStatusMirror            ║
@@ -458,7 +458,13 @@
 ║      modals keep the translucent backdrop and touch neither. The page        ║
 ║      behind an expanded call card can no longer show through or move         ║
 ║      under it. tests/wide_modal_check.js.                                    ║
-║  L  9351– 9692  wireEvents + DOMContentLoaded boot                           ║
+║  ·  v0.23.2 THE SEND DATE: a comm saved as sent through the form, the        ║
+║      card's DONE or its revive now records the send (a status history        ║
+║      entry and sentDate, the home day) in setCommStatus. The went-quiet      ║
+║      sweep reads commSendClockMs, the later of sentDate and the newest       ║
+║      'sent' entry, and moves no comm without one; launch names those.        ║
+║      archiveComm refuses a draft. tests/sent_date_check.js.                  ║
+║  L  9414– 9755  wireEvents + DOMContentLoaded boot                           ║
 ║                                                                              ║
 ║  ── DOCTRINE LOCK ───────────────────────────────────────────────────        ║
 ║  · L ranges computed by tests/file_map_check.js --write on every ship        ║
@@ -1117,7 +1123,7 @@ textarea{font-family:var(--sans);font-size:14px;line-height:1.6;resize:vertical;
       <span class="city" id="top-clock-city">HOME · CHICAGO</span>
     </div>
     <div class="top-actions">
-      <span class="version-pill" title="INFRABOT build">v0.23.1</span>
+      <span class="version-pill" title="INFRABOT build">v0.23.2</span>
       <button class="icon-btn" id="btn-drawer">⚙ <span class="drawer-label-full">SETTINGS</span></button>
     </div>
   </header>
@@ -1542,7 +1548,7 @@ textarea{font-family:var(--sans);font-size:14px;line-height:1.6;resize:vertical;
   </div>
 
   <div class="drawer-block" style="border-bottom:none">
-    <p class="tiny dim mono">INFRABOT v0.23.1 · LPI · Single-user · In-person first · Email last</p>
+    <p class="tiny dim mono">INFRABOT v0.23.2 · LPI · Single-user · In-person first · Email last</p>
   </div>
 </div>
 
@@ -1589,7 +1595,7 @@ textarea{font-family:var(--sans);font-size:14px;line-height:1.6;resize:vertical;
 
 <script>
 'use strict';
-const APP_VERSION='infrabot-v0.23.1';
+const APP_VERSION='infrabot-v0.23.2';
 // v0.2.3 HUMANIZED STATUS LABELS (display layer ONLY). The stored status
 // VALUES ('ghosted','dead') are permanent data anchors, same law as the
 // earthinfra_* storage keys (see D-NAME guard): statusHistory, the mirror
@@ -2493,8 +2499,10 @@ function autosaveApplyFields(surfaceKey,cfg,rec,vals){
     rec.sources=parseSourceLines(vals['k-sources']);
     rec.subject=(vals['k-subject']||'').trim();
     rec.body=vals['k-body']; // body keeps raw whitespace, council reads this live
-    rec.status=vals['k-status'];
     rec.sentDate=vals['k-sentdate']||'';
+    // v0.23.2 THE COMM STATUS ACT (#59): the status moves through setCommStatus, so a flip to SENT
+    // in the form appends its history entry and stamps a sent date, and the stamp shows in the field.
+    if(setCommStatus(rec,vals['k-status'])&&rec.sentDate&&!vals['k-sentdate']){const el=g('k-sentdate');if(el)el.value=rec.sentDate;}
   }else if(surfaceKey==='contact'){
     rec.name=(vals['c-name']||'').trim();
     rec.company=(vals['c-company']||'').trim();
@@ -2525,6 +2533,7 @@ function autosavePromote(surfaceKey,cfg,vals){
       sentDate:vals['k-sentdate']||'',
       person:(vals['k-person']||'').trim(),company:(vals['k-company']||'').trim(),
       updatedAt:nowISO};
+    if(rec.status==='sent'&&!rec.sentDate){rec.sentDate=homeDate(new Date(nowISO));const el=g('k-sentdate');if(el)el.value=rec.sentDate;} // #59
     state.comms.push(rec);editingCommId=rec.id;return rec;
   }else if(surfaceKey==='contact'){
     const rec={id:uid(),addedAt:nowISO,lastTouchAt:null,touches:[],
@@ -2604,8 +2613,9 @@ function wireAutosave(){
     for(const id of cfg.fields){
       const el=g(id);if(!el)continue;
       el.addEventListener('input',()=>{if(!_isRestoringFields)setAutosaveState(key,'pending');scheduleAutosave(key);});
-      // selects fire 'change' not 'input' for some browsers, cover both
-      if(el.tagName==='SELECT')el.addEventListener('change',()=>{if(!_isRestoringFields)setAutosaveState(key,'pending');scheduleAutosave(key);});
+      // 'change' on EVERY field, not only selects (v0.23.2, #59): a date chosen with the picker fires
+      // 'change' and no 'input', so a SENT DATE picked in the form never reached the record.
+      el.addEventListener('change',()=>{if(!_isRestoringFields)setAutosaveState(key,'pending');scheduleAutosave(key);});
       // v0.3.2 made blur an auto-export boundary; v0.3.5 SILENT SESSIONS removed that
       // flush, because boot is now the only export trigger. The blur commit of pending
       // keystrokes stays: flushAutosaveNow here shortens the window where a keystroke
@@ -2869,6 +2879,11 @@ function launchApp(){
   setTimeout(fetchDossierOnLoad,400);
   if(wentQuiet.length>0){
     setTimeout(()=>toast('WENT QUIET · 5D NO REPLY: '+wentQuiet.join(', '),'amber'),600);
+  }
+  // v0.23.2 (#59): a SENT card with no sent date and no sent entry is never swept; name it.
+  const undated=commsSentUndated();
+  if(undated.length>0){
+    setTimeout(()=>toast('SENT WITH NO SEND DATE, NOT SWEPT: '+undated.join(', '),'amber'),wentQuiet.length>0?3200:600);
   }
   // v0.3.0 AUTO-EXPORT: fire a boot export AFTER the went-quiet sweep above, so the file
   // reflects the post-sweep pipeline. Debounced, so it coalesces with the sweep's own
@@ -4768,10 +4783,11 @@ function setCommsView(v){
 // App doctrine (v3.2, refined v0.2.10): the app MAY auto-decide status when
 // the founder has defined the threshold. A SENT comm with no reply logged, sat
 // untouched for AUTO_ARCHIVE_DAYS (5), goes to GHOSTED (which renders WENT QUIET)
-// and files to ARCHIVE. The clock is the MOST RECENT statusHistory timestamp,
-// NOT sentDate: a card the founder resurrects (ghosted back to sent) gets a
-// fresh 'sent' history entry, so its clock restarts and it will not re-ghost
-// until the threshold lapses again. Same state plus same day yields the same
+// and files to ARCHIVE. The clock is THE SEND (v0.23.2, #59): the later of the
+// card's sentDate and its newest 'sent' history entry (commSendClockMs), never
+// the last entry whatever it is. A card the founder resurrects gets a fresh
+// 'sent' entry and a sent date, so its clock restarts and it will not re-ghost
+// until the threshold lapses again; a SENT card with no send on it is never moved. Same state plus same day yields the same
 // organization; re-opening with no change moves nothing.
 //
 // Why on load (and after any import), not continuously: the founder is the only
@@ -4794,13 +4810,13 @@ function autoArchiveStaleComms(){
   const moved=[];
   state.comms.forEach(c=>{
     if(c.status!=='sent')return;
-    if(!Array.isArray(c.statusHistory)||!c.statusHistory.length)return;
-    // statusHistory is append-only and chronological, so the last entry carries the
-    // most recent status timestamp: the clock this rule measures. A missing or
-    // unparseable timestamp resolves to no move, never a guess.
-    const last=c.statusHistory[c.statusHistory.length-1];
-    const lastMs=Date.parse(last&&last.timestamp);
-    if(isNaN(lastMs)||lastMs>cutoffMs)return;
+    // v0.23.2 THE SEND CLOCK (#59): the clock is the send, commSendClockMs, never the last
+    // history entry: a draft from October flipped to SENT in the form left its last entry the
+    // October draft, and the sweep ghosted a card sent a minute before. A SENT card with no
+    // send on it reads null and is never moved (the boot toast names it).
+    const sentMs=commSendClockMs(c);
+    if(sentMs===null||sentMs>cutoffMs)return;
+    if(!Array.isArray(c.statusHistory))c.statusHistory=[];
     c.statusHistory.push({status:'ghosted',timestamp:new Date().toISOString(),auto:true});
     c.status='ghosted';
     c.updatedAt=new Date().toISOString();
@@ -5318,8 +5334,51 @@ function renderComms(){
 // v3.0 quick-action: mark a comm GHOSTED from the PIPELINE view in one click.
 // Uses the same statusHistory append path as the modal save so monthly reports
 // see the transition correctly.
+// v0.23.2 THE COMM STATUS ACT (#59), the comm's twin of setEventStatus: every road
+// that moves a comm's status (the form's autosave, DONE, Went Quiet, Revive) lands
+// here. It appends a statusHistory entry when the status differs from the last
+// one, sets the status and updatedAt, and stamps sentDate (the home-zone date) on
+// a card that is SENT with none. Returns whether anything moved.
+function setCommStatus(k,status,when){
+  const st=String(status||'');
+  if(!st)return false;
+  if(!Array.isArray(k.statusHistory))k.statusHistory=[];
+  const lastEntry=k.statusHistory.length?k.statusHistory[k.statusHistory.length-1]:null;
+  const last=lastEntry?lastEntry.status:null;
+  const ts=when||new Date().toISOString();
+  let moved=false;
+  // The stamp is the send's own day: a card already SENT with no date (a record from
+  // before) takes its last entry's day, never the day the form was next touched.
+  const sentAt=(st===last&&lastEntry&&!isNaN(Date.parse(lastEntry.timestamp)))?lastEntry.timestamp:ts;
+  if(st!==last){k.statusHistory.push({status:st,timestamp:ts});moved=true;}
+  if(k.status!==st){k.status=st;moved=true;}
+  if(st==='sent'&&!k.sentDate){k.sentDate=homeDate(new Date(sentAt));moved=true;}
+  if(moved)k.updatedAt=ts;
+  return moved;
+}
+// v0.23.2 THE SEND CLOCK (#59): the instant a comm was last sent, in ms: the later
+// of its sentDate (local midnight, the daysSince parse) and its newest 'sent'
+// statusHistory entry, so a revive restarts the clock. null when it has neither.
+function commSendClockMs(c){
+  let best=null;
+  const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(String((c&&c.sentDate)||'').trim());
+  if(m){const t=new Date(+m[1],+m[2]-1,+m[3]).getTime();if(!isNaN(t))best=t;}
+  const h=(c&&Array.isArray(c.statusHistory))?c.statusHistory:[];
+  for(let i=h.length-1;i>=0;i--){
+    const e=h[i];
+    if(e&&e.status==='sent'){const t=Date.parse(e.timestamp);if(!isNaN(t)&&(best===null||t>best))best=t;break;}
+  }
+  return best;
+}
+// The titles of SENT comms the sweep cannot measure: no sent date, no sent entry.
+function commsSentUndated(){
+  return (Array.isArray(state.comms)?state.comms:[]).filter(c=>c.status==='sent'&&commSendClockMs(c)===null).map(c=>c.title||'(untitled)');
+}
+
 function archiveComm(id){
   const k=state.comms.find(x=>x.id===id);if(!k)return;
+  // v0.23.2 (#59): a card never sent cannot go quiet: a draft, or a card with no send on it.
+  if(k.status==='draft'||commSendClockMs(k)===null){toast('NEVER SENT · NOT MOVED TO WENT QUIET','err');return;}
   if(!confirm(`Mark "${k.title}" as Went Quiet?\n\nThis moves it to the Archive view. You can revive it later if they reply.`))return;
   if(!Array.isArray(k.statusHistory))k.statusHistory=[];
   k.statusHistory.push({status:'ghosted',timestamp:new Date().toISOString()});
@@ -5332,10 +5391,13 @@ function archiveComm(id){
 // v3.0 quick-action: revive an archived comm back to SENT in PIPELINE.
 function reviveComm(id){
   const k=state.comms.find(x=>x.id===id);if(!k)return;
-  if(!confirm(`Revive "${k.title}" back to SENT?\n\nMoves it from Archive back into Pipeline.`))return;
-  if(!Array.isArray(k.statusHistory))k.statusHistory=[];
-  k.statusHistory.push({status:'sent',timestamp:new Date().toISOString()});
-  k.status='sent';
+  // v0.23.2 (#59): a revived card carries a sent date; the founder names it, today by default.
+  const d=prompt(`Revive "${k.title}" back to SENT?\n\nMoves it from Archive back into Pipeline. Sent date (YYYY-MM-DD):`,homeDate(new Date()));
+  if(d===null)return;
+  const day=String(d).trim();
+  if(!/^\d{4}-\d{2}-\d{2}$/.test(day)){toast('SENT DATE MUST READ YYYY-MM-DD · NOT REVIVED','err');return;}
+  k.sentDate=day;
+  setCommStatus(k,'sent');
   k.updatedAt=new Date().toISOString();
   saveState();renderComms();renderOverview();renderMapPins();
   toast('REVIVED TO PIPELINE','green');
@@ -6575,12 +6637,11 @@ function commitCommRecord(){
       // triage workflow (DRAFT→SENT moves card from DRAFTS to PIPELINE; SENT→GHOSTED moves to
       // ARCHIVE). Each transition gets a timestamp so monthly reports can answer "what got sent
       // this month?" / "what got replied to this month?" / "what got archived this month?"
-      if(!Array.isArray(k.statusHistory))k.statusHistory=[];
-      const lastStatus=k.statusHistory.length?k.statusHistory[k.statusHistory.length-1].status:null;
-      if(data.status!==lastStatus){
-        k.statusHistory.push({status:data.status,timestamp:new Date().toISOString()});
-      }
-      Object.assign(k,data,{updatedAt:new Date().toISOString()});
+      // v0.23.2 (#59): the fields land, then the status moves through setCommStatus, the one act that
+      // appends the history entry on a change and stamps a sent date on a card sent with none.
+      Object.assign(k,data);
+      setCommStatus(k,data.status);
+      k.updatedAt=new Date().toISOString();
       committed=true;
     }
   }else{
@@ -6590,7 +6651,9 @@ function commitCommRecord(){
     if(anyContent){
       // v3.0: seed statusHistory with the creation status so first-time logs aren't invisible to reports
       const nowISO=new Date().toISOString();
-      state.comms.push(Object.assign({id:uid(),createdAt:nowISO,history:[],statusHistory:[{status:data.status,timestamp:nowISO}]},data));
+      const born=Object.assign({id:uid(),createdAt:nowISO,history:[],statusHistory:[{status:data.status,timestamp:nowISO}]},data);
+      if(born.status==='sent'&&!born.sentDate)born.sentDate=homeDate(new Date(nowISO)); // #59
+      state.comms.push(born);
       committed=true;
     }else{
       // v0.4.1: an empty NEW modal closed commits nothing and paints nothing:
