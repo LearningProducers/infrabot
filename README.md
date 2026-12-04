@@ -428,7 +428,8 @@ Every check in `tests/` runs standalone from the repo root against the real
   card's DONE or its revive records the send, a status history entry and
   a send date on the home day. The went-quiet sweep moves only a comm
   with a send on record, and the launch toast names any sent comm without
-  one. A draft is never moved to went quiet.
+  one. A draft is never moved to went quiet. On launch, a card sent before
+  this version with no send date takes the day of its first sent entry.
 
 ## Licenses
 

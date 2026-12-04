@@ -24,10 +24,21 @@
 //       listener: a date chosen with the picker fires 'change' and no 'input'
 //   S8  a card from before, already SENT with no date, is stamped with its own
 //       last entry's day on the next form edit, never the day of the edit
+//   B1  the launch backfill (backfillSentDates, run by loadState after the
+//       statusHistory step): an outbound SENT or WENT QUIET card with an empty
+//       sentDate whose history runs draft then sent takes the home day of its
+//       FIRST 'sent' entry
+//   B2  a seeded card stays empty: a single-entry history, or a first entry
+//       that is the 'sent' one; a card with no 'sent' entry stays empty
+//   B3  a sentDate that holds a value is never overwritten
+//   B4  a second load changes nothing
+//   B5  an inbound card is untouched
+//   B6  the stamp writes no history entry, leaves updatedAt alone, and the
+//       went-quiet sweep moves the same cards with the stamp as without it
 //
 // Run from the repo root:   node tests/sent_date_check.js
 // Optional first argument: a path to a different infrabot.html to measure
-// (main's page reads red on S1, S2, S4, S5, S6, S7 and S8).
+// (main's page reads red on S1, S2, S4, S5, S6, S7, S8 and B1 to B6).
 // Exit 0 on pass, 1 on any failure.
 
 var fs=require('fs'),path=require('path');
@@ -55,7 +66,7 @@ var G=globalThis,ge=eval;
 var missing=[];
 ge(extractConstLine(html,'AUTO_ARCHIVE_DAYS'));
 ['homeTzNow','homeDate','parseSourceLines','setCommStatus','commSendClockMs','commsSentUndated',
- 'autosaveApplyFields','autoArchiveStaleComms','archiveComm','reviveComm','wireAutosave'].forEach(function(n){
+ 'autosaveApplyFields','autoArchiveStaleComms','archiveComm','reviveComm','wireAutosave','backfillSentDates'].forEach(function(n){
   var f=extractFn(html,n);if(f)ge(f);else missing.push(n);
 });
 
@@ -177,6 +188,68 @@ run('S8',function(){
   autosaveApplyFields('comm',{},k,vals(k,{'k-title':'Fixture s8, retitled'}));
   check('S8 an undated SENT card takes its last entry\'s day',k.sentDate===homeDay(NOW-9*DAY),'sentDate='+JSON.stringify(k.sentDate)+' want '+homeDay(NOW-9*DAY));
   check('S8 the edit adds no history entry',k.statusHistory.length===2,'entries='+k.statusHistory.length);
+});
+
+// B1 to B6: the launch backfill of the cards sent before v0.23.2.
+function bf(id,status,hist,over){
+  var k=card(id,status,hist);k.direction='outbound';k.updatedAt=iso(NOW-50*DAY);
+  for(var o in over)k[o]=over[o];
+  return k;
+}
+function clone(x){return JSON.parse(JSON.stringify(x));}
+run('B1',function(){
+  var a=bf('b1a','sent',[['draft',40],['sent',12]]);
+  var b=bf('b1b','ghosted',[['draft',40],['sent',20],['ghosted',14,]]);
+  var c=bf('b1c','sent',[['draft',40],['sent',20],['ghosted',14],['sent',3]]);
+  var n=backfillSentDates([a,b,c],'America/Chicago');
+  check('B1 a draft-then-sent SENT card takes its send day',a.sentDate===homeDay(NOW-12*DAY),'sentDate='+JSON.stringify(a.sentDate));
+  check('B1 a WENT QUIET card takes its send day',b.sentDate===homeDay(NOW-20*DAY),'sentDate='+JSON.stringify(b.sentDate));
+  check('B1 a revived card takes its FIRST send day',c.sentDate===homeDay(NOW-20*DAY),'sentDate='+JSON.stringify(c.sentDate));
+  check('B1 the count is three',n===3,'n='+n);
+});
+run('B2',function(){
+  var a=bf('b2a','sent',[['sent',30]]);
+  var b=bf('b2b','ghosted',[['sent',30],['ghosted',20]]);
+  var c=bf('b2c','sent',[['draft',30]]);
+  var n=backfillSentDates([a,b,c],'America/Chicago');
+  check('B2 a single-entry seed stays empty',a.sentDate==='','sentDate='+JSON.stringify(a.sentDate));
+  check('B2 a first entry that is the sent one stays empty',b.sentDate==='','sentDate='+JSON.stringify(b.sentDate));
+  check('B2 a card with no sent entry stays empty',c.sentDate==='','sentDate='+JSON.stringify(c.sentDate));
+  check('B2 the count is zero',n===0,'n='+n);
+});
+run('B3',function(){
+  var a=bf('b3','sent',[['draft',40],['sent',12]],{sentDate:'2026-01-02'});
+  backfillSentDates([a],'America/Chicago');
+  check('B3 a filled sentDate is untouched',a.sentDate==='2026-01-02','sentDate='+JSON.stringify(a.sentDate));
+});
+run('B4',function(){
+  var list=[bf('b4a','sent',[['draft',40],['sent',12]]),bf('b4b','ghosted',[['sent',30],['ghosted',20]])];
+  backfillSentDates(list,'America/Chicago');
+  var once=JSON.stringify(list);
+  var n=backfillSentDates(list,'America/Chicago');
+  check('B4 a second load changes nothing',JSON.stringify(list)===once&&n===0,'n='+n);
+});
+run('B5',function(){
+  var a=bf('b5','sent',[['draft',40],['sent',12]],{direction:'inbound'});
+  var before=JSON.stringify(a);
+  backfillSentDates([a],'America/Chicago');
+  check('B5 an inbound card is untouched',JSON.stringify(a)===before,'sentDate='+JSON.stringify(a.sentDate));
+});
+run('B6',function(){
+  var list=[bf('b6a','sent',[['draft',40],['sent',12]]),bf('b6b','sent',[['draft',40],['sent',3]]),
+            bf('b6c','sent',[['draft',40],['sent',20],['ghosted',14],['sent',2]]),bf('b6d','sent',[['sent',30]]),
+            bf('b6e','ghosted',[['draft',40],['sent',20],['ghosted',14]])];
+  var plain=clone(list);
+  backfillSentDates(list,'America/Chicago');
+  var lens=list.every(function(k,i){return k.statusHistory.length===plain[i].statusHistory.length&&k.updatedAt===plain[i].updatedAt;});
+  check('B6 the stamp writes no history entry and leaves updatedAt alone',lens);
+  state.comms=plain;var movedPlain=autoArchiveStaleComms();
+  state.comms=list;var movedStamped=autoArchiveStaleComms();
+  check('B6 the sweep moves the same cards with the stamp',JSON.stringify(movedPlain)===JSON.stringify(movedStamped),
+        'without='+JSON.stringify(movedPlain)+' with='+JSON.stringify(movedStamped));
+  var ls=extractFn(html,'loadState')||'';
+  var at=ls.indexOf('backfillSentDates('),seed=ls.indexOf('v3.2 repair:');
+  check('B6 loadState runs the backfill after the statusHistory step',at>0&&seed>0&&at>seed,'at='+at+' seed='+seed);
 });
 
 console.log(fails?('sent_date_check: '+fails+' failed'):'sent_date_check: all passed');
