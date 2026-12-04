@@ -35,10 +35,13 @@
 //   B5  an inbound card is untouched
 //   B6  the stamp writes no history entry, leaves updatedAt alone, and the
 //       went-quiet sweep moves the same cards with the stamp as without it
+//   B7  the day is the HOME day: a send late in the evening in Chicago, already
+//       the next day in UTC, takes the Chicago day; no homeTz reads Chicago;
+//       another homeTz reads its own day
 //
 // Run from the repo root:   node tests/sent_date_check.js
 // Optional first argument: a path to a different infrabot.html to measure
-// (main's page reads red on S1, S2, S4, S5, S6, S7, S8 and B1 to B6).
+// (main's page reads red on S1, S2, S4, S5, S6, S7, S8 and B1 to B7).
 // Exit 0 on pass, 1 on any failure.
 
 var fs=require('fs'),path=require('path');
@@ -250,6 +253,16 @@ run('B6',function(){
   var ls=extractFn(html,'loadState')||'';
   var at=ls.indexOf('backfillSentDates('),seed=ls.indexOf('v3.2 repair:');
   check('B6 loadState runs the backfill after the statusHistory step',at>0&&seed>0&&at>seed,'at='+at+' seed='+seed);
+});
+run('B7',function(){
+  // 2026-07-22T02:34:11Z is 2026-07-21 21:34 in Chicago and 2026-07-22 11:34 in Tokyo.
+  function late(id){return bf(id,'ghosted',[['draft',40]],{statusHistory:[{status:'draft',timestamp:'2026-07-20T15:00:00Z'},
+    {status:'sent',timestamp:'2026-07-22T02:34:11.214Z'},{status:'ghosted',timestamp:'2026-07-28T15:00:00Z'}]});}
+  var a=late('b7a'),b=late('b7b'),c=late('b7c');
+  backfillSentDates([a],'America/Chicago');backfillSentDates([b]);backfillSentDates([c],'Asia/Tokyo');
+  check('B7 a late-evening Chicago send takes the Chicago day',a.sentDate==='2026-07-21','sentDate='+JSON.stringify(a.sentDate));
+  check('B7 no homeTz reads the Chicago day',b.sentDate==='2026-07-21','sentDate='+JSON.stringify(b.sentDate));
+  check('B7 another homeTz reads its own day',c.sentDate==='2026-07-22','sentDate='+JSON.stringify(c.sentDate));
 });
 
 console.log(fails?('sent_date_check: '+fails+' failed'):'sent_date_check: all passed');
