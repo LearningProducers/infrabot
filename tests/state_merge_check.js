@@ -17,6 +17,10 @@
 // stamp at all go to the file; the file's computed `section` never lands;
 // the file's order holds with tab-only records appended; a statusHistory
 // entry later than updatedAt counts as the touch; a malformed stamp reads 0.
+// THE SEND DATE MERGE (v0.23.2, #59): the real mergeServerState, its page
+// surroundings stubbed, keeps the launch stamp of backfillSentDates when the
+// file's copy of an old sent card carries no date and the stamps tie, and
+// owes the file a sync; a second merge against the synced file owes nothing.
 // Under the v0.6.0 rule (the file wins every record not under edit) the
 // outage case loses all three edits, which is the defect this check keeps
 // dead (measured live 2026-09-17 in a real browser before the rule moved).
@@ -134,6 +138,37 @@ var SCRIPT_ARGS=IS_NODE?process.argv.slice(2):(typeof arguments!=='undefined'?Ar
   check('recordTouch: the artifact `updated` stamp counts',recordTouch({updated:T(9,5)})===Date.parse(T(9,5)));
   check('recordTouch: a malformed stamp reads 0',recordTouch({updatedAt:'not a date',statusHistory:[{timestamp:'nope'}]})===0);
   check('recordTouch: no stamps read 0',recordTouch({id:'x'})===0);
+
+  // THE SEND DATE MERGE (#59). The tab stamped the card in loadState; the
+  // file's copy carries no date; every other stamp ties.
+  (function(){
+    var harness;
+    try{
+      harness=new Function(extractFn(html,'recordTouch')+'\n'+extractFn(html,'mergeRecordSlice')+'\n'+
+        extractFn(html,'backfillSentDates')+'\n'+extractFn(html,'mergeServerState')+'\n'+
+        'var state=null,_isMergingServerState=false,_syncedIds=null,_stateRev=0,syncs=0;'+
+        'var editingCommId=null,editingContactId=null,editingEventId=null,editingArtifactId=null,editingCallId=null;'+
+        'function eventsList(){return state.events||[];}function artifactsList(){return state.artifacts||[];}'+
+        'function callsList(){return state.calls||[];}function blockedHostsList(){return state.blockedHosts||[];}'+
+        'function syncMetLinks(){return false;}function normalizePerson(){}function normalizeEvent(){}'+
+        'function normalizeArtifact(){}function normalizeCall(){}function normalizeComm(){}'+
+        'function saveSyncedIds(){}function saveState(){}function renderComms(){}function renderNetwork(){}'+
+        'function renderVault(){}function renderOverview(){}function renderMapPins(){}function renderBlockedHosts(){}'+
+        'function toast(){}function scheduleStateSync(){syncs++;}'+
+        'return {merge:function(st,f){state=st;syncs=0;mergeServerState(f);return {state:state,syncs:syncs};}};')();
+    }catch(e){check('send date merge: the page carries backfillSentDates and mergeServerState',false,e.message);return;}
+    var fileCopy={id:'s1',title:'Fixture sent card',direction:'outbound',status:'ghosted',sentDate:'',sources:[],history:[],
+      createdAt:T(6,0),updatedAt:T(9,0),
+      statusHistory:[{status:'draft',timestamp:T(6,0)},{status:'sent',timestamp:'2026-03-31T23:30:00.000Z'},{status:'ghosted',timestamp:T(9,0)}]};
+    var tabCopy=mk(fileCopy);tabCopy.sentDate='2026-03-31';
+    check('send date merge: the tab copy and the file copy tie',recordTouch(tabCopy)===recordTouch(fileCopy));
+    var m=harness.merge({comms:[tabCopy],network:[],profile:{homeTz:'America/Chicago'}},{comms:[mk(fileCopy)],network:[]});
+    check('send date merge: the record keeps the send date after the merge',m.state.comms[0].sentDate==='2026-03-31','sentDate='+JSON.stringify(m.state.comms[0].sentDate));
+    check('send date merge: the stamp owes the file a sync',m.syncs===1,'syncs='+m.syncs);
+    var synced=mk(m.state.comms[0]);
+    var m2=harness.merge({comms:[mk(synced)],network:[],profile:{homeTz:'America/Chicago'}},{comms:[synced],network:[]});
+    check('send date merge: a second merge stamps nothing and owes nothing',m2.syncs===0&&same(m2.state.comms[0],synced),'syncs='+m2.syncs);
+  })();
 
   out('\nstate_merge_check: '+(failures.length?failures.length+' failure(s)':'PASS')+' ('+htmlPath+')');
   if(failures.length){if(isNode)process.exitCode=1;else throw new Error('state_merge_check: '+failures.length+' failure(s)');}
