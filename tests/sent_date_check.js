@@ -38,10 +38,16 @@
 //   B7  the day is the HOME day: a send late in the evening in Chicago, already
 //       the next day in UTC, takes the Chicago day; no homeTz reads Chicago;
 //       another homeTz reads its own day
+//   B8  a draft, replied or closed card with a 'sent' entry stays empty: the
+//       backfill reads SENT and WENT QUIET only
+//   S9  the send clock reads sentDate: a card with a date and no 'sent' entry
+//       reads its day, and a date later than an old 'sent' entry holds the
+//       sweep off
+//   S6  also refuses a date that is not a real day (2026-02-31)
 //
 // Run from the repo root:   node tests/sent_date_check.js
 // Optional first argument: a path to a different infrabot.html to measure
-// (main's page reads red on S1, S2, S4, S5, S6, S7, S8 and B1 to B7).
+// (main's page reads red on S1, S2, S4, S5, S6, S7, S8, S9 and B1 to B8).
 // Exit 0 on pass, 1 on any failure.
 
 var fs=require('fs'),path=require('path');
@@ -163,6 +169,9 @@ run('S6',function(){
   state.comms=[k];promptAnswer='nonsense';promptAsked=0;toasts=[];
   reviveComm('s6');
   check('S6 a revive date that is not YYYY-MM-DD changes nothing',promptAsked===1&&k.status==='ghosted'&&k.sentDate===homeDay(NOW-20*DAY),'asked='+promptAsked+' status='+k.status);
+  promptAnswer='2026-02-31';
+  reviveComm('s6');
+  check('S6 a revive date that is not a real day changes nothing',promptAsked===2&&k.status==='ghosted'&&k.sentDate===homeDay(NOW-20*DAY),'status='+k.status+' sentDate='+k.sentDate);
   promptAnswer=homeDay(NOW);
   reviveComm('s6');
   var last=k.statusHistory[k.statusHistory.length-1];
@@ -263,6 +272,21 @@ run('B7',function(){
   check('B7 a late-evening Chicago send takes the Chicago day',a.sentDate==='2026-07-21','sentDate='+JSON.stringify(a.sentDate));
   check('B7 no homeTz reads the Chicago day',b.sentDate==='2026-07-21','sentDate='+JSON.stringify(b.sentDate));
   check('B7 another homeTz reads its own day',c.sentDate==='2026-07-22','sentDate='+JSON.stringify(c.sentDate));
+});
+run('B8',function(){
+  var list=['draft','replied','dead'].map(function(st){return bf('b8'+st,st,[['draft',40],['sent',12]]);});
+  var n=backfillSentDates(list,'America/Chicago');
+  check('B8 a draft, replied or closed card stays empty',n===0&&list.every(function(k){return k.sentDate==='';}),
+        JSON.stringify(list.map(function(k){return k.sentDate;})));
+});
+run('S9',function(){
+  var d=homeDay(NOW-2*DAY).split('-');
+  var a=card('s9a','sent',[['draft',40]],homeDay(NOW-2*DAY));
+  check('S9 the clock reads a sentDate with no sent entry',commSendClockMs(a)===new Date(+d[0],+d[1]-1,+d[2]).getTime(),'clock='+commSendClockMs(a));
+  var b=card('s9b','sent',[['draft',40],['sent',30]],homeDay(NOW-2*DAY));
+  state.comms=[b];
+  var moved=autoArchiveStaleComms();
+  check('S9 a sentDate later than an old sent entry holds the sweep off',b.status==='sent'&&moved.length===0,'status='+b.status);
 });
 
 console.log(fails?('sent_date_check: '+fails+' failed'):'sent_date_check: all passed');
