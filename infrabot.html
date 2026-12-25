@@ -85,7 +85,7 @@
 ║  L  8344– 8707  EXPAND TO FULLSCREEN OVERLAY — open/close/render/size        ║
 ║  L  8708– 8719  initCrewBlock, drawer toggle, crew status                    ║
 ║  L  8720– 8765  saveGroqKey, clearGroqKey                                    ║
-║  L  8766– 10339  exportAll, importJson, wipeAll                              ║
+║  L  8766– 10353  exportAll, importJson, wipeAll                              ║
 ║  ·  v4.7.0 READ LOOP: parseDossierText + additiveImportComms +              ║
 ║      importDraftsFile + fetchDossierOnLoad (before wipeAll; grep by name)    ║
 ║  ·  v0.2.0 STATUS MIRROR: buildStatusMirror + exportStatusMirror            ║
@@ -529,7 +529,7 @@
 ║      or its email changed since the file was made. Another kind of ID that   ║
 ║      the book holds gets a new one, and its links follow. The count names    ║
 ║      artifacts and calls too. tests/import_state_check.js, K1 to K8.         ║
-║  L 10340– 10690  wireEvents + DOMContentLoaded boot                          ║
+║  L 10354– 10704  wireEvents + DOMContentLoaded boot                          ║
 ║                                                                              ║
 ║  ── DOCTRINE LOCK ───────────────────────────────────────────────────        ║
 ║  · L ranges computed by tests/file_map_check.js --write on every ship        ║
@@ -9621,14 +9621,28 @@ function filledFile(file,from,seen){
       if(!isRecord(raw))return raw;
       const r=JSON.parse(JSON.stringify(raw)),h=held[r.id],bare=!Array.isArray(r[st.rows])||!r[st.rows].length,unborn=born&&!r[born];
       fill[list](r);
+      // A call that says skipped or called and carries no time for it: normalizeCall takes the instant of
+      // the read, which would be another one each time. Its last row's own time closes it when it has one.
+      const untimed=list==='calls'&&!Array.isArray(raw.attempts)&&!raw.updatedAt&&!raw.createdAt;
+      const shut=untimed&&raw.closedAt==null&&!!r.closedAt&&!(!bare&&raw[st.rows].some(e=>e&&e.status==='skipped'&&e.timestamp));
+      const timed=shut&&!bare?raw[st.rows].filter(e=>e&&!isNaN(Date.parse(e.timestamp))).pop():null;
+      if(timed)r.closedAt=timed.timestamp;
       if(!h)return r;
+      const was=(seen&&seen[list+':'+r.id])||{};
       if(unborn&&h[born])r[born]=h[born];
+      if(untimed&&r.status!==raw.status&&!bare&&r[st.rows].length>raw[st.rows].length){ // the called row, made up at the first read
+        const row=(h[st.rows]||[]).find(e=>e&&e.status==='called');if(row)r[st.rows][r[st.rows].length-1]=Object.assign({},row);
+      }
       if(bare&&Array.isArray(h[st.rows])&&h[st.rows].length){
         // No history in the file: the rows held here as of the last read, and one more when the file moved on since.
-        const was=(seen&&seen[list+':'+r.id])||{};let rows=seen?h[st.rows]:h[st.rows].slice(0,1);
+        let rows=seen?h[st.rows]:h[st.rows].slice(0,1);
         for(let n=rows.length;n>0;n--)if(fieldMark(rows.slice(0,n))===was[st.rows]){rows=rows.slice(0,n);break;}
         const row={timestamp:r.updatedAt||r.updated||new Date().toISOString()};row[st.state]=r[st.state];
-        r[st.rows]=rows[rows.length-1]&&rows[rows.length-1][st.state]===r[st.state]?rows.slice():rows.concat([row]);
+        const last=rows[rows.length-1],word=String(raw[st.state]).toLowerCase(); // a call may say its state in an older word: called, skipped
+        const same=!!last&&(last[st.state]===r[st.state]||last[st.state]===word||(shut&&last[st.state]==='closed'));
+        // Closed at an earlier read already: the instant held here stands, and so does a reopening here.
+        if(shut&&(h.closedAt||same)){r.closedAt=h.closedAt||'';r.status=callStage(r);}
+        r[st.rows]=same?rows.slice():rows.concat([row]);
       }
       return r;
     });

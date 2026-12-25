@@ -382,6 +382,32 @@ async function agree(list){
     await a.read();await a.read();var here=a.rec('network','slim').tier+' '+a.rec('events','slim').status;await a.save();
     return here==='acquaintance selected'&&row('network','slim').tier==='acquaintance'&&row('events','slim').status==='selected'&&a.asks()===''||here+' '+a.asks();
   });
+  // A call a program writes with its state alone: no attempts, no history, no time.
+  const BARE={id:'x1',company:'Bare Co',hook:'Why'},X1="callsList().find(function(c){return c.id==='x1';})";
+  const putCall=more=>elsewhere(function(st){st.calls=st.calls.filter(function(r){return r.id!=='x1';}).concat([Object.assign({},BARE,more)]);});
+  const moment=()=>new Promise(r=>setTimeout(r,8));
+  const lines=a=>/Bare Co/.test(a.asks())?a.asks().slice(0,160):'';
+  const QUEUED=[{status:'queued',timestamp:'2026-12-01T18:00:00.000Z'}];
+  for(const how of ['with no history','with a history short of that row','open first, then skipped'])await attempt('P5 a call written as skipped, with no time, '+how+', and reopened here: it stays open through the reads that follow, with no line',async function(){
+    const [a]=await pages(1),more=how==='with a history short of that row'?{status:'skipped',statusHistory:QUEUED}:{status:'skipped'};
+    if(how==='open first, then skipped'){await putCall({});await a.read();await moment();}
+    await putCall(more);await a.read();if(a.rec('calls','x1').status!=='closed')return 'came in as '+a.rec('calls','x1').status;
+    await moment();a.run('reopenCall('+X1+');saveState()');for(let i=0;i<3;i++){await moment();await a.read();}const here=a.rec('calls','x1');await a.save();
+    return here.closedAt===''&&here.status==='queued'&&!lines(a)&&(row('calls','x1').closedAt||'')===''&&row('calls','x1').status==='queued'||JSON.stringify([here.status,here.closedAt,row('calls','x1').status,lines(a)]);
+  });
+  for(const more of [{status:'skipped'},{status:'skipped',statusHistory:QUEUED},{status:'called',statusHistory:QUEUED},{status:'called'}])await attempt('P6 a call written as '+more.status+(more.statusHistory?', its history short of that row':', with no history')+': read again and again, it is the same call',async function(){
+    const [a]=await pages(1);await putCall(more);await a.read();const was=JSON.stringify(a.rec('calls','x1')),saves=a.saves;
+    for(let i=0;i<3;i++){await moment();await a.read();}
+    return JSON.stringify(a.rec('calls','x1'))===was&&a.saves===saves&&!lines(a)||was+' // '+JSON.stringify(a.rec('calls','x1'));
+  });
+  await attempt('P7 an open call the program then writes as skipped, with no time: closed here too',async function(){
+    const [a]=await pages(1);await putCall({});await a.read();const first=a.rec('calls','x1').status;await moment();await putCall({status:'skipped'});await a.read();await moment();await a.read();
+    return first==='queued'&&a.rec('calls','x1').status==='closed'&&!lines(a)||JSON.stringify([first,a.rec('calls','x1'),lines(a)]);
+  });
+  await attempt('P8 the program\'s next word on a reopened call, a field of its own: the field comes in and the call stays open',async function(){
+    const [a]=await pages(1);await putCall({status:'skipped'});await a.read();await moment();a.run('reopenCall('+X1+');saveState()');await putCall({status:'skipped',door:'The desk'});await a.read();await a.save();await a.read();
+    const h=a.rec('calls','x1');return h.closedAt===''&&h.door==='The desk'&&row('calls','x1').door==='The desk'&&(row('calls','x1').closedAt||'')===''&&!lines(a)||JSON.stringify([h.closedAt,h.door,row('calls','x1'),lines(a)]);
+  });
 
   // --- T: two pages in one browser, and a page with no record of the file yet --------------------------
   await attempt('T1 two pages on one storage: the older page\'s copy, opened again, keeps the other\'s change',async function(){
