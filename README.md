@@ -494,10 +494,12 @@ Every check in `tests/` runs standalone from the repo root against the real
   whatever day it was planned for. One marked replied without a sent row
   counts on the day you typed, unless that day is ahead. A card from before
   counts as it did.
-- **v0.23.15.** The word settles: when you leave a field and there is
-  nothing new to save, the form's word is the last write's, SAVED or NOT
-  SAVED. It no longer stays on SAVING. A form whose record was deleted in
-  another tab says NOT SAVED.
+- **v0.23.15.** Every field is kept: a person's city, and a card's person
+  and company, are saved as you type them, like the other fields. Before,
+  a new city was lost when you closed the person with the X. And the word
+  settles: when you leave a field and there is nothing new to save, the
+  form's word is the last write's, SAVED or NOT SAVED. It no longer stays
+  on SAVING. A form whose record was deleted in another tab says NOT SAVED.
 
 ## Licenses
 

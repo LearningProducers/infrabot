@@ -200,6 +200,31 @@ var AUTOSAVE=600; // the form's own wait is under this; the server's is over it
     return label(p,'comm')==='NOT SAVED'||label(p,'comm')+' '+hook();
   });
 
+  // --- F: every watched field of every form --------------------------------------------------------
+  // The page's own list says which fields are watched, so a field or a form added there is measured here.
+  // Each is typed alone, the page closes with the form open, and a new page on the same store shows it.
+  var EVERY={comm:["openCommModal('k2')",'openCommModal()','comms','openCommModal','k-title'],contact:["openContactModal('p1')",'openContactModal()','network','openContactModal','c-name'],
+    insight:["openInsightModal('i1')",'openInsightModal()','insights','openInsightModal','i-title'],profile:['openProfileModal()'],clock:[null,'openClockModal()','worldClocks',null,'clock-label']};
+  var CHOICE={'k-direction':'inbound','k-channel':'call','k-status':'replied','k-sentdate':'2026-11-05','c-tz':'Asia/Tokyo','prof-tz':'Asia/Tokyo','clock-tz':'Asia/Tokyo'};
+  p=await open(null,second());var watched=JSON.parse(p.run('JSON.stringify(Object.keys(AUTOSAVE_SURFACES).map(function(k){return [k,AUTOSAVE_SURFACES[k].fields];}))'));
+  for(var w of watched)await (async function(kind,fields){
+    var how=EVERY[kind],typed=function(id){return CHOICE[id]||'Typed in '+id;};
+    async function lost(old){
+      var out=[];
+      for(var id of fields){
+        p=await open(null,second());p.run(old?how[0]:how[1]);if(!old&&id!==how[4])type(p,how[4],'Fixture first'),p.runTimers(AUTOSAVE);
+        type(p,id,typed(id));p.runTimers(AUTOSAVE);await quiet();var said=label(p,kind);q=await open(p.ls,second());var back;
+        if(kind==='clock')back=q.run('state.worldClocks[state.worldClocks.length-1].'+(id==='clock-tz'?'tz':'label'));
+        else{q.run(old?how[0]:how[3]+'(state.'+how[2]+'[state.'+how[2]+'.length-1].id)');back=q.el(id).value;}
+        if(back!==typed(id)||said!=='SAVED')out.push(id+' reads '+JSON.stringify(back)+' after '+said);
+      }
+      return out.length?out.join(', '):true;
+    }
+    if(!how)return attempt('F '+kind+': this form has no row in EVERY',async function(){return 'add one';});
+    if(how[0])await attempt('F1 '+kind+': each watched field typed in an existing record is kept, all '+fields.length,function(){return lost(true);});
+    if(how[1])await attempt('F2 '+kind+': the same in a new record, the first field typed before it',function(){return lost(false);});
+  })(w[0],w[1]);
+
   // --- L: the word when a field is left -----------------------------------------------------------
   // A browser fires change, then blur, on a field that is left after it was typed in.
   function leave(p,id){var el=p.el(id);el.dispatchEvent({type:'change',bubbles:true});el.dispatchEvent({type:'blur'});}
