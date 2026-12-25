@@ -225,4 +225,14 @@ function book(tail,text){
     insights:[{id:I('i1'),title:T('First insight'),note:T('Why it matters'),tags:[T('field')],createdAt:now,updatedAt:now},{id:I('i2'),title:T('Second insight'),note:'',tags:[],createdAt:now,updatedAt:now}],
     customCities:{},models:{a:'openai/gpt-oss-120b',b:'qwen/qwen3.8-27b'},crew:{a:true,b:true},councilHistory:threads,commsView:'drafts'};
 }
-module.exports={open:open,shape:shape,book:book};
+// Every view, drawn: the page as a person can reach it.
+function tour(p){
+  p.run("['overview','network','comms','vault'].forEach(switchTab);NETWORK_VIEWS.forEach(setNetworkView);['insights','artifacts'].forEach(setVaultView);"
+    +"var was=state.commsView;['reports','archive','pipeline','drafts'].forEach(function(v){state.commsView=v;renderComms();});state.commsView=was;renderComms();"
+    +"renderBlockedHosts();renderMapPins();buildStateExport();buildStatusMirror();");
+}
+// The book as the page, the browser's storage and the screen hold it.
+function snap(p){
+  return JSON.stringify([p.run('JSON.stringify(state)'),Array.from(p.storage),['clocks-grid','network-body','comms-body','vault-body','stats-grid','map-pins'].map(function(id){return p.el(id).innerHTML;})]);
+}
+module.exports={open:open,shape:shape,book:book,tour:tour,snap:snap};

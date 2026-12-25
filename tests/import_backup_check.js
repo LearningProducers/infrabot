@@ -40,15 +40,7 @@ function openBook(b,storage,fetch){
   storage=storage||new Map();if(b)storage.set(KEY,JSON.stringify(b));
   return stub.open(html,{storage:storage,fetch:fetch,noDots:true});
 }
-// Every view, drawn: the page as a person can reach it.
-function tour(p){
-  p.run("['overview','network','comms','vault'].forEach(switchTab);NETWORK_VIEWS.forEach(setNetworkView);['insights','artifacts'].forEach(setVaultView);"
-    +"var was=state.commsView;['reports','archive','pipeline','drafts'].forEach(function(v){state.commsView=v;renderComms();});state.commsView=was;renderComms();"
-    +"renderBlockedHosts();renderMapPins();buildStateExport();buildStatusMirror();");
-}
-function snap(p){
-  return JSON.stringify([p.run('JSON.stringify(state)'),Array.from(p.storage),['clocks-grid','network-body','comms-body','vault-body','stats-grid','map-pins'].map(function(id){return p.el(id).innerHTML;})]);
-}
+var tour=stub.tour,snap=stub.snap;
 function full(){var b=stub.book();b.groqKey='sample-key';return b;}
 
 // --- R: what is refused, over a full book -----------------------------------

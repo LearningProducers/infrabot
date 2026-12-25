@@ -3,7 +3,7 @@
 infrabot is a single-file HTML console for outreach, built so your AI agent
 does the researching and drafting and you do the sending. It runs on your
 machine: one HTML file, one small Python server, no build step, no
-dependencies beyond Python 3 and a browser. This README describes v0.23.4.
+dependencies beyond Python 3 and a browser. This README describes v0.23.5.
 
 ## What it does
 
@@ -442,6 +442,11 @@ Every check in `tests/` runs standalone from the repo root against the real
   number for one, gets an ID of its own, and the links to it follow. The
   question before the replace also shows the count of cards, people and
   calls now and in the file.
+- **v0.23.5.** The state check: IMPORT STATE reads the whole file before it
+  adds any of it, the way IMPORT JSON does. A record with no ID, or a
+  number for one, gets an ID of its own and its links follow. A file with a
+  row the page cannot open is refused, the message names the list and the
+  row, and nothing is added.
 
 ## Licenses
 
