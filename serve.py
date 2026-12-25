@@ -16,9 +16,10 @@ foreground, Ctrl-C to stop, exactly as before.
 Replaces the bare `python3 -m http.server 8119 --bind 127.0.0.1` line in the
 Desktop launcher (~/Desktop/open-infrabot.command, installed by hand). Two jobs:
 
-  1. SERVE: static files from this script's own directory (the repo clone),
-     exactly the door the app has opened at since the OPERATING ERA:
-     http://127.0.0.1:8119/infrabot.html
+  1. SERVE: the page at the door the app has opened at since the OPERATING
+     ERA, http://127.0.0.1:8119/infrabot.html, and the dossier beside it
+     (SERVED_FILES names every file this server hands out, from this
+     script's own directory; the state has its own path, /state).
      Every response carries Cache-Control: no-store (v0.5.3), so a plain
      reload shows the newest build; tests/nostore_check.py pins it.
   2. EXPORT: POST /export receives the app's boot auto-export payload (the
@@ -32,7 +33,10 @@ Desktop launcher (~/Desktop/open-infrabot.command, installed by hand). Two jobs:
 
 Loopback is structural, twice over: the socket binds 127.0.0.1 ONLY, and
 verify_request()/the POST handler both refuse any non-loopback peer address.
-No network-facing door exists.
+No network-facing door exists. The callers are the page this server serves
+and programs on this machine: every request names this server's own address
+as its Host, a POST with an Origin comes from this server's own page, and a
+state or an export is sent as application/json (tests/callers_check.py).
 
 Stdlib only, zero dependencies, by law (the app repo ships no build step and
 no requirements file, and this launcher inherits that).
@@ -60,6 +64,7 @@ import socket
 import subprocess
 import sys
 import time
+from http import HTTPStatus
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from socketserver import TCPServer
 
@@ -71,6 +76,10 @@ EXPORT_ENDPOINT_PATH = "/export"
 EXPORT_FILENAME = "infrabot_state_%s.json"  # %s = YYYY-MM-DD, local date
 MAX_PAYLOAD_BYTES = 10 * 1024 * 1024  # a state export is ~KBs; 10 MB is a sanity wall, not a quota
 APP_ROOT = pathlib.Path(__file__).resolve().parent
+# Every file this server hands out: the request path, exactly as written, and
+# the file beside this script. Any other path is the same 404.
+SERVED_FILES = {"/infrabot.html": "infrabot.html", "/dossier.txt": "dossier.txt"}
+DRAIN_WAIT_S = 2  # how long a refused request's unread body is waited for
 
 # ---------------------------------------------------------------------------
 # FILE-BACKED NARROW STATE (v0.5.0).
@@ -201,25 +210,95 @@ class InfrabotHandler(SimpleHTTPRequestHandler):
         self.send_header("Content-Type", "application/json")
         self.send_header("Content-Length", str(len(body)))
         self.end_headers()
-        self.wfile.write(body)
+        if self.command != "HEAD":
+            self.wfile.write(body)
+
+    def _refuse(self, code, why):
+        # The answer goes out first, then the body nobody read is taken in and
+        # dropped: a connection closed on unread bytes is reset, and the
+        # caller may never see the answer.
+        self.send_error(code, why)
+        try:
+            self.wfile.flush()
+            self.connection.settimeout(DRAIN_WAIT_S)
+            end = time.monotonic() + DRAIN_WAIT_S
+            left = min(int(self.headers.get("Content-Length") or 0), MAX_PAYLOAD_BYTES)
+            while left > 0 and time.monotonic() < end:
+                got = self.rfile.read1(min(left, 65536))
+                if not got:
+                    break
+                left -= len(got)
+        except (OSError, ValueError):
+            pass
+
+    def _own_host(self):
+        # One Host header, naming this server at the port it is bound to.
+        names = [h.strip().lower() for h in self.headers.get_all("Host", [])]
+        port = self.server.server_port
+        return len(names) == 1 and names[0] in ("127.0.0.1:%d" % port, "localhost:%d" % port)
+
+    def _own_page(self):
+        # A browser names the page a POST comes from; a program on this
+        # machine sends neither header. When named, it is this server's page,
+        # at the same address the request was sent to.
+        origins = self.headers.get_all("Origin", [])
+        sites = self.headers.get_all("Sec-Fetch-Site", [])
+        own = "http://" + self.headers["Host"].strip().lower()
+        return all(o.strip() == own for o in origins) and all(s.strip() == "same-origin" for s in sites)
+
+    def _is_json(self):
+        kind = self.headers.get("Content-Type") or ""
+        return kind.split(";", 1)[0].strip().lower() == "application/json"
+
+    def _not_found(self):
+        # Written as the inherited file service writes its own, so every
+        # path that is not served gets the same answer.
+        self.send_error(HTTPStatus.NOT_FOUND, "File not found")
+
+    def _served_name(self):
+        return self.path.split("?", 1)[0].split("#", 1)[0]
+
+    def translate_path(self, path):
+        # The file's place comes from SERVED_FILES, never from the request.
+        return str(APP_ROOT / SERVED_FILES[self._served_name()])
+
+    def list_directory(self, path):
+        self._not_found()
+        return None
+
+    def do_HEAD(self):
+        if self._serve_own():
+            super().do_HEAD()
 
     def do_GET(self):
-        # GET /state serves the authoritative narrow file; 404 as JSON so the
+        if self._serve_own():
+            super().do_GET()
+
+    def _serve_own(self):
+        """The part GET and HEAD share. True when the inherited file service
+        is to send one of SERVED_FILES; False when this has answered."""
+        if not self._own_host():
+            self._refuse(403, "the Host is not this server's address")
+            return False
+        # /state serves the authoritative narrow file; 404 as JSON so the
         # page's bootstrap path (absent file -> POST local state as rev 1)
-        # can tell "no file yet" from "no server". Everything else stays the
-        # inherited static file service.
-        if self.path == STATE_ENDPOINT_PATH:
+        # can tell "no file yet" from "no server".
+        if self._served_name() == STATE_ENDPOINT_PATH:
             rev, raw = read_state_file()
             if raw is None:
                 self._send_json(404, {"error": "no state file", "rev": 0})
-                return
+                return False
             self.send_response(200)
             self.send_header("Content-Type", "application/json")
             self.send_header("Content-Length", str(len(raw)))
             self.end_headers()
-            self.wfile.write(raw)
-            return
-        super().do_GET()
+            if self.command != "HEAD":
+                self.wfile.write(raw)
+            return False
+        if self._served_name() not in SERVED_FILES:
+            self._not_found()
+            return False
+        return True
 
     def _handle_state_post(self, raw):
         try:
@@ -275,11 +354,20 @@ class InfrabotHandler(SimpleHTTPRequestHandler):
         if not is_loopback(self.client_address[0]):
             self.send_error(403, "loopback only")
             return
+        if not self._own_host():
+            self._refuse(403, "the Host is not this server's address")
+            return
+        if not self._own_page():
+            self._refuse(403, "a POST comes from this server's own page or from a local program")
+            return
         if self.path == HEARTBEAT_ENDPOINT_PATH:
             self._handle_heartbeat_post()
             return
         if self.path not in (EXPORT_ENDPOINT_PATH, STATE_ENDPOINT_PATH):
-            self.send_error(404, "unknown endpoint")
+            self._refuse(404, "unknown endpoint")
+            return
+        if not self._is_json():
+            self._refuse(415, "send this with Content-Type: application/json")
             return
         try:
             length = int(self.headers.get("Content-Length", "0"))
@@ -287,7 +375,7 @@ class InfrabotHandler(SimpleHTTPRequestHandler):
             self.send_error(400, "bad Content-Length")
             return
         if length <= 0 or length > MAX_PAYLOAD_BYTES:
-            self.send_error(400, "payload length out of range")
+            self._refuse(400, "payload length out of range")
             return
         raw = self.rfile.read(length)
         if self.path == STATE_ENDPOINT_PATH:

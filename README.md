@@ -204,9 +204,10 @@ calls, the same two the page uses. `GET http://127.0.0.1:8119/state`
 returns it with a `rev` number (404 with `"rev": 0` before the first sync).
 `POST /state` with a body of `{"baseRev": <that rev>, "state": <the whole
 document, comms and network lists included>}` replaces it and answers
-`{"rev": <rev + 1>}`; a `baseRev` that is no longer current answers 409 with
-the current `rev` and writes nothing, so read again, re-apply your change,
-and post again. Every accepted write first copies the prior file under
+`{"rev": <rev + 1>}`; send it as `Content-Type: application/json`, or it
+answers 415 and writes nothing. A `baseRev` that is no longer current
+answers 409 with the current `rev` and writes nothing, so read again,
+re-apply your change, and post again. Every accepted write first copies the prior file under
 `state/backups/`. Change only the records you mean to change, keep every
 other key as read, and stamp each changed record's `updatedAt` with the
 current time, because an open tab merges the file back per record and the
@@ -224,7 +225,7 @@ for p in d["network"]:
         p["updatedAt"] = now.strftime("%Y-%m-%dT%H:%M:%S.") + "%03dZ" % (now.microsecond // 1000)
 json.dump({"baseRev": rev, "state": d}, open("post.json", "w"))
 EOF
-curl -s -X POST http://127.0.0.1:8119/state --data @post.json
+curl -s -X POST http://127.0.0.1:8119/state -H 'Content-Type: application/json' --data @post.json
 ```
 
 ## The call card
