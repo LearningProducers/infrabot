@@ -55,7 +55,9 @@ clone with no launcher), POST /export simply fails and the app falls back to
 its browser-download path unchanged. Nothing here is load-bearing for a
 stranger's clone.
 """
+import contextlib
 import datetime
+import hashlib
 import json
 import os
 import pathlib
@@ -63,10 +65,17 @@ import signal
 import socket
 import subprocess
 import sys
+import tempfile
+import threading
 import time
 from http import HTTPStatus
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from socketserver import TCPServer
+
+try:
+    import fcntl
+except ImportError:  # Windows has none; state_lock says what stands in for it
+    fcntl = None
 
 BIND_HOST = "127.0.0.1"
 # INFRABOT_PORT is a harness seam (v0.7.0): a check binds a free port beside
@@ -95,6 +104,10 @@ DRAIN_WAIT_S = 2  # how long a refused request's unread body is waited for
 #      baseRev does not match draws 409 + the current rev, never a write.
 #   B  DATED SNAPSHOT : every accepted write snapshots the prior file into
 #      STATE_BACKUPS_DIR first, so a lost race is recoverable, never gone.
+# Two more hold them together. ONE SAVE AT A TIME: a write reads, compares,
+# snapshots and replaces under one lock (state_lock), which every program that
+# writes this file takes. A FILE THAT CANNOT BE READ IS KEPT: it is never
+# replaced; a copy goes to STATE_BACKUPS_DIR and the answer says so.
 # ---------------------------------------------------------------------------
 STATE_ENDPOINT_PATH = "/state"
 HEARTBEAT_ENDPOINT_PATH = "/heartbeat"
@@ -115,6 +128,8 @@ STATE_DIR = resolve_state_dir()
 STATE_FILE = STATE_DIR / "infrabot_state.json"
 STATE_BACKUPS_DIR = STATE_DIR / "backups"
 STATE_HEARTBEAT_FILE = STATE_DIR / "heartbeat"
+STATE_LOCK_FILE = STATE_DIR / "infrabot_state.lock"  # never deleted, never written to
+STATE_LOCK_WAIT_S = 5
 # v0.7.0: the detached server's log and PID, beside the state (gitignored).
 SERVE_LOG_FILE = STATE_DIR / "serve.log"
 SERVE_PID_FILE = STATE_DIR / "serve.pid"
@@ -123,15 +138,84 @@ SERVE_STOP_WAIT_S = 10
 
 
 def read_state_file():
-    """-> (rev, raw bytes) of the current state file; (0, None) when absent
-    or unreadable-as-JSON (a corrupt file reads as rev 0 so the next write
-    snapshots it aside rather than silently building on it)."""
+    """-> (rev, raw bytes, why) of the current state file. No file: (0, None,
+    None). A whole one, an object with its comms and network lists: its rev (0
+    when it has none), its bytes, None. Anything else: why it cannot be used,
+    in words, with the bytes when they could be read."""
     try:
         raw = STATE_FILE.read_bytes()
-        rev = json.loads(raw).get("rev", 0)
-        return (rev if isinstance(rev, int) and rev >= 0 else 0), raw
-    except (OSError, ValueError):
-        return 0, None
+    except FileNotFoundError:
+        return 0, None, None
+    except OSError as e:
+        return 0, None, "it cannot be opened: %s" % e.strerror
+    try:
+        book = json.loads(raw)
+    except (ValueError, RecursionError):
+        return 0, raw, "it is not whole JSON"
+    if not isinstance(book, dict):
+        return 0, raw, "it is not an object"
+    for name in ("comms", "network"):
+        if not isinstance(book.get(name), list):
+            return 0, raw, "it has no %s list" % name
+    rev = book.get("rev", 0)
+    return (rev if type(rev) is int and rev >= 0 else 0), raw, None
+
+
+def write_whole(target, data):
+    """Put DATA at TARGET in one step: a temporary file of this write's own
+    beside it, then os.replace. On any failure the temporary file is removed
+    and TARGET is as it was."""
+    fd, tmp = tempfile.mkstemp(dir=str(target.parent), prefix=target.name + ".", suffix=".tmp")
+    try:
+        with os.fdopen(fd, "wb") as f:
+            f.write(data)
+            f.flush()
+            os.fsync(f.fileno())
+        os.replace(tmp, str(target))
+    except BaseException:
+        try:
+            os.unlink(tmp)
+        except OSError:
+            pass
+        raise
+
+
+class StateBusy(Exception):
+    """Another writer held the state lock for the whole wait."""
+
+
+_ONE_SAVE = threading.Lock()
+
+
+@contextlib.contextmanager
+def state_lock():
+    """Held while the state file is read, compared, snapshotted and replaced.
+    An flock on STATE_LOCK_FILE, not on the state file, which os.replace swaps
+    away: it shuts out this server's other threads and every other program
+    that takes it, and a program that ends lets go by itself. Where Python has
+    no flock, this server's own saves still go one at a time."""
+    if fcntl is None:
+        if not _ONE_SAVE.acquire(timeout=STATE_LOCK_WAIT_S):
+            raise StateBusy()
+        try:
+            yield
+        finally:
+            _ONE_SAVE.release()
+        return
+    fd = os.open(str(STATE_LOCK_FILE), os.O_RDWR | os.O_CREAT, 0o600)
+    try:
+        end = time.monotonic() + STATE_LOCK_WAIT_S
+        while True:
+            try:
+                fcntl.flock(fd, fcntl.LOCK_EX | fcntl.LOCK_NB)
+                break
+            except BlockingIOError:
+                if time.monotonic() >= end:
+                    raise StateBusy()
+                time.sleep(0.02)
+        yield
+    finally:
+        os.close(fd)
 
 
 def resolve_exports_dir():
@@ -284,7 +368,10 @@ class InfrabotHandler(SimpleHTTPRequestHandler):
         # page's bootstrap path (absent file -> POST local state as rev 1)
         # can tell "no file yet" from "no server".
         if self._served_name() == STATE_ENDPOINT_PATH:
-            rev, raw = read_state_file()
+            rev, raw, why = read_state_file()
+            if why:
+                self._send_damaged(raw, why)
+                return False
             if raw is None:
                 self._send_json(404, {"error": "no state file", "rev": 0})
                 return False
@@ -313,30 +400,58 @@ class InfrabotHandler(SimpleHTTPRequestHandler):
                 or not isinstance(payload["state"].get("network"), list)):
             self.send_error(400, "not a state sync payload")
             return
-        current_rev, current_raw = read_state_file()
-        if payload["baseRev"] != current_rev:
-            # Fence A: a writer building on a stale base never writes. The
-            # current rev rides back so the loser can refetch and re-merge.
-            self._send_json(409, {"error": "stale baseRev", "rev": current_rev})
-            return
-        new_rev = current_rev + 1
-        stored = dict(payload["state"])
-        stored["rev"] = new_rev
+        # The answer is sent once the lock is let go: a slow caller holds nothing.
         try:
             STATE_DIR.mkdir(parents=True, exist_ok=True)
-            if current_raw is not None:
-                # Fence B: the prior truth is snapshotted before it is
-                # replaced, UTC-stamped, so a lost race is recoverable.
-                STATE_BACKUPS_DIR.mkdir(parents=True, exist_ok=True)
-                stamp = datetime.datetime.now(datetime.timezone.utc).strftime("%Y%m%d-%H%M%S-%f")
-                (STATE_BACKUPS_DIR / ("infrabot_state_%s.json" % stamp)).write_bytes(current_raw)
-            tmp = STATE_FILE.with_name(STATE_FILE.name + ".tmp")
-            tmp.write_text(json.dumps(stored, indent=2, sort_keys=True), encoding="utf-8")
-            os.replace(tmp, STATE_FILE)
+            with state_lock():
+                current_rev, current_raw, why = read_state_file()
+                saved = not why and payload["baseRev"] == current_rev
+                if saved:
+                    self._replace_state(payload["state"], current_rev + 1, current_raw)
+        except StateBusy:
+            # 409, the one refusal the page answers by reading again and
+            # trying once more; nothing was written.
+            self._send_json(409, {"error": "state busy", "rev": read_state_file()[0]})
+            return
         except OSError as e:
             self.send_error(500, "state write failed: %s" % e)
             return
-        self._send_json(200, {"rev": new_rev})
+        if why:
+            self._send_damaged(current_raw, why)
+        elif saved:
+            self._send_json(200, {"rev": current_rev + 1})
+        else:
+            # Fence A: a writer building on a stale base never writes. The
+            # current rev rides back so the loser can refetch and re-merge.
+            self._send_json(409, {"error": "stale baseRev", "rev": current_rev})
+
+    def _replace_state(self, state, rev, prior):
+        # Called under the state lock and nowhere else.
+        if prior is not None:
+            # Fence B: the prior truth is snapshotted before it is
+            # replaced, UTC-stamped, so a lost race is recoverable.
+            STATE_BACKUPS_DIR.mkdir(parents=True, exist_ok=True)
+            stamp = datetime.datetime.now(datetime.timezone.utc).strftime("%Y%m%d-%H%M%S-%f")
+            write_whole(STATE_BACKUPS_DIR / ("infrabot_state_%s.json" % stamp), prior)
+        stored = dict(state)
+        stored["rev"] = rev
+        write_whole(STATE_FILE, json.dumps(stored, indent=2, sort_keys=True).encode("utf-8"))
+
+    def _send_damaged(self, raw, why):
+        # The file stays where it is. Its copy is named by its content, so
+        # asking again makes no second one.
+        kept = None
+        if raw is not None:
+            kept = "infrabot_state.damaged-" + hashlib.sha256(raw).hexdigest()[:12]
+            copy = STATE_BACKUPS_DIR / kept
+            try:
+                if not copy.exists():
+                    STATE_BACKUPS_DIR.mkdir(parents=True, exist_ok=True)
+                    write_whole(copy, raw)
+                    self.log_message("%s", "state file cannot be used, %s; not replaced, a copy is kept: backups/%s" % (why, kept))
+            except OSError:
+                kept = None
+        self._send_json(500, {"error": "state file damaged", "damaged": True, "why": why, "kept": kept})
 
     def _handle_heartbeat_post(self):
         # Fence C's beacon: the page beats while a tab is open; the external
@@ -396,9 +511,7 @@ class InfrabotHandler(SimpleHTTPRequestHandler):
         target = EXPORTS_DIR / (EXPORT_FILENAME % stamp)
         try:
             EXPORTS_DIR.mkdir(parents=True, exist_ok=True)
-            tmp = target.with_name(target.name + ".tmp")
-            tmp.write_bytes(raw)
-            os.replace(tmp, target)  # atomic; same-day overwrite by design
+            write_whole(target, raw)  # same-day overwrite by design
         except OSError as e:
             self.send_error(500, "export write failed: %s" % e)
             return
