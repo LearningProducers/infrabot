@@ -214,11 +214,25 @@ whole is never replaced: both calls answer 500 and say why, and a copy of it
 is kept under `state/backups/`. A list the body leaves out stays as the file
 has it; an empty list empties it. Change only the records you mean to change,
 keep every other key as read, and stamp each changed record's `updatedAt`
-with the current time. An open tab merges the file field by field. A field
-changed on one side stands; when both sides changed the same one, the tab
-keeps its own value and asks which stays. The time decides for a record the
-tab has not read from the file before: there the later copy wins. A note onto
-one card, end to end:
+with the current time.
+
+An open tab merges the file field by field:
+
+- A field changed on one side stands.
+- When both sides changed the same field, the tab keeps its own value and
+  asks which stays. The next two are the exceptions.
+- A status or a tier goes by its history. The rows of both sides are joined,
+  the newest row is the status, and the tab asks when the other side said
+  something else. So give a new status its own row in `statusHistory`, or a
+  new tier its own row in `tierHistory`, with the current time as its
+  `timestamp`.
+- The lists `history`, `touches`, `sources`, `support`, `met`, `coHosts` and a
+  call's `attempts` are joined with no question, so a row one side took out
+  can come back.
+- `updatedAt` decides for a record the tab has not read from the file before:
+  there the later copy wins.
+
+A note onto one card, end to end:
 
 ```bash
 curl -s http://127.0.0.1:8119/state > s.json
