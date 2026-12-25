@@ -3,7 +3,7 @@
 infrabot is a single-file HTML console for outreach, built so your AI agent
 does the researching and drafting and you do the sending. It runs on your
 machine: one HTML file, one small Python server, no build step, no
-dependencies beyond Python 3 and a browser. This README describes v0.23.9.
+dependencies beyond Python 3 and a browser. This README describes v0.23.10.
 
 ## What it does
 
@@ -471,6 +471,10 @@ Every check in `tests/` runs standalone from the repo root against the real
   gave it goes with it; a day you typed stays. Cards sent before this version
   count as they did. `reconcile.py` writes the same day the page's reports
   show.
+- **v0.23.10.** The name on a reply: when a model has left Groq's catalog
+  and another answers in its slot, the reply, the transcript and the copied
+  text carry the name of the one that answered. Earlier exchanges stay as
+  they are.
 
 ## Licenses
 
