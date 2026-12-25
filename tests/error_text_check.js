@@ -26,7 +26,8 @@ var b64=function(s){return Buffer.from(s).toString('base64');},each=function(s,f
 var WAYS=[['whole',function(k){return k;}],['after Bearer',function(k){return 'Bearer '+k;}],['cut in two by a line end',function(k){return k.slice(0,17)+'\n'+k.slice(17);}],['cut in two, words between',function(k){return k.slice(0,15)+' and then '+k.slice(15);}],
   ['its middle starred out',function(k){return k.slice(0,11)+'********'+k.slice(-9);}],['in other case',function(k){return k.toUpperCase();}],['in base64',b64],['in base64 with a word before it',function(k){return b64('Bearer '+k);}],['in base64 for an address',function(k){return b64('x:'+k).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');}],
   ['in hex',function(k){return each(k,hex);}],['for an address, each letter',function(k){return each(k,function(c){return '%'+hex(c).toUpperCase();});}],['as \\u escapes',function(k){return each(k,function(c){return '\\u00'+hex(c);});}],['as page entities',function(k){return each(k,function(c){return '&#'+c.charCodeAt(0)+';';});}],
-  ['letter by letter',function(k){return k.split('').join(' ');}],['in fives',function(k){return k.match(/.{1,5}/g).join('-');}],['backwards',function(k){return k.split('').reverse().join('');}]];
+  ['letter by letter',function(k){return k.split('').join(' ');}],['in fives',function(k){return k.match(/.{1,5}/g).join('-');}],['backwards',function(k){return k.split('').reverse().join('');}],
+  ['as a list of byte numbers',function(k){return JSON.stringify(Buffer.from(k));}],['as numbered bytes',function(k){return JSON.stringify(new Uint8Array(Buffer.from(k)));}],['as bytes in hex, one by one',function(k){return each(k,function(c){return '0x'+hex(c)+', ';});}]];
 // Every place text can end up, read back through every way above.
 function pieces(k){var out=[];for(var i=0;i+7<=k.length;i++)out.push(k.slice(i,i+7).toLowerCase());return out;}
 function found(text,key){
@@ -34,6 +35,7 @@ function found(text,key){
   forms.push(t.replace(/%([0-9a-f]{2})/gi,function(_,h){return String.fromCharCode(parseInt(h,16));}),t.replace(/\\+u00([0-9a-f]{2})/gi,function(_,h){return String.fromCharCode(parseInt(h,16));}),t.replace(/&(?:amp;)?#(\d+);/g,function(_,n){return String.fromCharCode(+n);}),t.split('').reverse().join(''),t.replace(/[^A-Za-z0-9_]/g,''),t.replace(/[^A-Za-z0-9]/g,''));
   (t.match(/[0-9a-f]{14,}/gi)||[]).forEach(function(h){forms.push(Buffer.from(h,'hex').toString('latin1'),Buffer.from(h.slice(1),'hex').toString('latin1'));});
   (t.match(/[A-Za-z0-9+\/_-]{10,}/g)||[]).forEach(function(b){for(var i=0;i<4;i++)forms.push(Buffer.from(b.slice(i),'base64').toString('latin1'));});
+  forms.push((t.replace(/\\*"\d+\\*"\s*:/g,'').match(/0x[0-9a-f]{2}|\d+/gi)||[]).map(function(n){return +n>31&&+n<127?String.fromCharCode(+n):'';}).join(''));
   var p=pieces(key).concat(pieces(key.replace(/_/g,'')));
   for(var i=0;i<forms.length;i++){var f=forms[i].toLowerCase();for(var j=0;j<p.length;j++)if(f.indexOf(p[j])>=0)return p[j];}
   return '';
@@ -83,6 +85,12 @@ function reply(p){return JSON.parse(p.run("JSON.stringify(state.councilHistory['
     var p=await fired(500,'A plain body, with an address https://example.com/a?b=c%20d and numbers 1234567890abcdef.');
     return p.warnings.join('\n').indexOf('A plain body, with an address https://example.com/a?b=c%20d and numbers 1234567890abcdef.')>0||p.warnings.join('\n');
   });
+  for(var long of [['backslashes','\\'],['backslashes, each with a u','\\u'],['percent signs','%'],['a percent sign and 25s','25','%'],['ampersands','&'],['an ampersand and amps','amp;','&'],['zeros in an entity','0','&#'],['zeros in a hex entity','0','&#x'],['digits','1'],['quotes and digits','"1'],['blanks after the wait',' ','try again in'],['digits after the wait','1','try again in '],['org ids','org_']])await (async function(l){
+    await attempt('S1 sixty thousand signs of '+l[0]+': the error is read at once',async function(){
+      var body=(l[2]||'')+l[1].repeat(Math.ceil(60000/l[1].length))+'!',t0=Date.now(),p=await fired(429,body),all=Date.now()-t0;
+      t0=Date.now();await fired(429,'short');return all-(Date.now()-t0)<700&&reply(p).error===true||all+' ms';
+    });
+  })(long);
   await attempt('N1 an answer that is not whole, and no answer at all: the same',async function(){
     var p=await fired(200,'half '+KEY),a=nowhere(p,KEY),t=reply(p).text;p=await fired('down','Failed: Bearer '+KEY+' is not a header value');var b=nowhere(p,KEY),u=reply(p).text;
     return !a&&!b&&/Unexpected token/.test(t)&&/Failed/.test(u)||[a,b,t,u].join(' / ');
