@@ -73,7 +73,7 @@ def ask(method, body=None):
 
 
 def save(base):
-    return ask("POST", json.dumps({"baseRev": base, "state": {"comms": [], "network": [{"id": "p1", "name": "Pat Sample"}]}}).encode())
+    return ask("POST", json.dumps({"baseRev": base, "state": {"comms": [], "network": [{"id": "p1", "name": "Fixture Sample"}]}}).encode())
 
 
 def copies():
