@@ -3,7 +3,7 @@
 infrabot is a single-file HTML console for outreach, built so your AI agent
 does the researching and drafting and you do the sending. It runs on your
 machine: one HTML file, one small Python server, no build step, no
-dependencies beyond Python 3 and a browser. This README describes v0.23.13.
+dependencies beyond Python 3 and a browser. This README describes v0.23.14.
 
 ## What it does
 
@@ -489,6 +489,9 @@ Every check in `tests/` runs standalone from the repo root against the real
 - **v0.23.13.** Errors read fast: a long provider error is read at once,
   whatever signs it is made of, and a key written as a list of byte numbers
   reads `[key]` too.
+- **v0.23.14.** New cards show their sends: a card made from this version
+  on says that its history is whole, so a card never sent is no send,
+  whatever day it was planned for. A card from before counts as it did.
 
 ## Licenses
 

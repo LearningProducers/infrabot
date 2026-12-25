@@ -162,6 +162,15 @@ def instant(value):
     return dt if dt.tzinfo else dt.replace(tzinfo=datetime.timezone.utc)
 
 
+def history_is_whole(comm, rows):
+    """historyIsWhole in infrabot.html: the card carries the mark of one made
+    since every move wrote its row, and its rows bear that out."""
+    return (comm.get("historyWhole") is True and bool(rows)
+            and rows[-1].get("status") == comm.get("status")
+            and all(not r.get("auto") or (i > 0 and rows[i - 1].get("status") == "sent")
+                    for i, r in enumerate(rows)))
+
+
 def derive_sent(comm, history):
     """The day a card was really sent, or ''. The page's own rule (sentRecord in
     infrabot.html); tests/send_cases.json holds both to one list of cases. A
@@ -170,7 +179,8 @@ def derive_sent(comm, history):
     card comes first, then the first standing row's own; a day later than the
     end of that send, on a card gone on to its next message, is the next one's.
     A card from before every move wrote its row counts by its day when its
-    status says it went out and its rows do not say otherwise."""
+    status says it went out and its rows do not say otherwise. A card whose
+    history is whole is not read that way (history_is_whole)."""
     status = str(comm.get("status") or "").lower()
     rows = [e for e in history if isinstance(e, dict)]
     given = str(comm.get("sentDate") or "").strip()
@@ -203,6 +213,8 @@ def derive_sent(comm, history):
         return local_date(live.get("timestamp"))
     if back:
         return ""
+    if history_is_whole(comm, rows):  # no sent row: a send only when it was logged late
+        return day if all(r.get("status") in ("replied", "ghosted", "dead") for r in rows) else ""
     if not day or status in ("sent", "replied"):
         return day
     if status not in ("ghosted", "dead"):

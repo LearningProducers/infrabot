@@ -881,5 +881,231 @@
    }
   ],
   "day": "2026-03-05"
+ },
+ {
+  "what": "history whole: never sent, its planned day passed, then closed",
+  "status": "dead",
+  "sentDate": "2026-03-03",
+  "statusHistory": [
+   {
+    "status": "draft",
+    "timestamp": "2026-03-01T18:00:00.000Z"
+   },
+   {
+    "status": "dead",
+    "timestamp": "2026-03-09T18:00:00.000Z"
+   }
+  ],
+  "day": null,
+  "historyWhole": true
+ },
+ {
+  "what": "history whole: never sent, its planned day passed, then quiet",
+  "status": "ghosted",
+  "sentDate": "2026-03-03",
+  "statusHistory": [
+   {
+    "status": "draft",
+    "timestamp": "2026-03-01T18:00:00.000Z"
+   },
+   {
+    "status": "ghosted",
+    "timestamp": "2026-03-09T18:00:00.000Z"
+   }
+  ],
+  "day": null,
+  "historyWhole": true
+ },
+ {
+  "what": "history whole: never sent, marked replied, a day ahead",
+  "status": "replied",
+  "sentDate": "2026-03-20",
+  "statusHistory": [
+   {
+    "status": "draft",
+    "timestamp": "2026-03-01T18:00:00.000Z"
+   },
+   {
+    "status": "replied",
+    "timestamp": "2026-03-09T18:00:00.000Z"
+   }
+  ],
+  "day": null,
+  "historyWhole": true
+ },
+ {
+  "what": "history whole: planned, never sent, marked replied",
+  "status": "replied",
+  "sentDate": "2026-03-20",
+  "statusHistory": [
+   {
+    "status": "draft",
+    "timestamp": "2026-03-01T18:00:00.000Z"
+   },
+   {
+    "status": "scheduled",
+    "timestamp": "2026-03-02T18:00:00.000Z"
+   },
+   {
+    "status": "replied",
+    "timestamp": "2026-03-09T18:00:00.000Z"
+   }
+  ],
+  "day": null,
+  "historyWhole": true
+ },
+ {
+  "what": "history whole: sent, then replied",
+  "status": "replied",
+  "sentDate": "2026-03-05",
+  "statusHistory": [
+   {
+    "status": "draft",
+    "timestamp": "2026-03-01T18:00:00.000Z"
+   },
+   {
+    "status": "sent",
+    "timestamp": "2026-03-05T18:00:00.000Z"
+   },
+   {
+    "status": "replied",
+    "timestamp": "2026-03-08T18:00:00.000Z"
+   }
+  ],
+  "day": "2026-03-05",
+  "historyWhole": true
+ },
+ {
+  "what": "history whole: sent, then swept quiet",
+  "status": "ghosted",
+  "sentDate": "2026-03-05",
+  "statusHistory": [
+   {
+    "status": "draft",
+    "timestamp": "2026-03-01T18:00:00.000Z"
+   },
+   {
+    "status": "sent",
+    "timestamp": "2026-03-05T18:00:00.000Z"
+   },
+   {
+    "status": "ghosted",
+    "timestamp": "2026-03-10T18:00:00.000Z",
+    "auto": true
+   }
+  ],
+  "day": "2026-03-05",
+  "historyWhole": true
+ },
+ {
+  "what": "history whole: taken back, then closed",
+  "status": "dead",
+  "sentDate": "2026-03-04",
+  "statusHistory": [
+   {
+    "status": "sent",
+    "timestamp": "2026-03-05T18:00:00.000Z"
+   },
+   {
+    "status": "draft",
+    "timestamp": "2026-03-06T18:00:00.000Z"
+   },
+   {
+    "status": "dead",
+    "timestamp": "2026-03-09T18:00:00.000Z"
+   }
+  ],
+  "day": null,
+  "historyWhole": true
+ },
+ {
+  "what": "history whole: logged late as quiet, with its day",
+  "status": "ghosted",
+  "sentDate": "2026-03-02",
+  "statusHistory": [
+   {
+    "status": "ghosted",
+    "timestamp": "2026-03-05T18:00:00.000Z"
+   }
+  ],
+  "day": "2026-03-02",
+  "historyWhole": true
+ },
+ {
+  "what": "history whole: logged late as replied, then closed",
+  "status": "dead",
+  "sentDate": "2026-03-02",
+  "statusHistory": [
+   {
+    "status": "replied",
+    "timestamp": "2026-03-05T18:00:00.000Z"
+   },
+   {
+    "status": "dead",
+    "timestamp": "2026-03-09T18:00:00.000Z"
+   }
+  ],
+  "day": "2026-03-02",
+  "historyWhole": true
+ },
+ {
+  "what": "the mark is there, and a program moved the card to sent with no row",
+  "status": "sent",
+  "sentDate": "2026-03-05",
+  "statusHistory": [
+   {
+    "status": "draft",
+    "timestamp": "2026-03-01T18:00:00.000Z"
+   }
+  ],
+  "day": "2026-03-05",
+  "historyWhole": true
+ },
+ {
+  "what": "the same, then swept quiet, which only a sent card is",
+  "status": "ghosted",
+  "sentDate": "2026-03-05",
+  "statusHistory": [
+   {
+    "status": "draft",
+    "timestamp": "2026-03-01T18:00:00.000Z"
+   },
+   {
+    "status": "ghosted",
+    "timestamp": "2026-03-11T18:00:00.000Z",
+    "auto": true
+   }
+  ],
+  "day": "2026-03-05",
+  "historyWhole": true
+ },
+ {
+  "what": "the mark is there, and a program marked it replied with no row",
+  "status": "replied",
+  "sentDate": "2026-03-05",
+  "statusHistory": [
+   {
+    "status": "draft",
+    "timestamp": "2026-03-01T18:00:00.000Z"
+   }
+  ],
+  "day": "2026-03-05",
+  "historyWhole": true
+ },
+ {
+  "what": "no mark: never sent as far as its rows tell, then closed after its day, as an old card is",
+  "status": "dead",
+  "sentDate": "2026-03-03",
+  "statusHistory": [
+   {
+    "status": "draft",
+    "timestamp": "2026-03-01T18:00:00.000Z"
+   },
+   {
+    "status": "dead",
+    "timestamp": "2026-03-09T18:00:00.000Z"
+   }
+  ],
+  "day": "2026-03-03"
  }
 ]

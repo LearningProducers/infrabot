@@ -41,7 +41,7 @@ def check(name, ok, detail=""):
 
 
 for n, case in enumerate(cases, 1):
-    comm = {"id": "c%d" % n, "status": case["status"], "sentDate": case["sentDate"], "statusHistory": case["statusHistory"]}
+    comm = dict({k: v for k, v in case.items() if k not in ("what", "day")}, id="c%d" % n)
     try:
         got = reconcile.mechanical_row(comm)["App Sent"]
     except Exception as e:  # a crash is the case's failure, not the check's end
@@ -51,7 +51,7 @@ for n, case in enumerate(cases, 1):
 tmp = pathlib.Path(tempfile.mkdtemp(prefix="infrabot-real-sends-"))
 shutil.copy(str(tool), str(tmp / "reconcile.py"))
 (tmp / "exports").mkdir()
-comms = [{"id": "c%02d" % n, "status": c["status"], "sentDate": c["sentDate"], "statusHistory": c["statusHistory"]} for n, c in enumerate(cases, 1)]
+comms = [dict({k: v for k, v in c.items() if k not in ("what", "day")}, id="c%02d" % n) for n, c in enumerate(cases, 1)]
 (tmp / "exports" / "infrabot_state_2026-03-31.json").write_text(json.dumps({"comms": comms, "network": []}))
 env = {k: v for k, v in os.environ.items() if k != "LPI_EXPORT_DIR"}
 run = subprocess.run([sys.executable, "-B", str(tmp / "reconcile.py")], capture_output=True, text=True, env=env)

@@ -409,6 +409,17 @@ async function agree(list){
     const h=a.rec('calls','x1');return h.closedAt===''&&h.door==='The desk'&&row('calls','x1').door==='The desk'&&(row('calls','x1').closedAt||'')===''&&!lines(a)||JSON.stringify([h.closedAt,h.door,row('calls','x1'),lines(a)]);
   });
 
+  await attempt('P9 the mark of a whole history: through the file to another page, kept when a program changes a field, gone when a program writes the card without it, and never given to a card from before',async function(){
+    const [a,b]=await pages(2),W=(p,id)=>(p.rec('comms',id)||{}).historyWhole;
+    a.run("openCommModal()");a.type('k-title','Marked here');a.run('closeCommModal()');const id=a.run('state.comms[state.comms.length-1].id');await a.save();await b.read();
+    const one=[W(a,id),row('comms',id).historyWhole,W(b,id),W(b,'k1')].join();
+    await elsewhere(function(s){s.comms.find(function(c){return c.id===id;}).hook='From a program';});b.run("openCommModal("+JSON.stringify(id)+")");b.type('k-subject','From the other page');b.run('closeCommModal()');await b.save();await a.read();
+    const two=[W(a,id),W(b,id),a.rec('comms',id).hook,a.rec('comms',id).subject].join();
+    await elsewhere(function(s){delete s.comms.find(function(c){return c.id===id;}).historyWhole;});await a.read();await b.read();await a.save();
+    const three=[W(a,id),W(b,id),row('comms',id).historyWhole,a.asks()].join();
+    return one==='true,true,true,'&&two==='true,true,From a program,From the other page'&&three===',,,'||[one,two,three].join(' | ');
+  });
+
   // --- T: two pages in one browser, and a page with no record of the file yet --------------------------
   await attempt('T1 two pages on one storage: the older page\'s copy, opened again, keeps the other\'s change',async function(){
     two=await pages(1);a=two[0];b=browser(a.storage);await b.open();await b.save();

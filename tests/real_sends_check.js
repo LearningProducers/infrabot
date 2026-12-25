@@ -26,7 +26,7 @@ function open(cards){
   var b=stub.book();b.councilHistory={};b.commsView='pipeline';if(cards)b.comms=cards;
   var m=new Map();m.set('earthinfra_state_v01',JSON.stringify(b));var p=stub.open(html,{storage:m,noDots:true});p.run('buildMap=renderMapPins');return p;
 }
-function card(c,i){return {id:'c'+i,title:c.what,direction:'outbound',channel:'email',target:'c'+i+'@example.com',city:'Denver',body:'x',status:c.status,sentDate:c.sentDate,createdAt:'2026-03-01T18:00:00.000Z',updatedAt:'2026-03-12T18:00:00.000Z',history:[],statusHistory:c.statusHistory};}
+function card(c,i){return Object.assign(c.historyWhole?{historyWhole:true}:{},{id:'c'+i,title:c.what,direction:'outbound',channel:'email',target:'c'+i+'@example.com',city:'Denver',body:'x',status:c.status,sentDate:c.sentDate,createdAt:'2026-03-01T18:00:00.000Z',updatedAt:'2026-03-12T18:00:00.000Z',history:[],statusHistory:c.statusHistory});}
 
 // --- C: the shared cases ------------------------------------------------------------
 var bare=open([]);
@@ -88,6 +88,50 @@ attempt('T6 the next one sent and taken back at once: the first still counts, an
 attempt('T7 the launch gives an old card the day of the send that stood',function(){
   var h=['draft','sent','replied','draft','sent'].map(function(s,i){return {status:s,timestamp:'2026-1'+(i<3?'0':'1')+'-0'+(i+2)+'T18:00:00.000Z'};});
   var p=open([card({what:'Old',status:'sent',sentDate:'',statusHistory:h},0)]);return rec(p,'c0').sentDate==='2026-10-03'||rec(p,'c0').sentDate;
+});
+
+// --- W: a card made from now on says that its history is whole ---------------------------
+function newest(p){return JSON.parse(p.run('JSON.stringify(state.comms[state.comms.length-1])'));}
+function moved(p,id,day,to){p.run("openCommModal('"+id+"')");type(p,'k-sentdate',day);p.runTimers(600);type(p,'k-status',to);p.runTimers(600);p.run('closeCommModal()');}
+function made(road){
+  var p=open();
+  if(road==='the form as it saves itself'){p.run('openCommModal()');type(p,'k-title','Made here');p.runTimers(600);p.run('closeCommModal()');}
+  if(road==='the form at its close'){p.run('openCommModal()');p.el('k-title').value='Made here';p.run('commitCommRecord()');p.run("hideModal('modal-comm');editingCommId=null");}
+  if(road==='a dossier')p.run("additiveImportComms({cards:[{title:'Made here',direction:'outbound',channel:'email',target:'made@example.com',city:'Denver',subject:'x',body:'y',status:'draft',sentDate:'',sources:[]}]})");
+  return p;
+}
+['the form as it saves itself','the form at its close','a dossier'].forEach(function(road){
+  attempt('W1 a card made by '+road+' carries the mark; never sent, its day passed, then closed or marked replied, it is no send',function(){
+    var bad=[];[['dead','2026-11-02'],['replied','2027-08-02']].forEach(function(m){
+      var p=made(road),r=newest(p),n=sends(p);if(r.title!=='Made here'||r.historyWhole!==true){bad.push('made: '+JSON.stringify([r.title,r.historyWhole]));return;}
+      moved(p,r.id,m[1],m[0]);if(newest(p).status!==m[0]||sends(p)!==n)bad.push(m[0]+' '+newest(p).status+' '+(sends(p)-n));});
+    return !bad.length||bad.join('; ');
+  });
+});
+attempt('W2 a card from before gets no mark when it is edited, moved, swept or put away, and counts as it did',function(){
+  var p=open(),n=sends(p);p.run("openCommModal('k1')");type(p,'k-hook','Edited');p.runTimers(600);p.run('closeCommModal()');moved(p,'k1','2026-11-02','dead');p.run("archiveComm('k2');autoArchiveStaleComms()");
+  return p.run('state.comms.filter(function(c){return "historyWhole" in c;}).length')===0&&sends(p)===n+1||sends(p)-n;
+});
+attempt('W3 a new card logged late, in its first sitting, as quiet, closed or replied, with its day: it counts, and its history does not say draft',function(){
+  var bad=[];['ghosted','dead','replied'].forEach(function(to){
+    var p=open(),n=sends(p);p.run('openCommModal()');type(p,'k-title','Logged late');p.runTimers(600);type(p,'k-sentdate','2026-11-02');p.runTimers(600);type(p,'k-status',to);p.runTimers(600);p.run('closeCommModal()');
+    var r=newest(p);if(sends(p)!==n+1||r.status!==to||r.statusHistory.map(function(x){return x.status;}).join()!==to)bad.push(to+' '+(sends(p)-n)+' '+JSON.stringify(r.statusHistory));});
+  return !bad.length||bad.join('; ');
+});
+attempt('W4 a marked card that a program moved to sent with no row, then put away or closed here: it still counts',function(){
+  var bad=[];['archive','sweep','form'].forEach(function(how){
+    var p=open([Object.assign(card({what:'Flipped',status:'sent',sentDate:'2026-11-02',statusHistory:[{status:'draft',timestamp:'2026-11-01T18:00:00.000Z'}],historyWhole:true},0))]);
+    if(how==='archive')p.run("archiveComm('c0')");if(how==='sweep')p.run('autoArchiveStaleComms()');if(how==='form')moved(p,'c0','2026-11-02','dead');
+    if(sends(p)!==1||rec(p,'c0').status==='sent')bad.push(how+' '+sends(p)+' '+rec(p,'c0').status);});
+  return !bad.length||bad.join('; ');
+});
+attempt('W5 the mark goes through a reload, the state export, IMPORT STATE and IMPORT JSON, and a card without one comes in without one',function(){
+  var p=made('a dossier'),id=newest(p).id,marks=function(q){return q.run('state.comms.filter(function(c){return c.historyWhole===true;}).map(function(c){return c.id;}).join()');};
+  var file=p.run('buildStateExport()'),whole=p.run('JSON.stringify(state)'),out=[];
+  out.push(marks(stub.open(html,{storage:p.storage,noDots:true})));
+  var q=open([]);q.pick('import-state-file',file);out.push(marks(q)+'/'+q.run('state.comms.length'));
+  q=open([]);q.pick('import-file',whole);out.push(marks(q)+'/'+q.run('state.comms.length'));
+  var n=p.run('state.comms.length');return out.join(' ')===[id,id+'/'+n,id+'/'+n].join(' ')||out.join(' ');
 });
 
 // --- Q: went quiet --------------------------------------------------------------------------
