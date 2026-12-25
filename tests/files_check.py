@@ -79,7 +79,7 @@ def same_404(name, path):
 
 
 for path in ("/", "/state/", "/state/infrabot_state.json", "/state/heartbeat", "/state/backups/", "/state/backups/one.json", "/exports/",
-             "/exports/infrabot_state_2026-01-02.json", "/tracker.csv", "/serve.py", "/tests", "/tests/", "/tests/a_check.js", "/.git/config"):
+             "/exports/infrabot_state_2026-01-02.json", "/tracker.csv", "/serve.py", "/tests", "/tests/", "/tests/a_check.js", "/.git/config", "//serve.py", "//tests/a_check.js"):
     same_404("N2 the one 404:", path)
 for path in ("/INFRABOT.HTML", "/./infrabot.html", "/tests/../infrabot.html", "/%69nfrabot.html", "/infrabot.html/", "infrabot.html", "/Dossier.txt"):
     same_404("N3 another spelling is not the page:", path)

@@ -14,6 +14,7 @@ request whose Host is not this server's address, or that has none or two; a
 POST whose Origin is not this server's own page; a POST the browser marks as
 coming from another site; a save or an export that is not sent as JSON. Every
 answer carries Cache-Control: no-store, and one to a large body still arrives.
+A caller slow to send the rest of a refused body is let go after 2 seconds.
 
 Run from the repo root:   python3 tests/callers_check.py
 Optional first argument: a path to a different serve.py to measure.
@@ -25,9 +26,11 @@ import json
 import os
 import pathlib
 import shutil
+import socket
 import sys
 import tempfile
 import threading
+import time
 
 here = pathlib.Path(__file__).resolve().parent
 serve_path = pathlib.Path(sys.argv[1]).resolve() if len(sys.argv) > 1 else here.parent / "serve.py"
@@ -170,6 +173,20 @@ check("P1 OPTIONS is not a success and allows nothing", status == 501 and not [k
 big = json.dumps({"baseRev": 4, "state": dict(book("Large"), pad="x" * 3000000)}).encode()
 seen = [ask("POST", "/state", [("Content-Type", "text/plain")], big)[0] for _ in range(20)]
 check("P2 the answer to a large body arrives, twenty times of twenty", seen == [415] * 20, seen)
+with socket.create_connection(("127.0.0.1", PORT), timeout=10) as slow:
+    slow.sendall(("POST /state HTTP/1.1\r\nHost: %s\r\nContent-Type: text/plain\r\nContent-Length: 100\r\n\r\n" % HERE).encode())
+    first = slow.recv(65536)
+    began = time.monotonic()
+    late = threading.Timer(1.9, lambda: slow.sendall(b"x"))
+    late.start()
+    try:
+        while slow.recv(65536):
+            pass
+    except OSError:
+        pass
+    held = time.monotonic() - began
+    late.join()
+check("P4 a slow caller has its answer at once and is let go after about 2 seconds, one late byte or not", b" 415 " in first and 1.5 < held < 2.6, "%.2f s" % held)
 status, _, _ = ask("POST", "/state", [JSON], save(4))
 check("P3 after all of it, the next save still lands on the same base", status == 200 and rev() == 5, status)
 

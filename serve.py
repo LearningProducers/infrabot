@@ -304,10 +304,10 @@ class InfrabotHandler(SimpleHTTPRequestHandler):
         self.send_error(code, why)
         try:
             self.wfile.flush()
-            self.connection.settimeout(DRAIN_WAIT_S)
             end = time.monotonic() + DRAIN_WAIT_S
             left = min(int(self.headers.get("Content-Length") or 0), MAX_PAYLOAD_BYTES)
             while left > 0 and time.monotonic() < end:
+                self.connection.settimeout(max(0.05, end - time.monotonic()))
                 got = self.rfile.read1(min(left, 65536))
                 if not got:
                     break
