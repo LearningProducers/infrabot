@@ -3,7 +3,7 @@
 infrabot is a single-file HTML console for outreach, built so your AI agent
 does the researching and drafting and you do the sending. It runs on your
 machine: one HTML file, one small Python server, no build step, no
-dependencies beyond Python 3 and a browser. This README describes v0.23.10.
+dependencies beyond Python 3 and a browser. This README describes v0.23.11.
 
 ## What it does
 
@@ -475,6 +475,10 @@ Every check in `tests/` runs standalone from the repo root against the real
   and another answers in its slot, the reply, the transcript and the copied
   text carry the name of the one that answered. Earlier exchanges stay as
   they are.
+- **v0.23.11.** An error without the key: when a provider's error repeats
+  the key, the page, the browser's console, the history, the transcript and
+  the exports carry `[key]` in its place. The rest of the error reads as
+  before.
 
 ## Licenses
 
