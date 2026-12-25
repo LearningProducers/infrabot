@@ -223,11 +223,12 @@ An open tab merges the file field by field:
   asks which stays. The next two are the exceptions.
 - A status or a tier goes by its history. The rows of both sides are joined,
   the newest row is the status, and the tab asks when the other side said
-  something else. A card's `sentDate` and an artifact's `delivered` go with
-  the status: when both sides changed the day, the file's stands, unless the
-  newest row is the tab's. So give a new status its own row in
-  `statusHistory`, or a new tier its own row in `tierHistory`, with the
-  current time as its `timestamp`.
+  something else; for a call, only when one side closed it and the other did
+  not. A card's `sentDate` and an artifact's `delivered` go with the status:
+  when both sides changed the day, the file's stands, unless the newest row
+  is the tab's. So give a new status its own row in `statusHistory`, or a new
+  tier its own row in `tierHistory`, with the current time as its
+  `timestamp`.
 - The lists `history`, `touches`, `sources`, `support`, `met`, `coHosts` and a
   call's `attempts` are joined with no question, so a row one side took out
   can come back.
