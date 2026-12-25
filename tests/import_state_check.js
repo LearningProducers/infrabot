@@ -121,6 +121,55 @@ attempt('I3 a number that reads like an ID the book holds stays its own record',
     return got!=='[5,2,4,2,3,1]'?got:p.toasts.join('|').indexOf(c[2])>=0||p.toasts.join('|');
   });
 });
+// --- K: a record the book already holds ---------------------------------------
+// The book's own IDs in the page's own form, as uid() makes them.
+var OWN={comms:'id_mjk2p0a1_q1w2e',network:'id_mjk2p0b2_r3t4y5'};
+function owned(){var b=stub.book();b.comms[0].id=OWN.comms;b.network[0].id=OWN.network;b.events[0].met=[OWN.network];b.network[0].metAt=[{eventId:b.events[0].id,title:b.events[0].title}];b.artifacts[0].openedCardId=OWN.comms;b.calls[0].contactId=OWN.network;return b;}
+function exported(b){return JSON.parse(openBook(b).run('buildStateExport()'));}
+function ids(p,list){return JSON.parse(p.run('JSON.stringify(state.'+list+'.map(function(r){return r.id;}))'));}
+function twice(p){return LISTS.filter(function(l){var all=ids(p,l);return new Set(all).size!==all.length;}).join();}
+attempt('K1 an export brought back after a card\'s target and a person\'s email changed: both are already there',function(){
+  var b=owned(),f=exported(b);f.comms=[f.comms[0]];f.network=[f.network[0]];f.events=[];f.artifacts=[];f.calls=[];
+  b.comms[0].target='moved@example.com';b.comms[0].title='Moved';b.network[0].email='new@example.org';b.network[0].name='Renamed';
+  var p=added(f,b),said=p.toasts.join(' | ');
+  return p.run(COUNT)===openBook(b).run(COUNT)&&!twice(p)&&p.run('state.comms[0].target+state.network[0].email')==='moved@example.comnew@example.org'&&/\+ 0 CONTACTS · 2 ALREADY PRESENT/.test(said)||p.run(COUNT)+' twice: '+twice(p)+' said: '+said;
+});
+attempt('K2 after it, one card and one person deleted take only themselves',function(){
+  var b=owned(),f=exported(b);b.comms[0].target='moved@example.com';b.network[0].email='new@example.org';b.network[0].name='Renamed';
+  var p=added(f,b).reloaded,c=ids(p,'comms').length,n=ids(p,'network').length;
+  p.run('editingCommId='+JSON.stringify(OWN.comms)+';deleteComm()');p.run('editingContactId='+JSON.stringify(OWN.network)+';deleteContact()');
+  return ids(p,'comms').length===c-1&&ids(p,'network').length===n-1||[c,ids(p,'comms').length,n,ids(p,'network').length].join();
+});
+attempt('K3 two different people, and two different cards, who both carry a "7": both stay, each on its own ID, links on their own',function(){
+  var b=stub.book();b.network[0].id='7';b.comms[0].id='7';b.events[0].met=['7'];b.calls[0].contactId='7';
+  var f=copy(file);f.network=[Object.assign(copy(f.network[0]),{id:'7',name:'Another Seven',email:'seven@example.com'})];f.comms=[Object.assign(copy(f.comms[0]),{id:'7',title:'Another card',target:'seven@example.com'})];
+  f.events=[Object.assign(copy(f.events[0]),{title:'A new room',url:'https://example.com/new',met:['7']})];f.calls=[Object.assign(copy(f.calls[0]),{company:'New Call Co',website:'https://example.com/newcall',phone:'555-0188',contactId:'7'})];f.artifacts=[Object.assign(copy(f.artifacts[0]),{title:'A new piece',url:'https://example.com/newpiece',openedCardId:'7'})];
+  var q=added(f,b).reloaded,who="(function(id){return (state.network.find(function(c){return c.id===id;})||{}).name;})";
+  var got=q.run("["+who+"(state.events.find(function(e){return e.title==='A new room';}).met[0]),"+who+"(state.calls.find(function(c){return c.company==='New Call Co';}).contactId),state.comms.find(function(c){return c.id===state.artifacts.find(function(a){return a.title==='A new piece';}).openedCardId;}).title,"+who+"('7'),state.comms.find(function(c){return c.id==='7';}).title].join(' | ')");
+  return !twice(q)&&got==='Another Seven | Another Seven | Another card | Person p1 | '+b.comms[0].title||'twice: '+twice(q)+' '+got;
+});
+attempt('K4 two records in one file under one ID: both come in, each on its own',function(){
+  var f=copy(file);f.comms=[Object.assign(copy(f.comms[0]),{id:OWN.comms}),Object.assign(copy(f.comms[1]),{id:OWN.comms})];f.network=[Object.assign(copy(f.network[0]),{id:OWN.network}),Object.assign(copy(f.network[1]),{id:OWN.network})];
+  var q=added(f).reloaded;return ids(q,'comms').length===2&&ids(q,'network').length===2&&!twice(q)||ids(q,'comms')+' '+ids(q,'network');
+});
+attempt('K5 a card the book holds under another ID: an artifact\'s link goes to the book\'s own',function(){
+  var f=copy(file),b=empty(),at=f.artifacts[0].openedCardId;b.comms=[Object.assign(copy(f.comms.find(function(c){return c.id===at;})),{id:'held-card'})];
+  var q=added(f,b).reloaded;return q.run('state.artifacts[0].openedCardId')==='held-card'||q.run('state.artifacts[0].openedCardId');
+});
+attempt('K6 the count names every record that was already there',function(){
+  var p=added(file);p.toasts.length=0;p.pick('import-state-file',JSON.stringify(file));var said=p.toasts.join(' | ');
+  return /0 COMMS \+ 0 CONTACTS · 16 ALREADY PRESENT/.test(said)||said;
+});
+attempt('K7 IDs like the page\'s own that another program wrote are not taken for it',function(){
+  var bad=['7','id_7','id_contact_7','id_material_7','id_location_12','k1','id_mjk2p0a1_','ID_mjk2p0a1_q1w2e'].filter(function(id){
+    var b=empty();b.network=[Object.assign(copy(file.network[0]),{id:id,name:'One',email:'one@example.com'})];
+    var q=added({comms:[],network:[Object.assign(copy(file.network[1]),{id:id,name:'Two',email:'two@example.com'})]},b);return ids(q,'network').length!==2||twice(q);});
+  return !bad.length||bad.join();
+});
+attempt('K8 an ID the page made is known as its own, two hundred of them',function(){
+  var p=openBook(empty());p.run("for(var i=0;i<200;i++)state.network.push(normalizePerson({id:uid(),name:'N'+i,email:'n'+i+'@example.com',touches:[]}));");var f=JSON.parse(p.run('buildStateExport()'));
+  p.run("state.network.forEach(function(c){c.email='x'+c.email;c.name='x'+c.name;})");p.pick('import-state-file',JSON.stringify(f));return ids(p,'network').length===200||ids(p,'network').length;
+});
 attempt('I8 a call\'s person who is in the book already: the call points at the book\'s own',function(){
   var b=empty();b.network=[Object.assign(copy(file.network[0]),{id:'held',name:'Held already'})];
   var f=copy(file);f.calls[0].contactId=f.network[0].id;f.events[0].met=[f.network[0].id];

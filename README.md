@@ -3,7 +3,7 @@
 infrabot is a single-file HTML console for outreach, built so your AI agent
 does the researching and drafting and you do the sending. It runs on your
 machine: one HTML file, one small Python server, no build step, no
-dependencies beyond Python 3 and a browser. This README describes v0.23.11.
+dependencies beyond Python 3 and a browser. This README describes v0.23.12.
 
 ## What it does
 
@@ -481,6 +481,11 @@ Every check in `tests/` runs standalone from the repo root against the real
   the key, the page, the browser's console, the history, the transcript and
   the exports carry `[key]` in its place. The rest of the error reads as
   before.
+- **v0.23.12.** IMPORT STATE knows its own: a card or a person the book
+  holds is counted as already present, also when its target or its email
+  changed since the file was made. Two different records that carry the
+  same ID both come in, each with its own links. The count names artifacts
+  and calls too.
 
 ## Licenses
 
