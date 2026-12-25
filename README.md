@@ -272,6 +272,8 @@ answers; it renders exactly as it did.
    changed state, key stripped), then double-click `reconcile.command`:
    `tracker.csv` updates to match, statuses and dates, nothing stale. The
    Notes column is yours; the tool never writes it.
+   A cell that begins with `=`, `+`, `-` or `@` gets an apostrophe before
+   it, so a spreadsheet shows it as text.
 
 ## The workshop pattern
 

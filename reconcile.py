@@ -30,6 +30,13 @@ FIELD DERIVATIONS, the two that are not verbatim:
                   auto-flagged one where present, else any ghosted entry).
                   Blank when the card never went quiet.
 
+A CELL IS TEXT. An app-owned cell that begins with a sign a spreadsheet
+reads as the start of something else (= + - @, a tab, a line end) is written
+with one apostrophe before it, so it shows as the text it is; a phone number
+keeps its + and every digit. The tool takes that apostrophe off when it reads
+its own rows back, so a comparison is always against the app's true text. The
+state file and the export are not touched, and neither is Notes.
+
 RECORD LAW. A tracker row whose App ID no longer appears in the export is
 CARRIED UNTOUCHED, never deleted: the live app view is not the record, and a
 wiped or deleted card must not erase its trail here.
@@ -56,9 +63,11 @@ default: --allow-outside-export-dir.
 """
 import csv
 import datetime
+import io
 import json
 import os
 import pathlib
+import re
 import sys
 
 APP_ROOT = pathlib.Path(__file__).resolve().parent
@@ -238,6 +247,31 @@ def mechanical_row(comm):
     }
 
 
+# Apostrophes of the text's own come first, so that a text which has one is
+# told apart from a text which was given one.
+NOT_AS_TEXT = re.compile("'*(?:[\\t\\r\\n]|\\s*[=+\\-@\uff1d\uff0b\uff0d\uff20])")
+
+
+def as_text(value):
+    return "'" + value if isinstance(value, str) and NOT_AS_TEXT.match(value) else value
+
+
+def true_text(cell):
+    return cell[1:] if isinstance(cell, str) and cell[:1] == "'" and NOT_AS_TEXT.match(cell) else cell
+
+
+def on_app_cells(row, change):
+    return {k: v if k in HUMAN_FIELDS else change(v) for k, v in row.items()}
+
+
+def csv_line(row):
+    """One row, ended by a line feed. The writer quotes a carriage return only
+    when its own line end holds one, so it writes that and the end is swapped."""
+    out = io.StringIO(newline="")
+    csv.DictWriter(out, fieldnames=HEADER, lineterminator="\r\n").writerow(row)
+    return out.getvalue()[:-2] + "\n"
+
+
 def read_tracker():
     """Existing rows in file order, plus an App ID index. Fail on any header
     drift or duplicate key: a surprising tracker is a thing to report, never
@@ -250,7 +284,7 @@ def read_tracker():
             fail("tracker.csv header is not the template header; refusing to "
                  "guess through a hand-restructured tracker. Expected: %s"
                  % ",".join(HEADER))
-        rows = [dict(r) for r in reader]
+        rows = [on_app_cells(r, true_text) for r in reader]
     index = {}
     for i, row in enumerate(rows):
         key = row.get("App ID", "")
@@ -293,9 +327,8 @@ def main():
 
     tmp = TRACKER.with_name(TRACKER.name + ".tmp")
     with open(tmp, "w", newline="", encoding="utf-8") as f:
-        writer = csv.DictWriter(f, fieldnames=HEADER, lineterminator="\n")
-        writer.writeheader()
-        writer.writerows(rows)
+        f.write(csv_line(dict(zip(HEADER, HEADER))))
+        f.writelines(csv_line(on_app_cells(row, as_text)) for row in rows)
     os.replace(tmp, TRACKER)
 
     print("reconciled %s -> %s" % (export_path.name, TRACKER.name))
