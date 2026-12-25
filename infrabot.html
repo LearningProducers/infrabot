@@ -2,7 +2,7 @@
 <!--
 ╔══════════════════════════════════════════════════════════════════════════════╗
 ║  INFRABOT — FILE MAP                                                       ║
-║  v0.23.2 (THE SEND DATE) 26-12-03                                            ║
+║  v0.23.3 (EVERY VALUE AS TEXT) 26-12-25                                      ║
 ╠══════════════════════════════════════════════════════════════════════════════╣
 ║                                                                              ║
 ║  Single-file static HTML. Section line ranges below act as a TOC             ║
@@ -11,81 +11,81 @@
 ║  rewrites them; a stale range or a missing anchor fails the check).          ║
 ║                                                                              ║
 ║  ── HEAD ────────────────────────────────────────────────────────────        ║
-║  L     1–  508  DOCTYPE, FILE MAP comment, <html><head>, meta, title         ║
+║  L     1–  513  DOCTYPE, FILE MAP comment, <html><head>, meta, title         ║
 ║                                                                              ║
 ║  ── CSS ─────────────────────────────────────────────────────────────        ║
-║  L   510–  536  :root, CSS variables, fonts, reset, body                     ║
-║  L   537–  594  SHELL — app shell, header, top bar, tabs, main               ║
-║  L   595–  637  *** v3.3 MAP — 1800x900, hover-magnify, city popup           ║
-║  L   638–  655  CLOCKS — live clock grid                                     ║
-║  L   656–  749  CARDS — contact card, comm card, status pills                ║
-║  L   750–  776  TRIAGE BAR (v3.0) — DRAFTS/PIPELINE/ARCHIVE/REPORTS          ║
-║  L   777–  786  REPORTS PANEL (v3.0) — monthly accordion                     ║
-║  L   787–  792  EMPTY: state placeholder                                     ║
-║  L   793–  816  MODAL — bg, box, header, footer                              ║
-║  L   817–  832  DRAWER — settings drawer + backdrop                          ║
-║  L   833–  838  COUNCIL: stream items (legacy reused)                        ║
-║  L   839–  845  TOAST: notification                                          ║
-║  L   846–  921  STATS: grid + profile block                                  ║
-║  L   922–  944  CREW BLOCK — Groq key row, council slots                     ║
-║  L   945–  966  INLINE COUNCIL SURFACE — ctx strip, resp grid                ║
-║  L   967–  972  Per-response copy button (v1.2)                              ║
-║  L   973–  992  MEMORY INSPECTOR (v1.3)                                      ║
-║  L   993–  999  v1.4: Foundation context source blocks                       ║
-║  L  1000– 1084  FULLSCREEN OVERLAY for response boxes                        ║
-║  L  1085– 1111  INSIGHT VAULT                                                ║
+║  L   515–  541  :root, CSS variables, fonts, reset, body                     ║
+║  L   542–  599  SHELL — app shell, header, top bar, tabs, main               ║
+║  L   600–  642  *** v3.3 MAP — 1800x900, hover-magnify, city popup           ║
+║  L   643–  660  CLOCKS — live clock grid                                     ║
+║  L   661–  754  CARDS — contact card, comm card, status pills                ║
+║  L   755–  781  TRIAGE BAR (v3.0) — DRAFTS/PIPELINE/ARCHIVE/REPORTS          ║
+║  L   782–  791  REPORTS PANEL (v3.0) — monthly accordion                     ║
+║  L   792–  797  EMPTY: state placeholder                                     ║
+║  L   798–  821  MODAL — bg, box, header, footer                              ║
+║  L   822–  837  DRAWER — settings drawer + backdrop                          ║
+║  L   838–  843  COUNCIL: stream items (legacy reused)                        ║
+║  L   844–  850  TOAST: notification                                          ║
+║  L   851–  926  STATS: grid + profile block                                  ║
+║  L   927–  949  CREW BLOCK — Groq key row, council slots                     ║
+║  L   950–  971  INLINE COUNCIL SURFACE — ctx strip, resp grid                ║
+║  L   972–  977  Per-response copy button (v1.2)                              ║
+║  L   978–  997  MEMORY INSPECTOR (v1.3)                                      ║
+║  L   998– 1004  v1.4: Foundation context source blocks                       ║
+║  L  1005– 1089  FULLSCREEN OVERLAY for response boxes                        ║
+║  L  1090– 1116  INSIGHT VAULT                                                ║
 ║                                                                              ║
 ║  ── HTML BODY ───────────────────────────────────────────────────────        ║
-║  L  1116– 1134  APP: shell — header, brand, top clock, settings              ║
-║  L  1135– 1142  TABS: nav — OVERVIEW/NETWORK/COMMS/VAULT                     ║
-║  L  1143– 1181  TAB-OVERVIEW — map, clocks, by month, today, profile         ║
-║  L  1182– 1191  TAB-NETWORK — contacts list                                  ║
-║  L  1192– 1285  TAB-COMMS — crew block (Groq) + comms list                   ║
-║  L  1286– 1300  TAB-VAULT — insights                                         ║
-║  L  1301– 1430  MODAL-CONTACT — add/edit contact                             ║
-║  L  1431– 1471  MODAL-COMM — add/edit communication                          ║
-║  L  1472– 1493  MODAL-PROFILE — edit your profile                            ║
-║  L  1494– 1508  MODAL-CLOCK — add world clock                                ║
-║  L  1509– 1524  MODAL-INSIGHT — add/edit insight                             ║
-║  L  1525– 1558  DRAWER — profile, data, version footer                       ║
-║  L  1559– 1578  FS-OVERLAY — fullscreen response viewer                      ║
-║  L  1579– 1590  MODAL-MEM — memory inspector                                 ║
-║  L  1591– 1597  *** MODAL-CITY (v3.3) — city pin popup ***                   ║
-║  L  1598– 1599  TOAST: container                                             ║
+║  L  1121– 1139  APP: shell — header, brand, top clock, settings              ║
+║  L  1140– 1147  TABS: nav — OVERVIEW/NETWORK/COMMS/VAULT                     ║
+║  L  1148– 1186  TAB-OVERVIEW — map, clocks, by month, today, profile         ║
+║  L  1187– 1196  TAB-NETWORK — contacts list                                  ║
+║  L  1197– 1290  TAB-COMMS — crew block (Groq) + comms list                   ║
+║  L  1291– 1305  TAB-VAULT — insights                                         ║
+║  L  1306– 1435  MODAL-CONTACT — add/edit contact                             ║
+║  L  1436– 1476  MODAL-COMM — add/edit communication                          ║
+║  L  1477– 1498  MODAL-PROFILE — edit your profile                            ║
+║  L  1499– 1513  MODAL-CLOCK — add world clock                                ║
+║  L  1514– 1529  MODAL-INSIGHT — add/edit insight                             ║
+║  L  1530– 1563  DRAWER — profile, data, version footer                       ║
+║  L  1564– 1583  FS-OVERLAY — fullscreen response viewer                      ║
+║  L  1584– 1595  MODAL-MEM — memory inspector                                 ║
+║  L  1596– 1602  *** MODAL-CITY (v3.3) — city pin popup ***                   ║
+║  L  1603– 1604  TOAST: container                                             ║
 ║                                                                              ║
 ║  ── JS ──────────────────────────────────────────────────────────────        ║
-║  L  1602– 1812  APP_VERSION + constants: *_KEY, MAX_PRIOR_DRAFTS, TZ         ║
-║  L  1813– 2092  COUNCIL_SYSTEM_BASE doctrine + buildSystemPrompt             ║
-║  L  2093– 2130  g, esc, uid, toast helpers + state globals                   ║
-║  L  2131– 2636  freshState, loadState (migrations), saveState                ║
-║  L  2637– 2862  fmtClockHMS, fmtTzShort, fmtDateShort (clock formatters)     ║
-║  L  2863– 2901  launchApp (gate flow removed in v0.2.5)                      ║
-║  L  2902– 2947  populateTimezoneSelects, startLiveClock (live clock loop)    ║
-║  L  2948– 4687  switchTab, renderAll, renderOverview, renderNetwork          ║
-║  L  4688– 4809  getCommBucket + age helpers, setCommsView                    ║
-║  L  4810– 5181  AUTO_ARCHIVE_DAYS + autoArchiveStaleComms (v3.2)             ║
-║  L  5182– 5408  renderComms — full status/triage rendering                   ║
-║  L  5409– 5442  archiveComm + reviveComm                                     ║
-║  L  5443– 5569  renderReportsPanel + computeMonthStats                       ║
-║  L  5570– 5787  *** v3.3 downloadMonthReport — slim format ***               ║
-║  L  5788– 6061  MAP_W: map data — MAP_W/H, projection, polys, coords         ║
-║  L  6062– 6112  resolveStateFallback, resolveCity, pointInPolygon            ║
-║  L  6113– 6393  *** v3.3 buildMap: map render — pin builders ***             ║
-║  L  6394– 6544  showModal, hideModal, contact CRUD, logTouch, openComm       ║
-║  L  6545– 6612  *** openCityPopup (v3.3) + updateCityHint ***                ║
-║  L  6613– 6903  commitCommRecord, closeCommModal, deleteComm,                ║
+║  L  1607– 1817  APP_VERSION + constants: *_KEY, MAX_PRIOR_DRAFTS, TZ         ║
+║  L  1818– 2097  COUNCIL_SYSTEM_BASE doctrine + buildSystemPrompt             ║
+║  L  2098– 2135  g, esc, uid, toast helpers + state globals                   ║
+║  L  2136– 2641  freshState, loadState (migrations), saveState                ║
+║  L  2642– 2867  fmtClockHMS, fmtTzShort, fmtDateShort (clock formatters)     ║
+║  L  2868– 2906  launchApp (gate flow removed in v0.2.5)                      ║
+║  L  2907– 2952  populateTimezoneSelects, startLiveClock (live clock loop)    ║
+║  L  2953– 4692  switchTab, renderAll, renderOverview, renderNetwork          ║
+║  L  4693– 4814  getCommBucket + age helpers, setCommsView                    ║
+║  L  4815– 5186  AUTO_ARCHIVE_DAYS + autoArchiveStaleComms (v3.2)             ║
+║  L  5187– 5413  renderComms — full status/triage rendering                   ║
+║  L  5414– 5447  archiveComm + reviveComm                                     ║
+║  L  5448– 5574  renderReportsPanel + computeMonthStats                       ║
+║  L  5575– 5792  *** v3.3 downloadMonthReport — slim format ***               ║
+║  L  5793– 6066  MAP_W: map data — MAP_W/H, projection, polys, coords         ║
+║  L  6067– 6117  resolveStateFallback, resolveCity, pointInPolygon            ║
+║  L  6118– 6398  *** v3.3 buildMap: map render — pin builders ***             ║
+║  L  6399– 6549  showModal, hideModal, contact CRUD, logTouch, openComm       ║
+║  L  6550– 6617  *** openCityPopup (v3.3) + updateCityHint ***                ║
+║  L  6618– 6908  commitCommRecord, closeCommModal, deleteComm,                ║
 ║                 commPlainText / COPY ALL helpers                             ║
 ║                 + councilTranscriptText / downloadCouncilTranscript (v4.1.0) ║
-║  L  6904– 7018  *** INSIGHT VAULT *** — render/open/save/delete              ║
-║  L  7019– 7049  saveProfile + clock save/remove                              ║
-║  L  7050– 7203  openCouncil, closeCouncil, refreshUI, renderStream           ║
-║  L  7204– 7383  buildCouncilContext (system+profile+body+intel)              ║
-║  L  7384– 7628  callGroq, fireSlot, clearCouncilHistory, wipeMem             ║
-║  L  7629– 8047  TTS (Web Speech) + Memory Inspector modal                    ║
-║  L  8048– 8411  EXPAND TO FULLSCREEN OVERLAY — open/close/render/size        ║
-║  L  8412– 8423  initCrewBlock, drawer toggle, crew status                    ║
-║  L  8424– 8468  saveGroqKey, clearGroqKey                                    ║
-║  L  8469– 9449  exportAll, importJson, wipeAll                               ║
+║  L  6909– 7023  *** INSIGHT VAULT *** — render/open/save/delete              ║
+║  L  7024– 7054  saveProfile + clock save/remove                              ║
+║  L  7055– 7208  openCouncil, closeCouncil, refreshUI, renderStream           ║
+║  L  7209– 7388  buildCouncilContext (system+profile+body+intel)              ║
+║  L  7389– 7633  callGroq, fireSlot, clearCouncilHistory, wipeMem             ║
+║  L  7634– 8052  TTS (Web Speech) + Memory Inspector modal                    ║
+║  L  8053– 8416  EXPAND TO FULLSCREEN OVERLAY — open/close/render/size        ║
+║  L  8417– 8428  initCrewBlock, drawer toggle, crew status                    ║
+║  L  8429– 8473  saveGroqKey, clearGroqKey                                    ║
+║  L  8474– 9454  exportAll, importJson, wipeAll                               ║
 ║  ·  v4.7.0 READ LOOP: parseDossierText + additiveImportComms +              ║
 ║      importDraftsFile + fetchDossierOnLoad (before wipeAll; grep by name)    ║
 ║  ·  v0.2.0 STATUS MIRROR: buildStatusMirror + exportStatusMirror            ║
@@ -468,7 +468,12 @@
 ║      entry, never a seed's; mergeServerState runs it on the merged comms     ║
 ║      and owes the file a sync. reviveComm takes a real day only.             ║
 ║      tests/sent_date_check.js, tests/state_merge_check.js.                   ║
-║  L  9450– 9791  wireEvents + DOMContentLoaded boot                           ║
+║  ·  v0.23.3 EVERY VALUE AS TEXT: every insight opens from its OPEN button,   ║
+║      whatever characters its ID holds. Two more places use the one helper    ║
+║      for drawn values, and LOG on a call card reads the menu beside it.      ║
+║      tests/drawn_text_check.js runs the whole page on an invented book,      ║
+║      through tests/page_stub.js.                                             ║
+║  L  9455– 9796  wireEvents + DOMContentLoaded boot                           ║
 ║                                                                              ║
 ║  ── DOCTRINE LOCK ───────────────────────────────────────────────────        ║
 ║  · L ranges computed by tests/file_map_check.js --write on every ship        ║
@@ -1127,7 +1132,7 @@ textarea{font-family:var(--sans);font-size:14px;line-height:1.6;resize:vertical;
       <span class="city" id="top-clock-city">HOME · CHICAGO</span>
     </div>
     <div class="top-actions">
-      <span class="version-pill" title="INFRABOT build">v0.23.2</span>
+      <span class="version-pill" title="INFRABOT build">v0.23.3</span>
       <button class="icon-btn" id="btn-drawer">⚙ <span class="drawer-label-full">SETTINGS</span></button>
     </div>
   </header>
@@ -1552,7 +1557,7 @@ textarea{font-family:var(--sans);font-size:14px;line-height:1.6;resize:vertical;
   </div>
 
   <div class="drawer-block" style="border-bottom:none">
-    <p class="tiny dim mono">INFRABOT v0.23.2 · LPI · Single-user · In-person first · Email last</p>
+    <p class="tiny dim mono">INFRABOT v0.23.3 · LPI · Single-user · In-person first · Email last</p>
   </div>
 </div>
 
@@ -1599,7 +1604,7 @@ textarea{font-family:var(--sans);font-size:14px;line-height:1.6;resize:vertical;
 
 <script>
 'use strict';
-const APP_VERSION='infrabot-v0.23.2';
+const APP_VERSION='infrabot-v0.23.3';
 // v0.2.3 HUMANIZED STATUS LABELS (display layer ONLY). The stored status
 // VALUES ('ghosted','dead') are permanent data anchors, same law as the
 // earthinfra_* storage keys (see D-NAME guard): statusHistory, the mirror
@@ -6932,7 +6937,7 @@ function renderVault(){
       ${ins.note?`<div class="insight-note">${esc(ins.note)}</div>`:''}
       ${tagsHtml}
       <div class="insight-actions">
-        <button class="btn ghost" data-act="edit-insight" data-id="${ins.id}">OPEN</button>
+        <button class="btn ghost" data-act="edit-insight" data-id="${esc(ins.id)}">OPEN</button>
       </div>
     </div>`;
   });
@@ -8031,7 +8036,7 @@ ${c.notes||'(none recorded)'}
 
   if(evicted>0){
     html+=`<div class="mem-section-h">// EVICTED · ${evicted} OLDER TURN${evicted===1?'':'S'} (NOT SENT TO MODEL)</div>`;
-    html+=`<div class="mem-evicted-note">These turns happened in this context but are no longer being sent to ${label} on each fire. They still appear in the response box scrollback because the UI keeps the full thread — but the model itself has forgotten them. This is the auto-eviction working as designed. (Note: if your prompt or body referenced one of these turns, the model may still infer some context from PRIOR DRAFT VERSIONS or the current body — those are sent regardless.)</div>`;
+    html+=`<div class="mem-evicted-note">These turns happened in this context but are no longer being sent to ${esc(label)} on each fire. They still appear in the response box scrollback because the UI keeps the full thread — but the model itself has forgotten them. This is the auto-eviction working as designed. (Note: if your prompt or body referenced one of these turns, the model may still infer some context from PRIOR DRAFT VERSIONS or the current body — those are sent regardless.)</div>`;
     const evictedTurns=slotHistory.slice(0,evicted);
     evictedTurns.forEach((ex,i)=>{
       html+=`<div class="mem-turn evicted">
@@ -9490,7 +9495,7 @@ function wireEvents(){
     if(act==='skip-event')quickEventStatus(id,'skipped');
     if(act==='block-host')blockHost(id);
     if(act==='edit-call')openCallModal(id);
-    if(act==='log-call'){const sel=g('network-body').querySelector('select[data-log-for="'+id+'"]');quickLogAttempt(id,sel?sel.value:'');}
+    if(act==='log-call'){const sel=btn.closest('.call-log').querySelector('select');quickLogAttempt(id,sel.value);} // the menu beside the button, whatever the ID holds
     if(act==='close-call')quickCloseCall(id);
     if(act==='reopen-call')quickReopenCall(id);
   });
