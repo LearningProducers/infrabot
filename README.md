@@ -211,7 +211,8 @@ re-apply your change, and post again. A 409 also comes back when another
 writer has held the file for five seconds: do the same. Every accepted write
 first copies the prior file under `state/backups/`. A state file that is not
 whole is never replaced: both calls answer 500 and say why, and a copy of it
-is kept under `state/backups/`. Change only the records you mean to change,
+is kept under `state/backups/`. A list the body leaves out stays as the file
+has it; an empty list empties it. Change only the records you mean to change,
 keep every other key as read, and stamp each changed record's `updatedAt`
 with the current time, because an open tab merges the file back per record
 and the newer copy wins. A note onto one card, end to end:

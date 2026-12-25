@@ -473,6 +473,11 @@ class InfrabotHandler(SimpleHTTPRequestHandler):
             stamp = datetime.datetime.now(datetime.timezone.utc).strftime("%Y%m%d-%H%M%S-%f")
             write_whole(backups / ("infrabot_state_%s.json" % stamp), prior)
         stored = dict(state)
+        # A list this save leaves out says nothing about the records in it:
+        # the file's own stays. One that is there and empty means empty.
+        for name, held in (json.loads(prior) if prior is not None else {}).items():
+            if isinstance(held, list) and not isinstance(stored.get(name), list):
+                stored[name] = held
         stored["rev"] = rev
         write_whole(STATE_FILE, json.dumps(stored, indent=2, sort_keys=True).encode("utf-8"))
 
