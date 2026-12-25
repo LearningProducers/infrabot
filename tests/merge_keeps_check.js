@@ -346,6 +346,13 @@ async function agree(list){
     await b.open();await b.save();
     var f=[row('comms','k2').hook,row('comms','k3').subject];return f.join('|')==='Changed in the first page|Changed in the second'||f.join('|');
   });
+  await attempt('T1b a deletion in one tab, any save in the other, and a third page: the file and all three agree',async function(){
+    two=await pages(2);a=two[0];var c=two[1];b=browser(a.storage);await b.open();await b.save();
+    a.run(DELETE.comms[0]);b.run("openCommModal('k2')");b.type('k-hook','From the second tab');b.run('closeCommModal()');await b.save();await a.save();
+    if(row('comms','k3'))return 'the file still has it';
+    if(row('comms','k2').hook!=='From the second tab')return 'the file has '+row('comms','k2').hook;
+    return agree([a,b,c]);
+  });
   await attempt('T2 storage written by an earlier version has no fingerprints: the newer record wins, as before',async function(){
     [a]=await pages(1);Array.from(a.storage.keys()).filter(function(k){return !/state_v01|state_backup|synced_ids/.test(k);}).forEach(function(k){a.storage.delete(k);});
     await elsewhere(function(s){reply(s,'k2');});await a.open();await a.save();
