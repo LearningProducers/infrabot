@@ -126,6 +126,18 @@ attempt('W15 three hundred acts in two tabs, opened again now and then: every ca
   return why||Object.keys(want).length>20||'too few cards: '+Object.keys(want).length;
 });
 
+attempt('W16 a book from before with source rows of three fields, one corrected in a tab, any save in the other: the rows of the correction, each once',function(){
+  tabs(function(b){b.comms[1].sources=[{claim:'First claim',url:'https://example.com/1',section:'para 1'},{claim:'Second claim',url:'https://example.com/2',section:'para 2'}];});
+  one.run("openCommModal('k2')");type(one,'k-sources','First claim https://example.com/1 para 1\nSecond claim, corrected https://example.com/2 para 2');one.run('closeCommModal()');anySave(two);again();
+  var t=rec(one,'comms','k2').sources.map(function(s){return s.claim;}).join();return t==='First claim,Second claim, corrected'&&lines(two)===''||t+' '+lines(two);
+});
+attempt('W17 records of a few fields, deleted in one tab, go in the other too, with no line',function(){
+  var slim={comms:{title:'Slim card',status:'draft'},network:{name:'Slim Person'},events:{title:'Slim room',whyThisRoom:'x'},artifacts:{title:'Slim piece',whyItEarned:'x'},calls:{company:'Slim Co',hook:'x'}};
+  tabs(function(b){Object.keys(slim).forEach(function(l){b[l].push(Object.assign({id:'slim'},slim[l]));});});anySave(two);
+  one.run("editingCommId='slim';deleteComm();editingContactId='slim';deleteContact();editingEventId='slim';deleteEvent();editingArtifactId='slim';deleteArtifact();editingCallId='slim';deleteCall()");anySave(two);again();
+  var left=Object.keys(slim).filter(function(l){return rec(one,l,'slim');});return !left.length&&lines(one)===''||left+' '+lines(one);
+});
+
 // --- the store's room ----------------------------------------------------------------------
 attempt('B1 a store with room for the book and its second copy, and not for the fingerprints, keeps the two copies',function(){
   store=new Map();store.set(KEY,start());one=open(store);one.run('syncBase().seen=listsMarks(state);saveState()');var size=store.get(KEY).length;

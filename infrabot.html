@@ -85,7 +85,7 @@
 ║  L  8219– 8582  EXPAND TO FULLSCREEN OVERLAY — open/close/render/size        ║
 ║  L  8583– 8594  initCrewBlock, drawer toggle, crew status                    ║
 ║  L  8595– 8639  saveGroqKey, clearGroqKey                                    ║
-║  L  8640– 10179  exportAll, importJson, wipeAll                              ║
+║  L  8640– 10190  exportAll, importJson, wipeAll                              ║
 ║  ·  v4.7.0 READ LOOP: parseDossierText + additiveImportComms +              ║
 ║      importDraftsFile + fetchDossierOnLoad (before wipeAll; grep by name)    ║
 ║  ·  v0.2.0 STATUS MIRROR: buildStatusMirror + exportStatusMirror            ║
@@ -508,7 +508,7 @@
 ║      deleted stands in both, an open form included. In a nearly full store   ║
 ║      the fingerprints give way before the book's second copy.                ║
 ║      tests/two_tabs_check.js.                                                ║
-║  L 10180– 10523  wireEvents + DOMContentLoaded boot                          ║
+║  L 10191– 10534  wireEvents + DOMContentLoaded boot                          ║
 ║                                                                              ║
 ║  ── DOCTRINE LOCK ───────────────────────────────────────────────────        ║
 ║  · L ranges computed by tests/file_map_check.js --write on every ship        ║
@@ -9063,11 +9063,17 @@ function syncStateToServer(isRetry){
       .catch(function(){return fileMissed(null);});
   }catch(_){return fileMissed(null);}
 }
-function refetchServerState(){
+// v0.23.8: an answer older than what this page has learned since it asked (its
+// own save, or another tab's) says nothing new, and the file is read again. A
+// file put back by hand at an earlier revision is a true answer: nothing was
+// learned in between. Late answers in a row are let go after the third.
+function overtaken(file,asked){joinStoredBook();return !!file&&typeof file.rev==='number'&&file.rev<_stateRev&&_stateRev!==asked;}
+function refetchServerState(again){
   if(typeof fetch!=='function')return Promise.resolve(null);
+  var asked=_stateRev,tries=again||0;
   return fetch(STATE_ENDPOINT_PATH,{cache:'no-store'})
     .then(function(res){
-      if(res&&res.ok)return res.json().then(function(f){mergeServerState(f);fileAnswered(!_stateSyncTimer);return f;});
+      if(res&&res.ok)return res.json().then(function(f){if(overtaken(f,asked))return tries<2?refetchServerState(tries+1):null;mergeServerState(f);fileAnswered(!_stateSyncTimer);return f;});
       return fileMissed(res).then(function(){return null;});
     })
     .catch(function(){return fileMissed(null).then(function(){return null;});});
@@ -9161,6 +9167,7 @@ function joinStoredBook(){
   try{theirs=JSON.parse(raw);was=JSON.parse(_bookText||'{}');}catch(_){return;}
   if(!isRecord(theirs)||!isRecord(was)||!Array.isArray(theirs.comms)||!Array.isArray(theirs.network))return;
   _bookText=raw;
+  theirs=filledFile(theirs,state);was=filledFile(was,theirs); // a book from before may hold records of fewer fields
   const before=openFormRecords(),asked=[],sameAs=(a,b)=>fieldMark(a)===fieldMark(b);
   // A row with no ID is known by who or what it is about, for the length of the joining.
   const named=(rows,on)=>{
@@ -9449,7 +9456,10 @@ function mergeRecordSlice(local,incoming,editingId,synced,base){
 // as it reads. Filled on a copy first, a merge compares like with like, and what
 // the page fills in is never taken for a change made here. An instant the page
 // has to make up is the one it made up the first time.
-function filledFile(file){
+// from: the records whose made-up instants are used again (this page's own, unless
+// told otherwise). seen: what the file last had; without it only a first row is.
+function filledFile(file,from,seen){
+  if(!from){from=state;seen=syncBase().seen;}
   const out=Object.assign({},file),fill={
     comms:c=>{if(!Array.isArray(c.history))c.history=[];if(!Array.isArray(c.statusHistory)||!c.statusHistory.length)c.statusHistory=[{status:c.status||'draft',timestamp:c.createdAt||new Date().toISOString()}];normalizeComm(c);},
     network:normalizePerson,events:normalizeEvent,artifacts:normalizeArtifact,calls:normalizeCall
@@ -9457,7 +9467,7 @@ function filledFile(file){
   Object.keys(fill).forEach(list=>{
     if(!Array.isArray(file[list]))return;
     const held={},st=MERGE_STORY[list],born=list==='artifacts'?'created':list==='events'||list==='calls'?'createdAt':'';
-    (Array.isArray(state[list])?state[list]:[]).forEach(r=>{if(r&&r.id)held[r.id]=r;});
+    (Array.isArray(from[list])?from[list]:[]).forEach(r=>{if(r&&r.id)held[r.id]=r;});
     out[list]=file[list].map(raw=>{
       if(!isRecord(raw))return raw;
       const r=JSON.parse(JSON.stringify(raw)),h=held[r.id],bare=!Array.isArray(r[st.rows])||!r[st.rows].length,unborn=born&&!r[born];
@@ -9466,7 +9476,7 @@ function filledFile(file){
       if(unborn&&h[born])r[born]=h[born];
       if(bare&&Array.isArray(h[st.rows])&&h[st.rows].length){
         // No history in the file: the rows held here as of the last read, and one more when the file moved on since.
-        const was=syncBase().seen[list+':'+r.id]||{};let rows=h[st.rows];
+        const was=(seen&&seen[list+':'+r.id])||{};let rows=seen?h[st.rows]:h[st.rows].slice(0,1);
         for(let n=rows.length;n>0;n--)if(fieldMark(rows.slice(0,n))===was[st.rows]){rows=rows.slice(0,n);break;}
         const row={timestamp:r.updatedAt||r.updated||new Date().toISOString()};row[st.state]=r[st.state];
         r[st.rows]=rows[rows.length-1]&&rows[rows.length-1][st.state]===r[st.state]?rows.slice():rows.concat([row]);
@@ -9551,9 +9561,10 @@ function initStateSync(){
   // v0.23.7: a ledger from before says this browser has used the file.
   if(_syncedIds===null&&loadSyncedIds()!==null&&/^https?:$/.test(location.protocol))_usedFile=true;
   if(_syncedIds===null){_syncedIds=loadSyncedIds();if(_syncedIds===null)saveSyncedIds(allStateIds());}
+  var asked=_stateRev;
   fetch(STATE_ENDPOINT_PATH,{cache:'no-store'})
     .then(function(res){
-      if(res&&res.ok)return res.json().then(function(f){mergeServerState(f);scheduleAutoExport();fileAnswered(!_stateSyncTimer);}); // v0.10.0: the boot export re-arms after the first merge, so the file carries post-merge truth
+      if(res&&res.ok)return res.json().then(function(f){if(overtaken(f,asked))return refetchServerState(1).then(scheduleAutoExport);mergeServerState(f);scheduleAutoExport();fileAnswered(!_stateSyncTimer);}); // v0.10.0: the boot export re-arms after the first merge, so the file carries post-merge truth
       if(res&&res.status===404){
         // Server alive, no file yet: this tab's truth bootstraps rev 1. A plain
         // file server's 404 carries no rev, and no state file is served there.

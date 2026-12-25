@@ -398,6 +398,32 @@ async function agree(list){
     if(row('comms','k2').hook!=='From the second tab')return 'the file has '+row('comms','k2').hook;
     return agree([a,b,c]);
   });
+  // --- L: an answer that comes late ------------------------------------------------------------
+  var ASKS=function(m,n){return m==='GET'&&n==='/state';};
+  await attempt('L1 one tab asks for the file and waits; the other blocks a host, and the store, the file and the first tab learn of it; the old answer then comes: the host stays everywhere',async function(){
+    two=await pages(1);a=two[0];b=browser(a.storage);await b.open();await b.save();await a.read();
+    a.hold=ASKS;a.run('refetchServerState()');await a.quiet();if(a.parked.length!==1)return 'nothing was out';
+    b.run("addBlockedHost('Late Host','host:late');saveState()");await b.save();a.run("openCommModal('k5')");a.type('k-subject','Any save');a.run('closeCommModal()');await a.save();
+    a.parked.shift()();await a.quiet();b.run("openCommModal('k4')");b.type('k-subject','The other tab saves next');b.run('closeCommModal()');await b.save();await a.save();await a.read();await b.read();
+    var n=[file().blockedHosts,a.get('state.blockedHosts'),b.get('state.blockedHosts')].map(function(l){return l.filter(function(x){return x.name==='Late Host';}).length;}).join();return n==='1,1,1'||n;
+  });
+  await attempt('L2 the same at a tab\'s opening',async function(){
+    two=await pages(1);a=two[0];b=browser(a.storage);b.hold=ASKS;await b.open();if(b.parked.length!==1)return 'nothing was out';
+    a.run("addBlockedHost('Late Host','host:late');saveState()");await a.save();b.run("openCommModal('k5')");b.type('k-subject','Any save');b.run('closeCommModal()');b.page.runTimers(600);await b.quiet();
+    b.parked.shift()();await b.quiet();a.run("openCommModal('k4')");a.type('k-subject','The other tab saves next');a.run('closeCommModal()');await a.save();await b.save();await a.read();await b.read();
+    var n=[file().blockedHosts,a.get('state.blockedHosts'),b.get('state.blockedHosts')].map(function(l){return l.filter(function(x){return x.name==='Late Host';}).length;}).join();return n==='1,1,1'||n;
+  });
+  await attempt('L3 a file put back by hand, at an earlier revision, is taken at a read',async function(){
+    [a]=await pages(1);var early=fs.readFileSync(stateFile);await elsewhere(function(s){s.comms.push({id:'after',title:'After the copy',status:'draft',updatedAt:later()});});await elsewhere(function(s){s.note='x';});await a.read();
+    if(!a.rec('comms','after'))return 'the page never read it';fs.writeFileSync(stateFile,early);await a.read();return !a.rec('comms','after')&&a.run('_stateRev')===file().rev||'revision '+a.run('_stateRev')+' of '+file().rev;
+  });
+  await attempt('L4 answers that keep coming late do not keep the page asking for ever',async function(){
+    [a]=await pages(1);var gets=0,real=a.fetch;a.page.run('var fetch_=fetch');
+    a.hold=function(m,n){if(!ASKS(m,n))return false;gets++;return true;};a.run('refetchServerState()');await a.quiet();
+    for(var i=0;i<12&&a.parked.length;i++){a.run('_stateRev+=5');a.hold=function(m,n){if(!ASKS(m,n))return false;gets++;return true;};a.parked.shift()();await a.quiet();}
+    a.hold=null;while(a.parked.length){a.parked.shift()();await a.quiet();}
+    return gets>1&&gets<=4||'it asked '+gets+' times';
+  });
   await attempt('T2 storage written by an earlier version has no fingerprints: the newer record wins, as before',async function(){
     [a]=await pages(1);Array.from(a.storage.keys()).filter(function(k){return !/state_v01|state_backup|synced_ids/.test(k);}).forEach(function(k){a.storage.delete(k);});
     await elsewhere(function(s){reply(s,'k2');});await a.open();await a.save();
