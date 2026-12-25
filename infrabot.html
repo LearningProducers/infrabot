@@ -2,7 +2,7 @@
 <!--
 ╔══════════════════════════════════════════════════════════════════════════════╗
 ║  INFRABOT — FILE MAP                                                       ║
-║  v0.23.6 (THE MERGE KEEPS RECORDS) 26-12-25                                  ║
+║  v0.23.7 (SAVED MEANS KEPT) 26-12-25                                         ║
 ╠══════════════════════════════════════════════════════════════════════════════╣
 ║                                                                              ║
 ║  Single-file static HTML. Section line ranges below act as a TOC             ║
@@ -11,81 +11,81 @@
 ║  rewrites them; a stale range or a missing anchor fails the check).          ║
 ║                                                                              ║
 ║  ── HEAD ────────────────────────────────────────────────────────────        ║
-║  L     1–  533  DOCTYPE, FILE MAP comment, <html><head>, meta, title         ║
+║  L     1–  542  DOCTYPE, FILE MAP comment, <html><head>, meta, title         ║
 ║                                                                              ║
 ║  ── CSS ─────────────────────────────────────────────────────────────        ║
-║  L   535–  561  :root, CSS variables, fonts, reset, body                     ║
-║  L   562–  619  SHELL — app shell, header, top bar, tabs, main               ║
-║  L   620–  662  *** v3.3 MAP — 1800x900, hover-magnify, city popup           ║
-║  L   663–  680  CLOCKS — live clock grid                                     ║
-║  L   681–  774  CARDS — contact card, comm card, status pills                ║
-║  L   775–  801  TRIAGE BAR (v3.0) — DRAFTS/PIPELINE/ARCHIVE/REPORTS          ║
-║  L   802–  811  REPORTS PANEL (v3.0) — monthly accordion                     ║
-║  L   812–  817  EMPTY: state placeholder                                     ║
-║  L   818–  841  MODAL — bg, box, header, footer                              ║
-║  L   842–  857  DRAWER — settings drawer + backdrop                          ║
-║  L   858–  863  COUNCIL: stream items (legacy reused)                        ║
-║  L   864–  873  TOAST: notification                                          ║
-║  L   874–  949  STATS: grid + profile block                                  ║
-║  L   950–  972  CREW BLOCK — Groq key row, council slots                     ║
-║  L   973–  994  INLINE COUNCIL SURFACE — ctx strip, resp grid                ║
-║  L   995– 1000  Per-response copy button (v1.2)                              ║
-║  L  1001– 1020  MEMORY INSPECTOR (v1.3)                                      ║
-║  L  1021– 1027  v1.4: Foundation context source blocks                       ║
-║  L  1028– 1112  FULLSCREEN OVERLAY for response boxes                        ║
-║  L  1113– 1139  INSIGHT VAULT                                                ║
+║  L   544–  570  :root, CSS variables, fonts, reset, body                     ║
+║  L   571–  628  SHELL — app shell, header, top bar, tabs, main               ║
+║  L   629–  671  *** v3.3 MAP — 1800x900, hover-magnify, city popup           ║
+║  L   672–  689  CLOCKS — live clock grid                                     ║
+║  L   690–  783  CARDS — contact card, comm card, status pills                ║
+║  L   784–  810  TRIAGE BAR (v3.0) — DRAFTS/PIPELINE/ARCHIVE/REPORTS          ║
+║  L   811–  820  REPORTS PANEL (v3.0) — monthly accordion                     ║
+║  L   821–  826  EMPTY: state placeholder                                     ║
+║  L   827–  850  MODAL — bg, box, header, footer                              ║
+║  L   851–  866  DRAWER — settings drawer + backdrop                          ║
+║  L   867–  872  COUNCIL: stream items (legacy reused)                        ║
+║  L   873–  883  TOAST: notification                                          ║
+║  L   884–  959  STATS: grid + profile block                                  ║
+║  L   960–  982  CREW BLOCK — Groq key row, council slots                     ║
+║  L   983– 1004  INLINE COUNCIL SURFACE — ctx strip, resp grid                ║
+║  L  1005– 1010  Per-response copy button (v1.2)                              ║
+║  L  1011– 1030  MEMORY INSPECTOR (v1.3)                                      ║
+║  L  1031– 1037  v1.4: Foundation context source blocks                       ║
+║  L  1038– 1122  FULLSCREEN OVERLAY for response boxes                        ║
+║  L  1123– 1149  INSIGHT VAULT                                                ║
 ║                                                                              ║
 ║  ── HTML BODY ───────────────────────────────────────────────────────        ║
-║  L  1144– 1162  APP: shell — header, brand, top clock, settings              ║
-║  L  1163– 1172  TABS: nav — OVERVIEW/NETWORK/COMMS/VAULT                     ║
-║  L  1173– 1211  TAB-OVERVIEW — map, clocks, by month, today, profile         ║
-║  L  1212– 1221  TAB-NETWORK — contacts list                                  ║
-║  L  1222– 1315  TAB-COMMS — crew block (Groq) + comms list                   ║
-║  L  1316– 1330  TAB-VAULT — insights                                         ║
-║  L  1331– 1460  MODAL-CONTACT — add/edit contact                             ║
-║  L  1461– 1501  MODAL-COMM — add/edit communication                          ║
-║  L  1502– 1523  MODAL-PROFILE — edit your profile                            ║
-║  L  1524– 1538  MODAL-CLOCK — add world clock                                ║
-║  L  1539– 1554  MODAL-INSIGHT — add/edit insight                             ║
-║  L  1555– 1588  DRAWER — profile, data, version footer                       ║
-║  L  1589– 1608  FS-OVERLAY — fullscreen response viewer                      ║
-║  L  1609– 1620  MODAL-MEM — memory inspector                                 ║
-║  L  1621– 1627  *** MODAL-CITY (v3.3) — city pin popup ***                   ║
-║  L  1628– 1629  TOAST: container                                             ║
+║  L  1154– 1172  APP: shell — header, brand, top clock, settings              ║
+║  L  1173– 1183  TABS: nav — OVERVIEW/NETWORK/COMMS/VAULT                     ║
+║  L  1184– 1222  TAB-OVERVIEW — map, clocks, by month, today, profile         ║
+║  L  1223– 1232  TAB-NETWORK — contacts list                                  ║
+║  L  1233– 1326  TAB-COMMS — crew block (Groq) + comms list                   ║
+║  L  1327– 1341  TAB-VAULT — insights                                         ║
+║  L  1342– 1471  MODAL-CONTACT — add/edit contact                             ║
+║  L  1472– 1512  MODAL-COMM — add/edit communication                          ║
+║  L  1513– 1534  MODAL-PROFILE — edit your profile                            ║
+║  L  1535– 1549  MODAL-CLOCK — add world clock                                ║
+║  L  1550– 1565  MODAL-INSIGHT — add/edit insight                             ║
+║  L  1566– 1599  DRAWER — profile, data, version footer                       ║
+║  L  1600– 1619  FS-OVERLAY — fullscreen response viewer                      ║
+║  L  1620– 1631  MODAL-MEM — memory inspector                                 ║
+║  L  1632– 1638  *** MODAL-CITY (v3.3) — city pin popup ***                   ║
+║  L  1639– 1640  TOAST: container                                             ║
 ║                                                                              ║
 ║  ── JS ──────────────────────────────────────────────────────────────        ║
-║  L  1632– 1844  APP_VERSION + constants: *_KEY, MAX_PRIOR_DRAFTS, TZ         ║
-║  L  1845– 2124  COUNCIL_SYSTEM_BASE doctrine + buildSystemPrompt             ║
-║  L  2125– 2162  g, esc, uid, toast helpers + state globals                   ║
-║  L  2163– 2673  freshState, loadState (migrations), saveState                ║
-║  L  2674– 2899  fmtClockHMS, fmtTzShort, fmtDateShort (clock formatters)     ║
-║  L  2900– 2940  launchApp (gate flow removed in v0.2.5)                      ║
-║  L  2941– 2986  populateTimezoneSelects, startLiveClock (live clock loop)    ║
-║  L  2987– 4744  switchTab, renderAll, renderOverview, renderNetwork          ║
-║  L  4745– 4866  getCommBucket + age helpers, setCommsView                    ║
-║  L  4867– 5238  AUTO_ARCHIVE_DAYS + autoArchiveStaleComms (v3.2)             ║
-║  L  5239– 5465  renderComms — full status/triage rendering                   ║
-║  L  5466– 5499  archiveComm + reviveComm                                     ║
-║  L  5500– 5626  renderReportsPanel + computeMonthStats                       ║
-║  L  5627– 5844  *** v3.3 downloadMonthReport — slim format ***               ║
-║  L  5845– 6118  MAP_W: map data — MAP_W/H, projection, polys, coords         ║
-║  L  6119– 6169  resolveStateFallback, resolveCity, pointInPolygon            ║
-║  L  6170– 6450  *** v3.3 buildMap: map render — pin builders ***             ║
-║  L  6451– 6601  showModal, hideModal, contact CRUD, logTouch, openComm       ║
-║  L  6602– 6669  *** openCityPopup (v3.3) + updateCityHint ***                ║
-║  L  6670– 6960  commitCommRecord, closeCommModal, deleteComm,                ║
+║  L  1643– 1855  APP_VERSION + constants: *_KEY, MAX_PRIOR_DRAFTS, TZ         ║
+║  L  1856– 2135  COUNCIL_SYSTEM_BASE doctrine + buildSystemPrompt             ║
+║  L  2136– 2173  g, esc, uid, toast helpers + state globals                   ║
+║  L  2174– 2753  freshState, loadState (migrations), saveState                ║
+║  L  2754– 2979  fmtClockHMS, fmtTzShort, fmtDateShort (clock formatters)     ║
+║  L  2980– 3021  launchApp (gate flow removed in v0.2.5)                      ║
+║  L  3022– 3067  populateTimezoneSelects, startLiveClock (live clock loop)    ║
+║  L  3068– 4831  switchTab, renderAll, renderOverview, renderNetwork          ║
+║  L  4832– 4953  getCommBucket + age helpers, setCommsView                    ║
+║  L  4954– 5325  AUTO_ARCHIVE_DAYS + autoArchiveStaleComms (v3.2)             ║
+║  L  5326– 5552  renderComms — full status/triage rendering                   ║
+║  L  5553– 5586  archiveComm + reviveComm                                     ║
+║  L  5587– 5713  renderReportsPanel + computeMonthStats                       ║
+║  L  5714– 5931  *** v3.3 downloadMonthReport — slim format ***               ║
+║  L  5932– 6205  MAP_W: map data — MAP_W/H, projection, polys, coords         ║
+║  L  6206– 6256  resolveStateFallback, resolveCity, pointInPolygon            ║
+║  L  6257– 6537  *** v3.3 buildMap: map render — pin builders ***             ║
+║  L  6538– 6688  showModal, hideModal, contact CRUD, logTouch, openComm       ║
+║  L  6689– 6756  *** openCityPopup (v3.3) + updateCityHint ***                ║
+║  L  6757– 7049  commitCommRecord, closeCommModal, deleteComm,                ║
 ║                 commPlainText / COPY ALL helpers                             ║
 ║                 + councilTranscriptText / downloadCouncilTranscript (v4.1.0) ║
-║  L  6961– 7075  *** INSIGHT VAULT *** — render/open/save/delete              ║
-║  L  7076– 7106  saveProfile + clock save/remove                              ║
-║  L  7107– 7260  openCouncil, closeCouncil, refreshUI, renderStream           ║
-║  L  7261– 7440  buildCouncilContext (system+profile+body+intel)              ║
-║  L  7441– 7685  callGroq, fireSlot, clearCouncilHistory, wipeMem             ║
-║  L  7686– 8104  TTS (Web Speech) + Memory Inspector modal                    ║
-║  L  8105– 8468  EXPAND TO FULLSCREEN OVERLAY — open/close/render/size        ║
-║  L  8469– 8480  initCrewBlock, drawer toggle, crew status                    ║
-║  L  8481– 8525  saveGroqKey, clearGroqKey                                    ║
-║  L  8526– 9924  exportAll, importJson, wipeAll                               ║
+║  L  7050– 7164  *** INSIGHT VAULT *** — render/open/save/delete              ║
+║  L  7165– 7195  saveProfile + clock save/remove                              ║
+║  L  7196– 7349  openCouncil, closeCouncil, refreshUI, renderStream           ║
+║  L  7350– 7529  buildCouncilContext (system+profile+body+intel)              ║
+║  L  7530– 7774  callGroq, fireSlot, clearCouncilHistory, wipeMem             ║
+║  L  7775– 8193  TTS (Web Speech) + Memory Inspector modal                    ║
+║  L  8194– 8557  EXPAND TO FULLSCREEN OVERLAY — open/close/render/size        ║
+║  L  8558– 8569  initCrewBlock, drawer toggle, crew status                    ║
+║  L  8570– 8614  saveGroqKey, clearGroqKey                                    ║
+║  L  8615– 10044  exportAll, importJson, wipeAll                              ║
 ║  ·  v4.7.0 READ LOOP: parseDossierText + additiveImportComms +              ║
 ║      importDraftsFile + fetchDossierOnLoad (before wipeAll; grep by name)    ║
 ║  ·  v0.2.0 STATUS MIRROR: buildStatusMirror + exportStatusMirror            ║
@@ -493,7 +493,16 @@
 ║      the person in one line at the top (#merge-asks). A deletion is marked   ║
 ║      until the file has taken it; a record made while a save is out stays;   ║
 ║      a list the file leaves out is kept. tests/merge_keeps_check.js.         ║
-║  L  9925– 10267  wireEvents + DOMContentLoaded boot                          ║
+║  ·  v0.23.7 SAVED MEANS KEPT: a form says SAVED once the write has finished  ║
+║      in either of the browser's stores or, for the records it carries, in    ║
+║      the state file (noteKept, saveKept); when none kept it the form says    ║
+║      NOT SAVED and stays with its text. The second store's copy carries its  ║
+║      instant, so the later copy is the book at the next launch. After a      ║
+║      failed answer the saves to the file go on: the page tries at the        ║
+║      next save and every 30 seconds (fileMissed). #save-line says NOT        ║
+║      SAVED, that the file is behind, or that it is damaged, until it is      ║
+║      over. tests/saved_kept_check.js.                                        ║
+║  L 10045– 10388  wireEvents + DOMContentLoaded boot                          ║
 ║                                                                              ║
 ║  ── DOCTRINE LOCK ───────────────────────────────────────────────────        ║
 ║  · L ranges computed by tests/file_map_check.js --write on every ship        ║
@@ -868,6 +877,7 @@ textarea{font-family:var(--sans);font-size:14px;line-height:1.6;resize:vertical;
 #toast.amber{border-color:var(--amber);color:var(--amber)}
 #toast.green{border-color:var(--green);color:var(--green)}
 .merge-ask{display:flex;gap:12px;flex-wrap:wrap;align-items:flex-start;margin:0 0 10px;padding:10px 14px;border:1px solid var(--amber);font-family:var(--mono);font-size:12px;line-height:1.5}
+.merge-ask.not-saved{border-color:var(--red);color:var(--red)}
 .merge-ask>div{flex:1 1 320px;min-width:0;overflow-wrap:anywhere}
 .merge-text{white-space:pre-wrap;max-height:110px;overflow:auto;color:var(--text-dim)}
 
@@ -1155,7 +1165,7 @@ textarea{font-family:var(--sans);font-size:14px;line-height:1.6;resize:vertical;
       <span class="city" id="top-clock-city">HOME · CHICAGO</span>
     </div>
     <div class="top-actions">
-      <span class="version-pill" title="INFRABOT build">v0.23.6</span>
+      <span class="version-pill" title="INFRABOT build">v0.23.7</span>
       <button class="icon-btn" id="btn-drawer">⚙ <span class="drawer-label-full">SETTINGS</span></button>
     </div>
   </header>
@@ -1167,6 +1177,7 @@ textarea{font-family:var(--sans);font-size:14px;line-height:1.6;resize:vertical;
     <button data-tab="vault"><span class="tab-num">04</span>VAULT</button>
   </nav>
 
+  <div id="save-line" role="status"></div>
   <div id="merge-asks"></div>
 
   <main>
@@ -1582,7 +1593,7 @@ textarea{font-family:var(--sans);font-size:14px;line-height:1.6;resize:vertical;
   </div>
 
   <div class="drawer-block" style="border-bottom:none">
-    <p class="tiny dim mono">INFRABOT v0.23.6 · LPI · Single-user · In-person first · Email last</p>
+    <p class="tiny dim mono">INFRABOT v0.23.7 · LPI · Single-user · In-person first · Email last</p>
   </div>
 </div>
 
@@ -1629,7 +1640,7 @@ textarea{font-family:var(--sans);font-size:14px;line-height:1.6;resize:vertical;
 
 <script>
 'use strict';
-const APP_VERSION='infrabot-v0.23.6';
+const APP_VERSION='infrabot-v0.23.7';
 // v0.2.3 HUMANIZED STATUS LABELS (display layer ONLY). The stored status
 // VALUES ('ghosted','dead') are permanent data anchors, same law as the
 // earthinfra_* storage keys (see D-NAME guard): statusHistory, the mirror
@@ -2280,7 +2291,7 @@ function loadState(){
 
 function saveState(){
   if(!state)return false;
-  const payload=JSON.stringify(state);
+  const payload=JSON.stringify(state),at=Date.now();
   let ok=false;
   try{
     localStorage.setItem(STATE_KEY,payload);
@@ -2297,13 +2308,12 @@ function saveState(){
   }
   if(ok)keepSyncBase(payload);
   try{localStorage.setItem(BACKUP_KEY,payload);}catch(e){console.warn('save backup failed',e);}
-  try{localStorage.setItem(LOCK_KEY,String(Date.now()));}catch(_){}
-  // v4.4.0-fix2: ALSO mirror to IndexedDB (fire-and-forget). IDB persists under file://
-  // where localStorage is often dropped, so this is the real backstop for the founder's
-  // downloaded-file open-context. If localStorage worked, IDB is just a redundant copy.
-  // If localStorage silently failed (ok===false), IDB is what saves the work, and boot
-  // recovery (idbBootRecover) pulls it back on next load.
-  idbSave(payload);
+  if(ok)try{localStorage.setItem(LOCK_KEY,String(at));}catch(_){} // v0.23.7: the instant of the last write this store kept
+  // v4.4.0-fix2: ALSO mirror to IndexedDB. IDB persists under file:// where localStorage
+  // is often dropped, so it is the real backstop for a downloaded file. If localStorage
+  // kept the write, IDB is a redundant copy; if not (ok===false), IDB is what keeps the
+  // work, and idbBootRecover brings it back on the next load by the instant written with it.
+  const second=idbSave(payload,at);
   // v0.5.0: schedule the narrow-slice POST to the launcher's /state file.
   // NOT the removed v0.3.0 export hook returning: that fired browser
   // DOWNLOADS (noise, the silent-sessions rule); this is a silent loopback
@@ -2313,72 +2323,135 @@ function saveState(){
   // v4.4.0-fix3: any state change means the on-disk snapshot is now stale. Surface the
   // amber dirty dot on the SNAPSHOT button so the founder knows to download before closing.
   markSnapshotDirty();
-  // Success is reported if EITHER store accepted the write. localStorage readback is the
-  // fast signal; IDB is async so we optimistically count it once the DB is known-open.
+  // v0.23.7 SAVED MEANS KEPT. True says the first store holds the write, read back. When it
+  // does not, saveKept answers once the second store, and then the state file, have spoken.
   // v0.3.5 SILENT SESSIONS: the v0.3.0 scheduleAutoExport hook that lived here is REMOVED.
   // saveState still commits every keystroke locally; the download now fires at boot only
   // (launchApp), so a session mutates in silence and the next launch exports the truth.
-  return ok||_idbReady;
+  _saveOk=ok;_saveSeq++;
+  noteKept(ok,second,_saveSeq);
+  return ok;
+}
+
+// v0.23.7 SAVED MEANS KEPT. Where the last save went: 'browser' (either of its
+// stores), 'file' (the state file alone, which carries the cards, the people,
+// the rooms, the calls, the artifacts and the blocked hosts) or '' (nowhere).
+let _saveOk=true,_saveSeq=0,_saveWent=Promise.resolve('browser'),_notKept='';
+function noteKept(ok,second,seq){
+  if(ok){_saveWent=Promise.resolve('browser');setNotKept('');return;}
+  const merging=_isMergingServerState; // what a merge brings is in the file already
+  _saveWent=second.then(kept=>{
+    if(kept)return 'browser';
+    if(merging)return 'file';
+    return seq===_saveSeq?syncStateToServer(false).then(took=>took?'file':''):'';
+  });
+  _saveWent.then(went=>{if(seq===_saveSeq)setNotKept(went==='browser'?'':went==='file'?'file':'none');});
+}
+// Whether the last save is kept: inFile says the state file carries this kind of record.
+function saveKept(inFile){return _saveWent.then(went=>went==='browser'||(!!inFile&&went==='file'));}
+function setNotKept(v){if(_notKept===v)return;_notKept=v;renderSaveLine();}
+// The lines that stay up until what they say is over.
+function renderSaveLine(){
+  const box=g('save-line');if(!box)return;
+  const lines=[];
+  if(_notKept==='none')lines.push(['not-saved','NOT SAVED. This browser refused to keep the last change, and no state file has it. It is on this page only, until the page closes. Copy what matters, or export.']);
+  if(_notKept==='file')lines.push(['not-saved','NOT SAVED IN THIS BROWSER. The state file has your cards, people, rooms, calls and artifacts. Anything else you change is on this page only, until the page closes.']);
+  if(_fileDamaged)lines.push(['not-saved','The state file is damaged. Nothing is being saved to it.'+(_fileDamaged.kept?' A copy is kept: backups/'+_fileDamaged.kept+'.':'')+(_fileDamaged.why?' Why: '+_fileDamaged.why+'.':'')]);
+  else if(_fileBehind)lines.push(['','The state file is behind: the last save did not reach it. The page tries again at your next change, and by itself every '+STATE_RETRY_MS/1000+' seconds.']);
+  box.innerHTML=lines.map(l=>`<div class="merge-ask ${l[0]}"><div>${esc(l[1])}</div></div>`).join('');
+}
+// The form's own word for its last save, said when the write has finished.
+function showKept(kind){
+  if(_saveOk){setAutosaveState(kind,'saved');return;}
+  const seq=_saveSeq;
+  saveKept(kind==='comm'||kind==='contact').then(kept=>{if(seq===_saveSeq)setAutosaveState(kind,kept?'saved':'error');});
+}
+// A form that closed on a save nobody kept comes back with its text, once: a
+// second close leaves it. again() binds the form to its record; kept() runs
+// when the save is kept.
+let _leftUnkept='';
+function standByForm(modal){if(_formWrote[modal.replace('modal-','')])stayIfNotKept(modal);}
+function stayIfNotKept(modal,again,kept){
+  if(_saveOk){_leftUnkept='';if(kept)kept();return;}
+  saveKept(modal!=='modal-insight'&&modal!=='modal-profile').then(ok=>{
+    if(ok){_leftUnkept='';if(kept)kept();return;}
+    if(_leftUnkept===modal){_leftUnkept='';return;}
+    if(document.querySelector('.modal-bg.show'))return; // another form is open by now; the line says it
+    _leftUnkept=modal;if(again)again();showModal(modal);
+    toast('NOT SAVED · YOUR TEXT IS STILL IN THE FORM','err');
+  });
 }
 
 // ---- v4.4.0-fix2: IndexedDB mirror (file://-resilient persistence backstop) ----
 const IDB_NAME='earthinfra_idb_v01';
 const IDB_STORE='state';
 const IDB_KEY='main';
+const IDB_AT_KEY='main_at'; // v0.23.7: the instant of the save the copy is from
 let _idb=null;        // open DB handle once ready
 let _idbReady=false;  // becomes true once the DB is open and writable
-let _idbPending=null; // last payload queued before the DB finished opening
+let _idbPending=null; // the last save made before the boot has read this store
+let _idbSettled=false; // the boot has read this store and chosen: from here a save writes to it
+let _firstKeptAt=0;   // the instant of the first store's copy, as the page found it
 function idbOpen(){
   return new Promise((resolve)=>{
     let req;
     try{req=indexedDB.open(IDB_NAME,1);}catch(_){resolve(null);return;}
     req.onupgradeneeded=()=>{try{req.result.createObjectStore(IDB_STORE);}catch(_){}};
-    req.onsuccess=()=>{_idb=req.result;_idbReady=true;resolve(_idb);
-      if(_idbPending!==null){const p=_idbPending;_idbPending=null;idbWrite(p);}};
+    req.onsuccess=()=>{_idb=req.result;_idbReady=true;resolve(_idb);};
     req.onerror=()=>{resolve(null);};
     req.onblocked=()=>{resolve(null);};
   });
 }
-function idbWrite(payload){
-  if(!_idb)return;
-  try{
-    const tx=_idb.transaction(IDB_STORE,'readwrite');
-    tx.objectStore(IDB_STORE).put(payload,IDB_KEY);
-  }catch(_){}
+// Answers true once the write has finished, false when it did not.
+function idbWrite(payload,at){
+  return new Promise(resolve=>{
+    if(!_idb){resolve(false);return;}
+    try{
+      const tx=_idb.transaction(IDB_STORE,'readwrite'),st=tx.objectStore(IDB_STORE);
+      tx.oncomplete=()=>resolve(true);tx.onabort=()=>resolve(false);tx.onerror=()=>resolve(false);
+      st.put(payload,IDB_KEY);st.put(at,IDB_AT_KEY);
+    }catch(_){resolve(false);}
+  });
 }
-function idbSave(payload){
-  if(_idbReady){idbWrite(payload);}else{_idbPending=payload;}
+// A save made while the boot is still reading this store waits until the boot
+// has chosen.
+function idbSave(payload,at){
+  if(_idbSettled)return idbWrite(payload,at);
+  return new Promise(resolve=>{_idbPending={payload:payload,at:at,done:(_idbPending?_idbPending.done:[]).concat(resolve)};});
 }
-function idbRead(){
+function idbSettle(){
+  _idbSettled=true;
+  const p=_idbPending;_idbPending=null;
+  if(p)idbWrite(p.payload,p.at).then(ok=>p.done.forEach(f=>f(ok)));
+}
+function idbRead(key){
   return new Promise((resolve)=>{
     if(!_idb){resolve(null);return;}
     try{
       const tx=_idb.transaction(IDB_STORE,'readonly');
-      const r=tx.objectStore(IDB_STORE).get(IDB_KEY);
+      const r=tx.objectStore(IDB_STORE).get(key);
       r.onsuccess=()=>resolve(r.result||null);
       r.onerror=()=>resolve(null);
     }catch(_){resolve(null);}
   });
 }
-// Called once at boot AFTER loadState. If IndexedDB holds more-complete data than what
-// localStorage gave us (i.e. localStorage was being dropped under file://), swap it in
-// and re-render. Compares by serialized length as a cheap "has more data" proxy, then
-// by deep content so we never clobber good localStorage data with a stale IDB copy.
+// Called once at boot AFTER loadState. Each store's copy carries the instant it was
+// written (v0.23.7), so the later one is the book, and the
+// other store then takes the same one. A copy from before the instants falls
+// back to the old measure, the longer text.
 async function idbBootRecover(){
-  await idbOpen();
-  if(!_idbReady)return;
-  const idbRaw=await idbRead();
+  try{await idbOpen();if(_idbReady)await idbChoose();}finally{idbSettle();}
+}
+async function idbChoose(){
+  const idbRaw=await idbRead(IDB_KEY),idbAt=await idbRead(IDB_AT_KEY);
   if(!idbRaw)return;
   let lsRaw=null;
   try{lsRaw=localStorage.getItem(STATE_KEY);}catch(_){}
-  // If localStorage matches IDB, nothing to do. If IDB differs and is non-trivially
-  // larger (more comms/edits captured while LS was dropping writes), recover from IDB.
   if(lsRaw===idbRaw)return;
   try{
     const idbState=JSON.parse(idbRaw);
     const lsLen=lsRaw?lsRaw.length:0;
-    // Recover if LS gave us nothing, OR IDB clearly has more persisted content.
-    if(!lsRaw || idbRaw.length>lsLen){
+    if(!lsRaw||(idbAt?idbAt>_firstKeptAt:idbRaw.length>lsLen)){
       // The IDB payload was produced by JSON.stringify(state) of an already-migrated
       // state, so it's structurally current. Apply freshState defaults defensively and
       // re-assert the array guards loadState relies on, then adopt it.
@@ -2389,7 +2462,9 @@ async function idbBootRecover(){
       recovered.comms.forEach(c=>{if(!Array.isArray(c.history))c.history=[];if(!Array.isArray(c.statusHistory))c.statusHistory=[{status:c.status||'draft',timestamp:c.createdAt||new Date().toISOString()}];});
       state=recovered;syncBase().seen={}; // v0.23.6: another store's copy, so no fingerprint speaks for it
       // Re-mirror the recovered state back into localStorage so subsequent reads are consistent
-      try{localStorage.setItem(STATE_KEY,JSON.stringify(state));}catch(_){}
+      const text=JSON.stringify(state);
+      try{localStorage.setItem(STATE_KEY,text);localStorage.setItem(LOCK_KEY,String(Date.now()));}catch(_){}
+      if(_idbPending){_idbPending.payload=text;_idbPending.at=Date.now();}
       renderAll();
       setTimeout(()=>toast('RECOVERED UNSAVED WORK FROM LOCAL DB','green'),400);
     }
@@ -2431,6 +2506,10 @@ function autosaveReadFields(cfg){
 function autosaveRequiredMet(cfg,vals){
   return cfg.required.every(id=>(vals[id]||'').trim().length>0);
 }
+
+// Which open forms have written since they opened, so a close knows whether it has a save to stand by.
+let _formWrote={};
+function formSaved(kind){_formWrote[kind]=true;showKept(kind);}
 
 // The debounced trigger every watched field calls. Single shared timer; the last
 // keystroke wins (CW §2 debounce-after-last-keystroke). _isRestoringFields short-
@@ -2482,9 +2561,9 @@ function runAutosave(surfaceKey){
       offering:(vals['prof-offering']||'').trim(),
       needing:(vals['prof-needing']||'').trim()
     };
-    const okP=saveState();
+    saveState();
     _lastAutosaveSnapshot=snap;
-    setAutosaveState('profile',okP?'saved':'error');
+    formSaved('profile');
     return 'wrote';
   }
 
@@ -2496,9 +2575,9 @@ function runAutosave(surfaceKey){
     if(!rec){return 'noop';} // record vanished, don't recreate from a stale form
     autosaveApplyFields(surfaceKey,cfg,rec,vals);
     rec.updatedAt=new Date().toISOString();
-    const okE=saveState();
+    saveState();
     _lastAutosaveSnapshot=snap;
-    setAutosaveState(surfaceKey,okE?'saved':'error');
+    formSaved(surfaceKey);
     return 'wrote';
   }
 
@@ -2513,7 +2592,7 @@ function runAutosave(surfaceKey){
   if(surfaceKey==='clock'){
     if(!autosaveRequiredMet(cfg,vals)){_lastAutosaveSnapshot=snap;return 'noop';}
     const promotedC=autosavePromote(surfaceKey,cfg,vals);
-    if(promotedC){const okC=saveState();_lastAutosaveSnapshot=snap;setAutosaveState(surfaceKey,okC?'saved':'error');return 'promoted';}
+    if(promotedC){saveState();_lastAutosaveSnapshot=snap;formSaved(surfaceKey);return 'promoted';}
     return 'noop';
   }
   // Don't create an empty ghost from merely opening+closing the modal: require at least one
@@ -2522,9 +2601,9 @@ function runAutosave(surfaceKey){
   if(!anyContent){_lastAutosaveSnapshot=snap;return 'noop';}
   const promoted=autosavePromote(surfaceKey,cfg,vals);
   if(promoted){
-    const okPr=saveState();
+    saveState();
     _lastAutosaveSnapshot=snap;
-    setAutosaveState(surfaceKey,okPr?'saved':'error');
+    formSaved(surfaceKey);
     return 'promoted';
   }
   return 'noop';
@@ -2608,7 +2687,7 @@ function scheduledPromptDraftSave(){
 }
 function savePromptDraft(){
   const el=g('council-prompt');if(!el)return;
-  try{localStorage.setItem(AUTOSAVE_PROMPT_KEY,el.value||'');setAutosaveState('prompt','saved');}
+  try{localStorage.setItem(AUTOSAVE_PROMPT_KEY,el.value||'');setAutosaveState('prompt',localStorage.getItem(AUTOSAVE_PROMPT_KEY)===(el.value||'')?'saved':'error');}
   catch(e){console.warn('prompt draft save failed',e);setAutosaveState('prompt','error');}
 }
 function restorePromptDraft(){
@@ -2626,6 +2705,7 @@ function clearPromptDraft(){
 // 'pending' | 'saved' | 'error'. 'saved' auto-fades to a quiet AUTO state after a beat.
 let _autosaveFadeTimer=null;
 function resetAutosaveIndicator(surfaceKey){
+  _formWrote[surfaceKey]=false;
   const el=g('autosave-'+surfaceKey);if(!el)return;
   if(_autosaveFadeTimer){clearTimeout(_autosaveFadeTimer);_autosaveFadeTimer=null;}
   el.classList.remove('as-pending','as-saved','as-error');
@@ -2644,7 +2724,7 @@ function setAutosaveState(surfaceKey,st){
     el.classList.add('as-saved');if(lbl)lbl.textContent=surfaceKey==='prompt'?'DRAFT SAVED':'SAVED';
     _autosaveFadeTimer=setTimeout(()=>{el.classList.remove('as-saved');el.classList.add('as-faded');if(lbl)lbl.textContent=surfaceKey==='prompt'?'DRAFT SAVED':'AUTOSAVED';},1400);
   }else if(st==='error'){
-    el.classList.add('as-error');if(lbl)lbl.textContent='SAVE FAILED';
+    el.classList.add('as-error');if(lbl)lbl.textContent='NOT SAVED';
   }
 }
 
@@ -2899,6 +2979,7 @@ function fmtClockHM(d,tz){
 
 function launchApp(){
   openSyncBase();
+  try{_firstKeptAt=Number(localStorage.getItem(LOCK_KEY))||0;}catch(_){} // before anything here saves
   state=loadState();
   // v0.2.10: run the went-quiet sweep BEFORE first render so the founder sees the
   // post-sweep state on their pipeline view (not a flash of stale cards that then
@@ -3886,6 +3967,8 @@ function saveEvent(){
   syncMetLinks(now);
   saveState();hideModal('modal-event');renderNetwork();renderOverview();
   if(!moved)toast(wasEdit?'EVENT UPDATED':'EVENT ADDED','green');
+  const kept=editingEventId||eventsList()[eventsList().length-1].id;
+  stayIfNotKept('modal-event',()=>{editingEventId=kept;});
   editingEventId=null;
   return true;
 }
@@ -4422,6 +4505,8 @@ function saveCall(){
   saveState();hideModal('modal-call');renderNetwork();
   if(who.renamed)toast('PERSON RENAMED: '+who.followName.toUpperCase(),'amber');
   if(!moved)toast(wasEdit?'CALL UPDATED':'CALL ADDED','green');
+  const kept=editingCallId||callsList()[callsList().length-1].id;
+  stayIfNotKept('modal-call',()=>{editingCallId=kept;});
   editingCallId=null;
   return true;
 }
@@ -4668,6 +4753,8 @@ function saveArtifact(){
   }
   saveState();hideModal('modal-artifact');renderVault();renderOverview();
   toast(wasEdit?'ARTIFACT UPDATED':'ARTIFACT LOGGED','green');
+  const kept=editingArtifactId||artifactsList()[artifactsList().length-1].id;
+  stayIfNotKept('modal-artifact',()=>{editingArtifactId=kept;});
   editingArtifactId=null;
   return true;
 }
@@ -6780,11 +6867,13 @@ function commitCommRecord(){
 // a no-op close stays exactly as quiet as v0.3.4 made it.
 function closeCommModal(){
   flushAutosaveNow();
+  const count=state.comms.length,snap=_restoreSnapshots['modal-comm'];
   const res=commitCommRecord();
+  const id=editingCommId||(state.comms.length>count?state.comms[state.comms.length-1].id:null);
   hideModal('modal-comm');
   clearRestore('modal-comm');
   editingCommId=null;
-  if(res&&res.committed)toast('SAVED','green');
+  if(res&&res.committed)stayIfNotKept('modal-comm',()=>{editingCommId=id;_restoreSnapshots['modal-comm']=snap;},()=>toast('SAVED','green'));
 }
 
 function deleteComm(){
@@ -8672,7 +8761,9 @@ function importStateFile(file){
     catch(err){toast('INVALID STATE FILE','err');return;}
     if(!payload||typeof payload!=='object'||!Array.isArray(payload.comms)){toast('NOT AN INFRABOT STATE EXPORT','err');return;}
     payload=mendBackup(payload,state);
+    var came=Array.isArray(payload.calls)?payload.calls:[];
     var problem=stateFileProblem(payload);
+    var unread=came.filter(function(c,i){return isRecord(c)&&payload.calls[i]===null;}).length;
     if(problem){toast('NOT IMPORTED · '+problem,'err');return;}
     var r=additiveImportState(payload);
     var msg='STATE MERGED · '+r.addedComms+' COMM'+(r.addedComms===1?'':'S')+' + '+r.addedContacts+' CONTACT'+(r.addedContacts===1?'':'S');
@@ -8684,7 +8775,8 @@ function importStateFile(file){
     if(r.addedArtifacts||r.updatedArtifacts)msg+=' · '+r.addedArtifacts+' ARTIFACT'+(r.addedArtifacts===1?'':'S')+(r.updatedArtifacts?' + '+r.updatedArtifacts+' UPDATED':'');
     if(r.refusedArtifacts)msg+=' · '+r.refusedArtifacts+' ARTIFACT'+(r.refusedArtifacts===1?'':'S')+' REFUSED: NO TITLE OR NO REASON';
     if(r.addedCalls||r.updatedCalls)msg+=' · '+r.addedCalls+' CALL'+(r.addedCalls===1?'':'S')+(r.updatedCalls?' + '+r.updatedCalls+' UPDATED':'');
-    if(r.refusedCalls)msg+=' · '+r.refusedCalls+' CALL'+(r.refusedCalls===1?'':'S')+' REFUSED: NO COMPANY OR NO HOOK';
+    if(r.refusedCalls-unread)msg+=' · '+(r.refusedCalls-unread)+' CALL'+(r.refusedCalls-unread===1?'':'S')+' REFUSED: NO COMPANY OR NO HOOK';
+    if(unread)msg+=' · '+unread+' CALL'+(unread===1?'':'S')+' REFUSED: A FIELD THIS PAGE CANNOT READ';
     if(r.wentQuiet&&r.wentQuiet.length)msg+=' · WENT QUIET: '+r.wentQuiet.join(', ');
     toast(msg,(r.addedComms+r.addedContacts+r.addedEvents+r.updatedEvents+r.addedArtifacts+r.updatedArtifacts+r.addedCalls+r.updatedCalls)>0&&!r.refusedEvents&&!r.refusedArtifacts&&!r.refusedCalls?'green':'amber');
   };
@@ -8864,7 +8956,12 @@ function saveSyncedIds(ids){
   _syncedIds=ids;
   try{localStorage.setItem(SYNCED_IDS_KEY,JSON.stringify(Object.keys(ids)));}catch(_){}
 }
-var _stateEndpointAlive=null;  // null=unprobed; false=dead this boot; true=live
+var _stateEndpointAlive=null;  // null=no answer yet; false=no state file is served here; true=live
+// v0.23.7: after a failed answer the saves to the file go on. _fileBehind: the
+// file missed a save. _fileDamaged: the server says the file cannot be used.
+// Either way the next save tries again, and so does one slow timer.
+const STATE_RETRY_MS=30000;
+var _stateReached=false,_fileBehind=false,_fileDamaged=null,_stateRetryTimer=null;
 var _stateSyncTimer=null;
 var _isMergingServerState=false; // suppresses the POST echo while a merge persists locally
 var _heartbeatTimer=null;
@@ -8881,6 +8978,26 @@ function scheduleStateSync(){
   if(_stateSyncTimer)clearTimeout(_stateSyncTimer);
   _stateSyncTimer=setTimeout(function(){_stateSyncTimer=null;syncStateToServer(false);},STATE_SYNC_DEBOUNCE_MS);
 }
+function fileAnswered(caughtUp){
+  _stateEndpointAlive=true;_stateReached=true;_fileDamaged=null;
+  if(caughtUp){_fileBehind=false;if(_stateRetryTimer){clearTimeout(_stateRetryTimer);_stateRetryTimer=null;}}
+  renderSaveLine();
+}
+// An answer that is not the state file's, or none at all. A page that has never
+// used a state file here is told nothing: none is served (a plain file server, a
+// page opened from disk).
+function fileMissed(res){
+  return (res&&res.json?res.json().catch(function(){return null;}):Promise.resolve(null)).then(function(j){
+    var damaged=!!(j&&j.damaged),known=damaged||_stateReached||Object.keys(syncBase().seen).length>0;
+    if(damaged){_fileDamaged={why:String(j.why||''),kept:String(j.kept||'')};_fileBehind=false;}
+    else if(known&&!_fileDamaged)_fileBehind=true;
+    if(!known&&(res||!/^https?:$/.test(location.protocol))){_stateEndpointAlive=false;return false;}
+    _stateEndpointAlive=_stateReached?true:null;
+    if(!_stateRetryTimer)_stateRetryTimer=setTimeout(function(){_stateRetryTimer=null;if(_stateReached)syncStateToServer(false);else initStateSync();},STATE_RETRY_MS);
+    renderSaveLine();
+    return false;
+  });
+}
 function takenByFile(carried){
   var ids={},marks=listsMarks(carried),b=syncBase(),book='';
   Object.keys(marks).forEach(function(k){ids[k.slice(k.indexOf(':')+1)]=true;});
@@ -8890,8 +9007,9 @@ function takenByFile(carried){
   // Kept beside the stored book only while that is still this page's own.
   try{book=localStorage.getItem(STATE_KEY)||'';if(textMark(book)===_syncBook)keepSyncBase(book);}catch(_){}
 }
+// Answers true when the file took this page's state.
 function syncStateToServer(isRetry){
-  if(_stateEndpointAlive===false||typeof fetch!=='function')return;
+  if(_stateEndpointAlive===false||typeof fetch!=='function')return Promise.resolve(false);
   // v0.7.0: a POST going out carries the whole current state, so a sync
   // still pending on the timer has nothing left to say; clearing it keeps
   // the 409 retry and a merge's owed sync from writing the same bytes twice.
@@ -8900,34 +9018,33 @@ function syncStateToServer(isRetry){
     // v0.23.6: what this request carries is what the file has once it is
     // accepted; a record made while it is out is not in it.
     var body=buildStateSyncPayload(),carried=JSON.parse(body).state;
-    fetch(STATE_ENDPOINT_PATH,{method:'POST',headers:{'Content-Type':'application/json'},body:body})
+    return fetch(STATE_ENDPOINT_PATH,{method:'POST',headers:{'Content-Type':'application/json'},body:body})
       .then(function(res){
         if(res&&res.ok){
-          _stateEndpointAlive=true;
-          return res.json().then(function(j){if(j&&typeof j.rev==='number'){_stateRev=j.rev;takenByFile(carried);}}).catch(function(){});
+          return res.json().then(function(j){if(j&&typeof j.rev==='number'){_stateRev=j.rev;takenByFile(carried);}},function(){}).then(function(){fileAnswered(true);return true;});
         }
         if(res&&res.status===409){
-          _stateEndpointAlive=true;
+          fileAnswered(false);
           // Fence A fired: someone wrote on a base this tab does not have.
           // Refetch, merge (authorship constraint above), re-POST ONCE on
           // the fresh base; a second 409 names itself and waits for the
-          // next local save instead of looping.
-          if(isRetry){toast('STATE SYNC CONFLICT · RETRIES ON NEXT SAVE','amber');return;}
-          return refetchServerState().then(function(){syncStateToServer(true);});
+          // next local save, or the slow try, instead of looping.
+          if(isRetry){toast('STATE SYNC CONFLICT · RETRIES ON NEXT SAVE','amber');return fileMissed(null);}
+          return refetchServerState().then(function(){return syncStateToServer(true);});
         }
-        _stateEndpointAlive=false;
+        return fileMissed(res);
       })
-      .catch(function(){_stateEndpointAlive=false;});
-  }catch(_){_stateEndpointAlive=false;}
+      .catch(function(){return fileMissed(null);});
+  }catch(_){return fileMissed(null);}
 }
 function refetchServerState(){
   if(typeof fetch!=='function')return Promise.resolve(null);
   return fetch(STATE_ENDPOINT_PATH,{cache:'no-store'})
     .then(function(res){
-      if(res&&res.ok){_stateEndpointAlive=true;return res.json().then(function(f){mergeServerState(f);return f;});}
-      return null;
+      if(res&&res.ok)return res.json().then(function(f){mergeServerState(f);fileAnswered(!_stateSyncTimer);return f;});
+      return fileMissed(res).then(function(){return null;});
     })
-    .catch(function(){_stateEndpointAlive=false;return null;});
+    .catch(function(){return fileMissed(null).then(function(){return null;});});
 }
 function recordTouch(r){
   // v0.7.0: the newest instant a record asserts about itself: its own
@@ -9302,17 +9419,20 @@ function initStateSync(){
   if(_syncedIds===null){_syncedIds=loadSyncedIds();if(_syncedIds===null)saveSyncedIds(allStateIds());}
   fetch(STATE_ENDPOINT_PATH,{cache:'no-store'})
     .then(function(res){
-      if(res&&res.ok){_stateEndpointAlive=true;return res.json().then(function(f){mergeServerState(f);scheduleAutoExport();});} // v0.10.0: the boot export re-arms after the first merge, so the file carries post-merge truth
+      if(res&&res.ok)return res.json().then(function(f){mergeServerState(f);scheduleAutoExport();fileAnswered(!_stateSyncTimer);}); // v0.10.0: the boot export re-arms after the first merge, so the file carries post-merge truth
       if(res&&res.status===404){
-        // Server alive, no file yet: this tab's truth bootstraps rev 1.
-        _stateEndpointAlive=true;_stateRev=0;syncStateToServer(false);
-        return;
+        // Server alive, no file yet: this tab's truth bootstraps rev 1. A plain
+        // file server's 404 carries no rev, and no state file is served there.
+        return res.json().then(function(j){return !!j&&typeof j.rev==='number';},function(){return false;}).then(function(ours){
+          if(!ours){_stateEndpointAlive=false;return;}
+          _stateRev=0;fileAnswered(false);return syncStateToServer(false);
+        });
       }
-      _stateEndpointAlive=false;
+      return fileMissed(res);
     })
-    .catch(function(){_stateEndpointAlive=false;})
+    .catch(function(){return fileMissed(null);})
     .then(function(){
-      if(_stateEndpointAlive!==true)return; // serverless: localStorage-only, unchanged
+      if(_stateEndpointAlive!==true||_heartbeatTimer)return; // no answer yet, or already beating
       sendHeartbeat();
       _heartbeatTimer=setInterval(sendHeartbeat,HEARTBEAT_INTERVAL_MS);
       document.addEventListener('visibilitychange',function(){
@@ -10076,6 +10196,7 @@ function wireEvents(){
     if(id==='modal-comm'){closeCommModal();return;}
     flushAutosaveNow();
     hideModal(id);
+    standByForm(id);
   }));
   // v3.6: backdrop close requires mousedown to ALSO originate on the backdrop.
   // Prevents drag-select inside modal content (mousedown on input, mouseup on
@@ -10090,7 +10211,7 @@ function wireEvents(){
         // closeCommModal); v0.3.5: with DONE removed, this and the x are the only exits.
         // Others just close.
         if(bg.id==='modal-comm'){closeCommModal();}
-        else{flushAutosaveNow();hideModal(bg.id);}
+        else{flushAutosaveNow();hideModal(bg.id);standByForm(bg.id);}
       }
       mousedownOnBg=false;
     });

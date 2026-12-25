@@ -39,10 +39,11 @@ async function startServer(){
 }
 function file(){return JSON.parse(fs.readFileSync(stateFile,'utf8'));}
 function row(list,id){return file()[list].filter(function(r){return r.id===id;})[0];}
-// Another program's write, by the rules the README gives an agent.
-async function elsewhere(change){
+// Another program's write, by the rules the README gives an agent: told 409, it reads again.
+async function elsewhere(change,again){
   var s=await (await fetch(base+'/state')).json(),rev=s.rev;delete s.rev;change(s);
   var r=await fetch(base+'/state',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({baseRev:rev,state:s})});
+  if(r.status===409&&!again)return elsewhere(change,true);
   if(r.status!==200)throw new Error('the other program was told '+r.status);
 }
 function find(s,list,id){return s[list].filter(function(r){return r.id===id;})[0];}

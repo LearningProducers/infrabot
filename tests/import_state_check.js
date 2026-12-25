@@ -115,7 +115,7 @@ attempt('I3 a number that reads like an ID the book holds stays its own record',
   var got=q.run("[state.network.filter(function(c){return c.id==='7';}).length,state.comms.filter(function(c){return c.id==='7';}).length,state.events.find(function(e){return e.title==='A new room';}).met.map(function(id){return state.network.find(function(c){return c.id===id;}).name;}).join()].join(' | ')");
   return got==='1 | 1 | Another Seven'||got;
 });
-[['events',null,'1 EVENT REFUSED'],['events',{title:'No reason'},'1 EVENT REFUSED'],['artifacts',null,'1 ARTIFACT REFUSED'],['calls',null,'1 CALL REFUSED'],['calls','word','1 CALL REFUSED'],['calls',{company:'Bad Co',hook:'h',updatedAt:{}},'1 CALL REFUSED'],['blockedHosts',null,'']].forEach(function(c){
+[['events',null,'1 EVENT REFUSED'],['events',{title:'No reason'},'1 EVENT REFUSED'],['artifacts',null,'1 ARTIFACT REFUSED'],['calls',null,'1 CALL REFUSED'],['calls','word','1 CALL REFUSED'],['calls',{company:'Bad Co',hook:'h',updatedAt:{}},'1 CALL REFUSED: A FIELD THIS PAGE CANNOT READ'],['blockedHosts',null,'']].forEach(function(c){
   attempt('I7 '+c[0]+': a bad row, '+JSON.stringify(c[1])+', is left out and the rest is added'+(c[2]?', the count said as before':''),function(){
     var f=copy(file);f[c[0]].unshift(c[1]);var p=added(f),got=p.reloaded.run(COUNT);
     return got!=='[5,2,4,2,3,1]'?got:p.toasts.join('|').indexOf(c[2])>=0||p.toasts.join('|');

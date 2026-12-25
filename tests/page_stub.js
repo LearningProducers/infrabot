@@ -12,6 +12,8 @@
 //               file:// and every request is refused
 // opts.noDots   leave out the map's background dots, the same for every book
 //               and half the cost of an open, in a check that opens many
+// opts.indexedDB  a stand-in for the browser's second store; without one the
+//               page has none
 // Timers are held, never waited on: runTimers() fires what is due.
 
 var vm=require('vm');
@@ -154,7 +156,7 @@ function open(html,opts){
   opts=opts||{};
   var scriptOpen=html.indexOf('\n<script>\n'),scriptClose=html.lastIndexOf('\n</script>\n'),bodyOpen=html.indexOf('\n<body>\n');
   if(scriptOpen<0||scriptClose<0||bodyOpen<0)throw new Error('page_stub: the body or script anchors are missing');
-  var storage=opts.storage||new Map(),timers=[],page={storage:storage,toasts:[],confirms:[],answer:true,warnings:[]};
+  var storage=opts.storage||new Map(),timers=new Map(),lastTimer=0,page={storage:storage,toasts:[],confirms:[],answer:true,warnings:[]};
   var doc={on:{},visibilityState:'visible'};
   doc.body=new El('body',doc);
   parseInto(doc.body,html.slice(bodyOpen+8,scriptOpen));
@@ -167,19 +169,25 @@ function open(html,opts){
   doc.querySelector=function(s){return doc.body.querySelector(s);};
   doc.querySelectorAll=function(s){return doc.body.querySelectorAll(s);};
   doc.addEventListener=function(k,f){(doc.on[k]=doc.on[k]||[]).push(f);};
-  var timer=function(f){timers.push(f);return timers.length;};
+  var timer=function(f,ms){timers.set(++lastTimer,{f:f,ms:ms||0});return lastTimer;};
   var win={document:doc,console:{log:function(){},warn:function(){page.warnings.push([].slice.call(arguments).join(' '));}},
     localStorage:{getItem:function(k){return storage.has(k)?storage.get(k):null;},setItem:function(k,v){storage.set(k,String(v));},removeItem:function(k){storage.delete(k);}},
     location:{protocol:opts.fetch?'http:':'file:'},navigator:{clipboard:{writeText:function(){return Promise.resolve();}}},
     fetch:opts.fetch||function(){return Promise.reject(new Error('no request here'));},
-    setTimeout:timer,clearTimeout:function(n){if(n)timers[n-1]=null;},setInterval:function(){return 0;},clearInterval:function(){},requestAnimationFrame:function(){},
+    setTimeout:timer,clearTimeout:function(n){timers.delete(n);},setInterval:function(){return 0;},clearInterval:function(){},requestAnimationFrame:function(){},
     confirm:function(m){page.confirms.push(String(m));return page.answer;},prompt:function(m,d){return d;},addEventListener:function(){},
     FileReader:function(){this.readAsText=function(f){this.onload({target:{result:f.text}});};},
     Event:function(type,o){this.type=type;this.bubbles=!!(o&&o.bubbles);},URL:URL,Blob:function(parts){this.text=parts.join('');}};
+  if(opts.indexedDB)win.indexedDB=opts.indexedDB;
   win.window=win;
   var ctx=vm.createContext(win);
   page.run=function(code){return vm.runInContext(code,ctx);};
-  page.runTimers=function(){var due=timers;timers=[];due.forEach(function(f){if(f)f();});};
+  // Every timer held now fires, or only those of ms or less; the rest stay held.
+  page.runTimers=function(ms){
+    var due=Array.from(timers).filter(function(t){return ms===undefined||t[1].ms<=ms;});
+    due.forEach(function(t){if(timers.delete(t[0]))t[1].f();});
+  };
+  page.held=function(){return Array.from(timers.values()).map(function(t){return t.ms;});};
   page.el=doc.getElementById;page.body=doc.body;page.shape=shape;
   vm.runInContext(html.slice(scriptOpen+10,scriptClose+1),ctx,{filename:'infrabot.html'});
   if(opts.noDots)page.run('CONTINENT_POLYS.length=0');

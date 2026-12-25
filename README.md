@@ -3,7 +3,7 @@
 infrabot is a single-file HTML console for outreach, built so your AI agent
 does the researching and drafting and you do the sending. It runs on your
 machine: one HTML file, one small Python server, no build step, no
-dependencies beyond Python 3 and a browser. This README describes v0.23.6.
+dependencies beyond Python 3 and a browser. This README describes v0.23.7.
 
 ## What it does
 
@@ -454,6 +454,12 @@ Every check in `tests/` runs standalone from the repo root against the real
   stays deleted; one that was changed elsewhere since comes back, and a line
   says so. A record made while a save is out is kept, and so is a list the
   file leaves out.
+- **v0.23.7.** SAVED means kept: a form says SAVED once the write has
+  finished in the browser or, for the records it carries, in the state file.
+  When nothing kept it, the form says NOT SAVED and stays open with its
+  text. When the state file misses a save, a line at the top says it is
+  behind and the page tries again, at your next change and every 30 seconds.
+  A damaged state file is named in a line that stays.
 
 ## Licenses
 
