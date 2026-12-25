@@ -495,5 +495,391 @@
    }
   ],
   "day": "2026-03-05"
+ },
+ {
+  "what": "sent, replied, then a draft of the next message",
+  "status": "draft",
+  "sentDate": "2026-03-05",
+  "statusHistory": [
+   {
+    "status": "draft",
+    "timestamp": "2026-03-01T18:00:00.000Z"
+   },
+   {
+    "status": "sent",
+    "timestamp": "2026-03-05T18:00:00.000Z"
+   },
+   {
+    "status": "replied",
+    "timestamp": "2026-03-08T18:00:00.000Z"
+   },
+   {
+    "status": "draft",
+    "timestamp": "2026-03-09T18:00:00.000Z"
+   }
+  ],
+  "day": "2026-03-05"
+ },
+ {
+  "what": "the same, with no day on the card",
+  "status": "draft",
+  "sentDate": "",
+  "statusHistory": [
+   {
+    "status": "draft",
+    "timestamp": "2026-03-01T18:00:00.000Z"
+   },
+   {
+    "status": "sent",
+    "timestamp": "2026-03-05T18:00:00.000Z"
+   },
+   {
+    "status": "replied",
+    "timestamp": "2026-03-08T18:00:00.000Z"
+   },
+   {
+    "status": "draft",
+    "timestamp": "2026-03-09T18:00:00.000Z"
+   }
+  ],
+  "day": "2026-03-05"
+ },
+ {
+  "what": "the same, with a day typed for the next message",
+  "status": "draft",
+  "sentDate": "2026-04-20",
+  "statusHistory": [
+   {
+    "status": "draft",
+    "timestamp": "2026-03-01T18:00:00.000Z"
+   },
+   {
+    "status": "sent",
+    "timestamp": "2026-03-05T18:00:00.000Z"
+   },
+   {
+    "status": "replied",
+    "timestamp": "2026-03-08T18:00:00.000Z"
+   },
+   {
+    "status": "draft",
+    "timestamp": "2026-03-09T18:00:00.000Z"
+   }
+  ],
+  "day": "2026-03-05"
+ },
+ {
+  "what": "the same, the next message planned",
+  "status": "scheduled",
+  "sentDate": "2026-04-20",
+  "statusHistory": [
+   {
+    "status": "draft",
+    "timestamp": "2026-03-01T18:00:00.000Z"
+   },
+   {
+    "status": "sent",
+    "timestamp": "2026-03-05T18:00:00.000Z"
+   },
+   {
+    "status": "replied",
+    "timestamp": "2026-03-08T18:00:00.000Z"
+   },
+   {
+    "status": "scheduled",
+    "timestamp": "2026-03-09T18:00:00.000Z"
+   }
+  ],
+  "day": "2026-03-05"
+ },
+ {
+  "what": "the same, with the send's own day corrected by the person",
+  "status": "draft",
+  "sentDate": "2026-03-04",
+  "statusHistory": [
+   {
+    "status": "draft",
+    "timestamp": "2026-03-01T18:00:00.000Z"
+   },
+   {
+    "status": "sent",
+    "timestamp": "2026-03-05T18:00:00.000Z"
+   },
+   {
+    "status": "replied",
+    "timestamp": "2026-03-08T18:00:00.000Z"
+   },
+   {
+    "status": "draft",
+    "timestamp": "2026-03-09T18:00:00.000Z"
+   }
+  ],
+  "day": "2026-03-04"
+ },
+ {
+  "what": "the same, with the day of the reply on it",
+  "status": "draft",
+  "sentDate": "2026-03-08",
+  "statusHistory": [
+   {
+    "status": "draft",
+    "timestamp": "2026-03-01T18:00:00.000Z"
+   },
+   {
+    "status": "sent",
+    "timestamp": "2026-03-05T18:00:00.000Z"
+   },
+   {
+    "status": "replied",
+    "timestamp": "2026-03-08T18:00:00.000Z"
+   },
+   {
+    "status": "draft",
+    "timestamp": "2026-03-09T18:00:00.000Z"
+   }
+  ],
+  "day": "2026-03-08"
+ },
+ {
+  "what": "sent, quiet, then a draft of the next message",
+  "status": "draft",
+  "sentDate": "2026-03-05",
+  "statusHistory": [
+   {
+    "status": "draft",
+    "timestamp": "2026-03-01T18:00:00.000Z"
+   },
+   {
+    "status": "sent",
+    "timestamp": "2026-03-05T18:00:00.000Z"
+   },
+   {
+    "status": "ghosted",
+    "timestamp": "2026-03-10T18:00:00.000Z",
+    "auto": true
+   },
+   {
+    "status": "draft",
+    "timestamp": "2026-03-12T18:00:00.000Z"
+   }
+  ],
+  "day": "2026-03-05"
+ },
+ {
+  "what": "sent, closed, then a draft of the next message",
+  "status": "draft",
+  "sentDate": "",
+  "statusHistory": [
+   {
+    "status": "sent",
+    "timestamp": "2026-03-05T18:00:00.000Z"
+   },
+   {
+    "status": "dead",
+    "timestamp": "2026-03-10T18:00:00.000Z"
+   },
+   {
+    "status": "draft",
+    "timestamp": "2026-03-12T18:00:00.000Z"
+   }
+  ],
+  "day": "2026-03-05"
+ },
+ {
+  "what": "sent, replied, a draft, sent again: one card, its first send",
+  "status": "sent",
+  "sentDate": "2026-03-05",
+  "statusHistory": [
+   {
+    "status": "draft",
+    "timestamp": "2026-03-01T18:00:00.000Z"
+   },
+   {
+    "status": "sent",
+    "timestamp": "2026-03-05T18:00:00.000Z"
+   },
+   {
+    "status": "replied",
+    "timestamp": "2026-03-08T18:00:00.000Z"
+   },
+   {
+    "status": "draft",
+    "timestamp": "2026-03-09T18:00:00.000Z"
+   },
+   {
+    "status": "sent",
+    "timestamp": "2026-04-02T18:00:00.000Z"
+   }
+  ],
+  "day": "2026-03-05"
+ },
+ {
+  "what": "the second send taken back: the first one stands",
+  "status": "draft",
+  "sentDate": "",
+  "statusHistory": [
+   {
+    "status": "draft",
+    "timestamp": "2026-03-01T18:00:00.000Z"
+   },
+   {
+    "status": "sent",
+    "timestamp": "2026-03-05T18:00:00.000Z"
+   },
+   {
+    "status": "replied",
+    "timestamp": "2026-03-08T18:00:00.000Z"
+   },
+   {
+    "status": "draft",
+    "timestamp": "2026-03-09T18:00:00.000Z"
+   },
+   {
+    "status": "sent",
+    "timestamp": "2026-04-02T18:00:00.000Z"
+   },
+   {
+    "status": "draft",
+    "timestamp": "2026-04-03T18:00:00.000Z"
+   }
+  ],
+  "day": "2026-03-05"
+ },
+ {
+  "what": "quiet, revived, then taken back: the first send stands",
+  "status": "draft",
+  "sentDate": "2026-03-05",
+  "statusHistory": [
+   {
+    "status": "sent",
+    "timestamp": "2026-03-05T18:00:00.000Z"
+   },
+   {
+    "status": "ghosted",
+    "timestamp": "2026-03-10T18:00:00.000Z",
+    "auto": true
+   },
+   {
+    "status": "sent",
+    "timestamp": "2026-03-12T18:00:00.000Z"
+   },
+   {
+    "status": "draft",
+    "timestamp": "2026-03-13T18:00:00.000Z"
+   }
+  ],
+  "day": "2026-03-05"
+ },
+ {
+  "what": "the first send taken back, the second answered",
+  "status": "draft",
+  "sentDate": "",
+  "statusHistory": [
+   {
+    "status": "sent",
+    "timestamp": "2026-03-05T18:00:00.000Z"
+   },
+   {
+    "status": "draft",
+    "timestamp": "2026-03-06T18:00:00.000Z"
+   },
+   {
+    "status": "sent",
+    "timestamp": "2026-03-09T18:00:00.000Z"
+   },
+   {
+    "status": "replied",
+    "timestamp": "2026-03-11T18:00:00.000Z"
+   },
+   {
+    "status": "draft",
+    "timestamp": "2026-03-12T18:00:00.000Z"
+   }
+  ],
+  "day": "2026-03-09"
+ },
+ {
+  "what": "answered, the next message planned, then closed unsent",
+  "status": "dead",
+  "sentDate": "2026-04-20",
+  "statusHistory": [
+   {
+    "status": "sent",
+    "timestamp": "2026-03-05T18:00:00.000Z"
+   },
+   {
+    "status": "replied",
+    "timestamp": "2026-03-08T18:00:00.000Z"
+   },
+   {
+    "status": "scheduled",
+    "timestamp": "2026-03-09T18:00:00.000Z"
+   },
+   {
+    "status": "dead",
+    "timestamp": "2026-03-15T18:00:00.000Z"
+   }
+  ],
+  "day": "2026-03-05"
+ },
+ {
+  "what": "answered, a draft, then closed, with the send's day",
+  "status": "dead",
+  "sentDate": "2026-03-05",
+  "statusHistory": [
+   {
+    "status": "sent",
+    "timestamp": "2026-03-05T18:00:00.000Z"
+   },
+   {
+    "status": "replied",
+    "timestamp": "2026-03-08T18:00:00.000Z"
+   },
+   {
+    "status": "draft",
+    "timestamp": "2026-03-09T18:00:00.000Z"
+   },
+   {
+    "status": "dead",
+    "timestamp": "2026-03-15T18:00:00.000Z"
+   }
+  ],
+  "day": "2026-03-05"
+ },
+ {
+  "what": "sent, a plan, then a draft: taken back",
+  "status": "draft",
+  "sentDate": "2026-03-05",
+  "statusHistory": [
+   {
+    "status": "sent",
+    "timestamp": "2026-03-05T18:00:00.000Z"
+   },
+   {
+    "status": "scheduled",
+    "timestamp": "2026-03-06T18:00:00.000Z"
+   },
+   {
+    "status": "draft",
+    "timestamp": "2026-03-07T18:00:00.000Z"
+   }
+  ],
+  "day": null
+ },
+ {
+  "what": "answered, with no row for the move back to draft",
+  "status": "draft",
+  "sentDate": "2026-03-05",
+  "statusHistory": [
+   {
+    "status": "sent",
+    "timestamp": "2026-03-05T18:00:00.000Z"
+   },
+   {
+    "status": "replied",
+    "timestamp": "2026-03-08T18:00:00.000Z"
+   }
+  ],
+  "day": "2026-03-05"
  }
 ]

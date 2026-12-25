@@ -21,7 +21,8 @@ FIELD DERIVATIONS, the two that are not verbatim:
   App Sent        the day the card was really sent, by the rule the page's
                   own reports read (derive_sent): the day on the card first,
                   then the local date of the first 'sent' entry that was not
-                  taken back. Blank for a plan and for a send taken back.
+                  taken back straight after. Blank for a plan and for a send
+                  taken back.
                   Local means THIS machine's timezone, the generic analogue
                   of the private reconcile's fixed home zone; the stored
                   timestamp is a UTC instant.
@@ -143,32 +144,56 @@ def local_date(iso_utc):
     return dt.astimezone().date().isoformat()
 
 
+def instant(value):
+    """A stored instant as a time with its zone (UTC when it names none), or None."""
+    try:
+        dt = datetime.datetime.fromisoformat(str(value).replace("Z", "+00:00"))
+    except ValueError:
+        return None
+    return dt if dt.tzinfo else dt.replace(tzinfo=datetime.timezone.utc)
+
+
 def derive_sent(comm, history):
     """The day a card was really sent, or ''. The page's own rule (sentRecord in
     infrabot.html); tests/send_cases.json holds both to one list of cases. A
-    sent row counts unless a later draft or scheduled row took it back; the day
-    on the card comes first, then the first sent row's own. A card from before
-    every move wrote its row counts by its day when its status says it went out
-    and its rows do not say otherwise."""
+    sent row counts unless a draft or scheduled row straight after it took it
+    back; one that was answered, went quiet or was closed stood. The day on the
+    card comes first, then the first standing row's own; a day later than the
+    end of that send, on a card gone on to its next message, is the next one's.
+    A card from before every move wrote its row counts by its day when its
+    status says it went out and its rows do not say otherwise."""
     status = str(comm.get("status") or "").lower()
     rows = [e for e in history if isinstance(e, dict)]
-    if status in ("draft", "scheduled"):
-        return ""
     given = str(comm.get("sentDate") or "").strip()
     try:
         starts = datetime.datetime.strptime(given, "%Y-%m-%d")
         day = given
     except ValueError:
         starts, day = None, local_date(given)
-    live, ever = None, False
-    for row in rows:
-        if row.get("status") == "sent":
-            ever = True
-            live = live or row
-        elif row.get("status") in ("draft", "scheduled"):
-            live = None
+    back = status in ("draft", "scheduled")
+    live = stood = end = prev = None
+    ever = on_next = False
+    for row in rows + ([{"status": status}] if back else []):
+        now = row.get("status")
+        if now == "sent":
+            ever, on_next, live = True, False, live or row
+        elif now in ("draft", "scheduled"):
+            on_next = True
+            if prev == "sent":
+                live = stood
+        elif now in ("replied", "ghosted", "dead"):
+            if prev == "sent" and not stood:
+                stood, end = live, row.get("timestamp")
+        else:
+            continue
+        prev = now
     if live:
-        return day or local_date(live.get("timestamp"))
+        begins, ends = starts.astimezone() if starts else instant(given), instant(end)
+        if day and not (on_next and status != "sent" and begins and ends and begins > ends):
+            return day
+        return local_date(live.get("timestamp"))
+    if back:
+        return ""
     if not day or status in ("sent", "replied"):
         return day
     if status not in ("ghosted", "dead"):
@@ -182,11 +207,8 @@ def derive_sent(comm, history):
     if before[-1].get("status") != "draft" or ever:
         return ""
     if starts and away:  # put away before the day it was planned for
-        try:
-            shut = datetime.datetime.fromisoformat(str(away[-1].get("timestamp")).replace("Z", "+00:00"))
-        except ValueError:
-            return day
-        if starts.astimezone() > (shut if shut.tzinfo else shut.replace(tzinfo=datetime.timezone.utc)):
+        shut = instant(away[-1].get("timestamp"))
+        if shut and starts.astimezone() > shut:
             return ""
     return day
 

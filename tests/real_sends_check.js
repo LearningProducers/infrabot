@@ -1,5 +1,6 @@
 // real_sends_check.js: ONLY A REAL SEND COUNTS (infrabot v0.23.8). A card
-// counts as sent when its history has a sent row that was not taken back. A
+// counts as sent when its history has a sent row that was not taken back: only a
+// draft or a plan straight after a sent row takes it back. A
 // day typed ahead is a plan. A send taken back leaves the counts, and the day
 // the page gave it goes too; a day the person typed stays.
 //
@@ -74,6 +75,19 @@ attempt('T3 a day the page gave and the person changed is the person\'s: it stay
 attempt('T4 taken back and sent again: one send, on the new day',function(){
   var p=open(),n=sends(p);p.run("openCommModal('k1')");['sent','draft','sent'].forEach(function(s){type(p,'k-status',s);p.runTimers(600);});p.run('closeCommModal()');
   return sends(p)===n+1&&/^\d{4}-/.test(rec(p,'k1').sentDate)||JSON.stringify([sends(p)-n,rec(p,'k1')]);
+});
+
+attempt('T5 sent, replied, back to draft for the next message: it still counts, and its day stays on the card',function(){
+  var p=open(),n=sends(p);p.run("openCommModal('k1')");['sent','replied','draft'].forEach(function(s){type(p,'k-status',s);p.runTimers(600);});p.run('closeCommModal()');var r=rec(p,'k1');
+  return sends(p)===n+1&&/^\d{4}-/.test(r.sentDate)&&r.status==='draft'||JSON.stringify([sends(p)-n,r.sentDate]);
+});
+attempt('T6 the next one sent and taken back at once: the first still counts, and only the day given for the next goes',function(){
+  var p=open(),n=sends(p);p.run("openCommModal('k1')");['sent','replied','draft'].forEach(function(s){type(p,'k-status',s);p.runTimers(600);});type(p,'k-sentdate','');p.runTimers(600);
+  ['sent','draft'].forEach(function(s){type(p,'k-status',s);p.runTimers(600);});p.run('closeCommModal()');var r=rec(p,'k1');return sends(p)===n+1&&r.sentDate===''||JSON.stringify([sends(p)-n,r.sentDate]);
+});
+attempt('T7 the launch gives an old card the day of the send that stood',function(){
+  var h=['draft','sent','replied','draft','sent'].map(function(s,i){return {status:s,timestamp:'2026-1'+(i<3?'0':'1')+'-0'+(i+2)+'T18:00:00.000Z'};});
+  var p=open([card({what:'Old',status:'sent',sentDate:'',statusHistory:h},0)]);return rec(p,'c0').sentDate==='2026-10-03'||rec(p,'c0').sentDate;
 });
 
 // --- Q: went quiet --------------------------------------------------------------------------

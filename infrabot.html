@@ -66,26 +66,26 @@
 ║  L  4988– 5359  AUTO_ARCHIVE_DAYS + autoArchiveStaleComms (v3.2)             ║
 ║  L  5360– 5593  renderComms — full status/triage rendering                   ║
 ║  L  5594– 5628  archiveComm + reviveComm                                     ║
-║  L  5629– 5775  renderReportsPanel + computeMonthStats                       ║
-║  L  5776– 5993  *** v3.3 downloadMonthReport — slim format ***               ║
-║  L  5994– 6267  MAP_W: map data — MAP_W/H, projection, polys, coords         ║
-║  L  6268– 6318  resolveStateFallback, resolveCity, pointInPolygon            ║
-║  L  6319– 6599  *** v3.3 buildMap: map render — pin builders ***             ║
-║  L  6600– 6750  showModal, hideModal, contact CRUD, logTouch, openComm       ║
-║  L  6751– 6818  *** openCityPopup (v3.3) + updateCityHint ***                ║
-║  L  6819– 7111  commitCommRecord, closeCommModal, deleteComm,                ║
+║  L  5629– 5787  renderReportsPanel + computeMonthStats                       ║
+║  L  5788– 6005  *** v3.3 downloadMonthReport — slim format ***               ║
+║  L  6006– 6279  MAP_W: map data — MAP_W/H, projection, polys, coords         ║
+║  L  6280– 6330  resolveStateFallback, resolveCity, pointInPolygon            ║
+║  L  6331– 6611  *** v3.3 buildMap: map render — pin builders ***             ║
+║  L  6612– 6762  showModal, hideModal, contact CRUD, logTouch, openComm       ║
+║  L  6763– 6830  *** openCityPopup (v3.3) + updateCityHint ***                ║
+║  L  6831– 7123  commitCommRecord, closeCommModal, deleteComm,                ║
 ║                 commPlainText / COPY ALL helpers                             ║
 ║                 + councilTranscriptText / downloadCouncilTranscript (v4.1.0) ║
-║  L  7112– 7226  *** INSIGHT VAULT *** — render/open/save/delete              ║
-║  L  7227– 7257  saveProfile + clock save/remove                              ║
-║  L  7258– 7411  openCouncil, closeCouncil, refreshUI, renderStream           ║
-║  L  7412– 7591  buildCouncilContext (system+profile+body+intel)              ║
-║  L  7592– 7836  callGroq, fireSlot, clearCouncilHistory, wipeMem             ║
-║  L  7837– 8255  TTS (Web Speech) + Memory Inspector modal                    ║
-║  L  8256– 8619  EXPAND TO FULLSCREEN OVERLAY — open/close/render/size        ║
-║  L  8620– 8631  initCrewBlock, drawer toggle, crew status                    ║
-║  L  8632– 8676  saveGroqKey, clearGroqKey                                    ║
-║  L  8677– 10227  exportAll, importJson, wipeAll                              ║
+║  L  7124– 7238  *** INSIGHT VAULT *** — render/open/save/delete              ║
+║  L  7239– 7269  saveProfile + clock save/remove                              ║
+║  L  7270– 7423  openCouncil, closeCouncil, refreshUI, renderStream           ║
+║  L  7424– 7603  buildCouncilContext (system+profile+body+intel)              ║
+║  L  7604– 7848  callGroq, fireSlot, clearCouncilHistory, wipeMem             ║
+║  L  7849– 8267  TTS (Web Speech) + Memory Inspector modal                    ║
+║  L  8268– 8631  EXPAND TO FULLSCREEN OVERLAY — open/close/render/size        ║
+║  L  8632– 8643  initCrewBlock, drawer toggle, crew status                    ║
+║  L  8644– 8688  saveGroqKey, clearGroqKey                                    ║
+║  L  8689– 10239  exportAll, importJson, wipeAll                              ║
 ║  ·  v4.7.0 READ LOOP: parseDossierText + additiveImportComms +              ║
 ║      importDraftsFile + fetchDossierOnLoad (before wipeAll; grep by name)    ║
 ║  ·  v0.2.0 STATUS MIRROR: buildStatusMirror + exportStatusMirror            ║
@@ -514,7 +514,7 @@
 ║      send taken back takes the day the page gave it; a typed day stays. WENT ║
 ║      QUIET takes only a sent card. A card from before every move wrote its   ║
 ║      row still counts by its day. tests/real_sends_check.js and .py.         ║
-║  L 10228– 10578  wireEvents + DOMContentLoaded boot                          ║
+║  L 10240– 10590  wireEvents + DOMContentLoaded boot                          ║
 ║                                                                              ║
 ║  ── DOCTRINE LOCK ───────────────────────────────────────────────────        ║
 ║  · L ranges computed by tests/file_map_check.js --write on every ship        ║
@@ -5537,10 +5537,11 @@ function setCommStatus(k,status,when){
   // before) takes its last entry's day, never the day the form was next touched.
   const sentAt=(st===last&&lastEntry&&!isNaN(Date.parse(lastEntry.timestamp)))?lastEntry.timestamp:ts;
   // v0.23.9 A SEND TAKEN BACK takes the day the page gave it (dated, on its row);
-  // a day the person typed is theirs and stays.
+  // a day the person typed is theirs and stays, and so does the day of a send
+  // that was answered, went quiet or was closed first.
   let given=null;
-  k.statusHistory.forEach(e=>{if(e&&e.status==='sent')given=given||e;else if(e&&(e.status==='draft'||e.status==='scheduled'))given=null;});
-  if((st==='draft'||st==='scheduled')&&given&&given.dated&&k.sentDate===homeDate(new Date(given.timestamp))){k.sentDate='';moved=true;}
+  for(let i=k.statusHistory.length-1;i>=0&&k.statusHistory[i]&&k.statusHistory[i].status==='sent';i--)if(k.statusHistory[i].dated)given=k.statusHistory[i];
+  if((st==='draft'||st==='scheduled')&&given&&k.sentDate===homeDate(new Date(given.timestamp))){k.sentDate='';moved=true;}
   let row=null;
   if(st!==last){row={status:st,timestamp:ts};k.statusHistory.push(row);moved=true;}
   if(k.status!==st){k.status=st;moved=true;}
@@ -5577,8 +5578,7 @@ function backfillSentDates(comms,homeTz){
     if(!c||c.direction==='inbound'||c.sentDate)return;
     if(c.status!=='sent'&&c.status!=='ghosted')return;
     const h=Array.isArray(c.statusHistory)?c.statusHistory:[];
-    // v0.23.9: the first send that stands, after any that was taken back.
-    let i=-1;h.forEach((e,n)=>{if(!e)return;if(e.status==='sent'){if(i<0)i=n;}else if(e.status==='draft'||e.status==='scheduled')i=-1;});
+    const i=h.indexOf(sendWalk(h).live); // v0.23.9: the first send that stands
     if(i<1)return;
     const t=Date.parse(h[i].timestamp);
     if(isNaN(t))return;
@@ -5677,10 +5677,12 @@ function renderReportsPanel(){
 //
 // sentRecord: ONE send per card, and only a real one (v0.23.9; derive_sent
 // in reconcile.py is the same one, and tests/send_cases.json holds both to it).
-// A card counts when its history has a sent row that was not taken back: a later
-// draft or scheduled row takes it back, a sent row after that is a new send. A
-// draft or a planned card counts for nothing, whatever day it carries. The day is
-// the one on the card first, typed or given, then the first sent row's own.
+// A card counts when its history has a sent row that was not taken back. Only a
+// draft or a plan straight after a sent row takes it back; a send that was
+// answered, went quiet or was closed stood, whatever the card is used for next.
+// A card counts once, for its first send that stands. The day is the one on the
+// card first, typed or given, then that sent row's own; when the card has gone on
+// to its next message, a day later than the end of that send is the next one's.
 // A card from before every move wrote its row may have no sent row. With a day on
 // it, it counts when the card says it went out (sent or replied, or quiet or
 // closed), unless its rows say otherwise: planned and never sent, taken back, or
@@ -5689,28 +5691,38 @@ function renderReportsPanel(){
 // guess. Returns the local year-month and the value behind it (a bare day, or the
 // row's instant), so the .txt report prints the date the count was bucketed by;
 // fmtDate below prints a bare date as itself.
+function sendWalk(rows){
+  let live=null,stood=null,end='',ever=false,next=false,prev='';
+  rows.forEach(e=>{
+    const s=e?e.status:'';
+    if(s==='sent'){ever=true;next=false;if(!live)live=e;}
+    else if(s==='draft'||s==='scheduled'){next=true;if(prev==='sent')live=stood;}
+    else if(s==='replied'||s==='ghosted'||s==='dead'){if(prev==='sent'&&!stood){stood=live;end=e.timestamp;}}
+    else return;
+    prev=s;
+  });
+  // live: the send that counts. end: when it was answered, went quiet or was
+  // closed. next: the card is on its next message, not sent yet.
+  return {live:live,end:end,ever:ever,next:next};
+}
 function sentRecord(c){
   if(!c)return null;
   const s=String(c.status||'').toLowerCase(),rows=(Array.isArray(c.statusHistory)?c.statusHistory:[]).filter(e=>e&&typeof e==='object');
-  if(s==='draft'||s==='scheduled')return null;
+  const back=s==='draft'||s==='scheduled',{live,end,ever,next}=sendWalk(back?rows.concat({status:s}):rows);
   const day=localYearMonth(c.sentDate),onDay=day?{ym:day,when:c.sentDate}:null;
-  let live=null,ever=false;
-  rows.forEach(e=>{
-    if(e.status==='sent'){ever=true;if(!live)live=e;}
-    else if(e.status==='draft'||e.status==='scheduled')live=null;
-  });
+  const d=/^(\d{4})-(\d{2})-(\d{2})$/.exec(String(c.sentDate).trim()),starts=d?new Date(+d[1],+d[2]-1,+d[3]).getTime():Date.parse(c.sentDate);
   if(live){
-    if(onDay)return onDay;
+    if(onDay&&!(next&&s!=='sent'&&starts>Date.parse(end)))return onDay;
     const ym=localYearMonth(live.timestamp);return ym?{ym:ym,when:live.timestamp}:null;
   }
+  if(back)return null;
   if(!onDay||s==='sent'||s==='replied')return onDay;
   if(s!=='ghosted'&&s!=='dead')return null;
   if(rows.some(e=>e.auto))return onDay;
   const away=e=>e.status==='ghosted'||e.status==='dead',before=rows.filter(e=>!away(e)).pop(),shut=rows.filter(away).pop();
   if(!before||before.status==='replied')return onDay;
   if(before.status!=='draft'||ever)return null;
-  const d=/^(\d{4})-(\d{2})-(\d{2})$/.exec(String(c.sentDate).trim());
-  return d&&shut&&new Date(+d[1],+d[2]-1,+d[3]).getTime()>Date.parse(shut.timestamp)?null:onDay;
+  return d&&shut&&starts>Date.parse(shut.timestamp)?null:onDay;
 }
 
 // standingArchiveEntries: the ghosted or dead entries no later sent entry

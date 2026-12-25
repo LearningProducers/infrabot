@@ -145,7 +145,7 @@ var SCRIPT_ARGS=IS_NODE?process.argv.slice(2):(typeof arguments!=='undefined'?Ar
     var harness;
     try{
       harness=new Function(extractFn(html,'recordTouch')+'\n'+extractFn(html,'mergeRecordSlice')+'\n'+
-        extractFn(html,'backfillSentDates')+'\n'+extractFn(html,'mergeServerState')+'\n'+extractFn(html,'filledFile')+'\n'+
+        extractFn(html,'sendWalk')+'\n'+extractFn(html,'backfillSentDates')+'\n'+extractFn(html,'mergeServerState')+'\n'+extractFn(html,'filledFile')+'\n'+
         'var MERGE_STORY={};["comms","network","events","artifacts","calls"].forEach(function(l){MERGE_STORY[l]={state:l==="network"?"tier":"status",rows:l==="network"?"tierHistory":"statusHistory"};});function isRecord(r){return !!r&&typeof r==="object";}function fieldMark(v){return JSON.stringify(v);}'+
         // v0.23.6: no fingerprints here, so the merge runs as it did before them
         'var _autosaveTimer=null,_autosaveSurface=null;function syncBase(){return {seen:{},gone:{}};}function listsMarks(){return {};}'+
