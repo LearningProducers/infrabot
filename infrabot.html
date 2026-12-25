@@ -57,35 +57,35 @@
 ║  L  1670– 1882  APP_VERSION + constants: *_KEY, MAX_PRIOR_DRAFTS, TZ         ║
 ║  L  1883– 2162  COUNCIL_SYSTEM_BASE doctrine + buildSystemPrompt             ║
 ║  L  2163– 2200  g, esc, uid, toast helpers + state globals                   ║
-║  L  2201– 2802  freshState, loadState (migrations), saveState                ║
-║  L  2803– 3028  fmtClockHMS, fmtTzShort, fmtDateShort (clock formatters)     ║
-║  L  3029– 3070  launchApp (gate flow removed in v0.2.5)                      ║
-║  L  3071– 3116  populateTimezoneSelects, startLiveClock (live clock loop)    ║
-║  L  3117– 4880  switchTab, renderAll, renderOverview, renderNetwork          ║
-║  L  4881– 5002  getCommBucket + age helpers, setCommsView                    ║
-║  L  5003– 5374  AUTO_ARCHIVE_DAYS + autoArchiveStaleComms (v3.2)             ║
-║  L  5375– 5608  renderComms — full status/triage rendering                   ║
-║  L  5609– 5643  archiveComm + reviveComm                                     ║
-║  L  5644– 5802  renderReportsPanel + computeMonthStats                       ║
-║  L  5803– 6020  *** v3.3 downloadMonthReport — slim format ***               ║
-║  L  6021– 6294  MAP_W: map data — MAP_W/H, projection, polys, coords         ║
-║  L  6295– 6345  resolveStateFallback, resolveCity, pointInPolygon            ║
-║  L  6346– 6626  *** v3.3 buildMap: map render — pin builders ***             ║
-║  L  6627– 6777  showModal, hideModal, contact CRUD, logTouch, openComm       ║
-║  L  6778– 6845  *** openCityPopup (v3.3) + updateCityHint ***                ║
-║  L  6846– 7138  commitCommRecord, closeCommModal, deleteComm,                ║
+║  L  2201– 2813  freshState, loadState (migrations), saveState                ║
+║  L  2814– 3039  fmtClockHMS, fmtTzShort, fmtDateShort (clock formatters)     ║
+║  L  3040– 3081  launchApp (gate flow removed in v0.2.5)                      ║
+║  L  3082– 3127  populateTimezoneSelects, startLiveClock (live clock loop)    ║
+║  L  3128– 4891  switchTab, renderAll, renderOverview, renderNetwork          ║
+║  L  4892– 5013  getCommBucket + age helpers, setCommsView                    ║
+║  L  5014– 5385  AUTO_ARCHIVE_DAYS + autoArchiveStaleComms (v3.2)             ║
+║  L  5386– 5619  renderComms — full status/triage rendering                   ║
+║  L  5620– 5654  archiveComm + reviveComm                                     ║
+║  L  5655– 5813  renderReportsPanel + computeMonthStats                       ║
+║  L  5814– 6031  *** v3.3 downloadMonthReport — slim format ***               ║
+║  L  6032– 6305  MAP_W: map data — MAP_W/H, projection, polys, coords         ║
+║  L  6306– 6356  resolveStateFallback, resolveCity, pointInPolygon            ║
+║  L  6357– 6637  *** v3.3 buildMap: map render — pin builders ***             ║
+║  L  6638– 6788  showModal, hideModal, contact CRUD, logTouch, openComm       ║
+║  L  6789– 6856  *** openCityPopup (v3.3) + updateCityHint ***                ║
+║  L  6857– 7149  commitCommRecord, closeCommModal, deleteComm,                ║
 ║                 commPlainText / COPY ALL helpers                             ║
 ║                 + councilTranscriptText / downloadCouncilTranscript (v4.1.0) ║
-║  L  7139– 7253  *** INSIGHT VAULT *** — render/open/save/delete              ║
-║  L  7254– 7284  saveProfile + clock save/remove                              ║
-║  L  7285– 7438  openCouncil, closeCouncil, refreshUI, renderStream           ║
-║  L  7439– 7669  buildCouncilContext (system+profile+body+intel)              ║
-║  L  7670– 7924  callGroq, fireSlot, clearCouncilHistory, wipeMem             ║
-║  L  7925– 8343  TTS (Web Speech) + Memory Inspector modal                    ║
-║  L  8344– 8707  EXPAND TO FULLSCREEN OVERLAY — open/close/render/size        ║
-║  L  8708– 8719  initCrewBlock, drawer toggle, crew status                    ║
-║  L  8720– 8765  saveGroqKey, clearGroqKey                                    ║
-║  L  8766– 10353  exportAll, importJson, wipeAll                              ║
+║  L  7150– 7264  *** INSIGHT VAULT *** — render/open/save/delete              ║
+║  L  7265– 7295  saveProfile + clock save/remove                              ║
+║  L  7296– 7449  openCouncil, closeCouncil, refreshUI, renderStream           ║
+║  L  7450– 7680  buildCouncilContext (system+profile+body+intel)              ║
+║  L  7681– 7935  callGroq, fireSlot, clearCouncilHistory, wipeMem             ║
+║  L  7936– 8354  TTS (Web Speech) + Memory Inspector modal                    ║
+║  L  8355– 8718  EXPAND TO FULLSCREEN OVERLAY — open/close/render/size        ║
+║  L  8719– 8730  initCrewBlock, drawer toggle, crew status                    ║
+║  L  8731– 8776  saveGroqKey, clearGroqKey                                    ║
+║  L  8777– 10364  exportAll, importJson, wipeAll                              ║
 ║  ·  v4.7.0 READ LOOP: parseDossierText + additiveImportComms +              ║
 ║      importDraftsFile + fetchDossierOnLoad (before wipeAll; grep by name)    ║
 ║  ·  v0.2.0 STATUS MIRROR: buildStatusMirror + exportStatusMirror            ║
@@ -529,7 +529,7 @@
 ║      or its email changed since the file was made. Another kind of ID that   ║
 ║      the book holds gets a new one, and its links follow. The count names    ║
 ║      artifacts and calls too. tests/import_state_check.js, K1 to K8.         ║
-║  L 10354– 10704  wireEvents + DOMContentLoaded boot                          ║
+║  L 10365– 10715  wireEvents + DOMContentLoaded boot                          ║
 ║                                                                              ║
 ║  ── DOCTRINE LOCK ───────────────────────────────────────────────────        ║
 ║  · L ranges computed by tests/file_map_check.js --write on every ship        ║
@@ -2380,20 +2380,30 @@ const STORE_WAIT_MS=5000; // a store that has not answered by then has not kept 
 let _saveOk=true,_saveSeq=0,_saveWent=Promise.resolve('browser'),_notKept='';
 function noteKept(ok,second,seq){
   if(ok){_saveWent=Promise.resolve('browser');setNotKept('');return;}
-  const merging=_isMergingServerState; // what a merge brings is in the file already
+  const merging=_isMergingServerState; // what a merge brings is in the file already; what it keeps of this page's may not be
   const inTime=Promise.race([second,new Promise(resolve=>setTimeout(()=>resolve(false),STORE_WAIT_MS))]);
   // An answer that comes late after all still takes the line away.
   second.then(kept=>{if(kept&&seq===_saveSeq){_saveWent=Promise.resolve('browser');setNotKept('');}});
   _saveWent=inTime.then(kept=>{
     if(kept)return 'browser';
-    if(merging)return 'file';
+    if(merging&&fileHoldsAll())return 'file';
     return seq===_saveSeq?syncStateToServer(false).then(took=>took?'file':''):'';
   });
   const went_=_saveWent;
   went_.then(went=>{if(seq===_saveSeq&&_saveWent===went_)setNotKept(went==='browser'?'':went==='file'?'file':'none');});
 }
 // Whether the last save is kept: inFile says the state file carries this kind of record.
-function saveKept(inFile){return _saveWent.then(went=>went==='browser'||(!!inFile&&went==='file'));}
+// Each save holds the whole book, so when a newer one came while this one waited,
+// what the newer one's answer says holds for both.
+function saveKept(inFile){
+  const mine=_saveWent;
+  return mine.then(went=>went==='browser'||(!!inFile&&went==='file')||(mine!==_saveWent&&saveKept(inFile)));
+}
+// Whether every record here stands in the state file as it was last read or written.
+function fileHoldsAll(){
+  const here=listsMarks(JSON.parse(buildStateExport())),there=syncBase().seen,ids=Object.keys(here);
+  return ids.length===Object.keys(there).length&&ids.every(k=>JSON.stringify(_canonicalJson(here[k]))===JSON.stringify(_canonicalJson(there[k]||{})));
+}
 function setNotKept(v){if(_notKept===v)return;_notKept=v;renderSaveLine();}
 // The lines that stay up until what they say is over.
 function renderSaveLine(){
@@ -2406,10 +2416,11 @@ function renderSaveLine(){
   box.innerHTML=lines.map(l=>`<div class="merge-ask ${l[0]}"><div>${esc(l[1])}</div></div>`).join('');
 }
 // The form's own word for its last save, said when the write has finished.
+const _wordTurn={};
 function showKept(kind){
+  const turn=_wordTurn[kind]=(_wordTurn[kind]||0)+1; // the form's later write has the word
   if(_saveOk){setAutosaveState(kind,'saved');return;}
-  const seq=_saveSeq;
-  saveKept(kind==='comm'||kind==='contact').then(kept=>{if(seq===_saveSeq)setAutosaveState(kind,kept?'saved':'error');});
+  saveKept(kind==='comm'||kind==='contact').then(kept=>{if(turn===_wordTurn[kind])setAutosaveState(kind,kept?'saved':'error');});
 }
 // A form that closed on a save nobody kept comes back with its text, once: a
 // second close leaves it. again() binds the form to its record; kept() runs

@@ -171,6 +171,35 @@ var AUTOSAVE=600; // the form's own wait is under this; the server's is over it
     return label(p,'comm')==='NOT SAVED'||label(p,'comm');
   });
 
+  // The first store refuses, the second says nothing, and the server works.
+  async function silent(){srv=server();idb=second();p=await open(null,idb,srv);p.runTimers();await quiet();p.runTimers(6000);await quiet();p.ls.mode='refuses';idb.mode='holds';p.toasts.length=0;}
+  function another(){var s=JSON.parse(JSON.stringify(srv.state));s.network[0].notes='From another program';srv.state=s;srv.rev++;}
+  function hook(){return srv.state.comms.find(function(c){return c.id==='k2';}).hook;}
+  async function wait(){for(var i=0;i<4;i++){p.runTimers(3500);await quiet();p.runTimers(6000);await quiet();}} // the save's own wait first, then the store's
+  await attempt('K13 the state file alone takes it, after another program wrote there: the form says SAVED, not SAVING for good',async function(){
+    await silent();another();p.run("openCommModal('k2')");type(p,'k-hook','In the file');p.runTimers(AUTOSAVE);var at=label(p,'comm');await wait();
+    return at==='SAVING'&&/^(AUTO)?SAVED$/.test(label(p,'comm'))&&hook()==='In the file'&&/^NOT SAVED IN THIS BROWSER/.test(line(p))||[at,label(p,'comm'),hook(),line(p)].join(' / ');
+  });
+  await attempt('K14 the same when another record is saved while the form waits',async function(){
+    await silent();p.run("openCommModal('k2')");type(p,'k-hook','In the file');p.runTimers(AUTOSAVE);await quiet();p.run("changePersonTier('p1','acquaintance')");await wait();
+    return /^(AUTO)?SAVED$/.test(label(p,'comm'))&&hook()==='In the file'||[label(p,'comm'),hook()].join(' / ');
+  });
+  await attempt('K15 another program wrote there, and then the server stops: the form says NOT SAVED, never SAVED',async function(){
+    await silent();another();p.run("openCommModal('k2')");type(p,'k-hook','Nowhere');srv.next=[409,undefined];srv.always='down';p.runTimers(AUTOSAVE);var said=[];
+    for(var i=0;i<12;i++){await quiet();said.push(label(p,'comm'));p.runTimers(i%3?3500:6000);}
+    return !/SAVED/.test(said.join().replace(/NOT SAVED/g,''))&&label(p,'comm')==='NOT SAVED'&&hook()!=='Nowhere'&&/^NOT SAVED\. /.test(line(p))||said.join()+' '+line(p);
+  });
+  await attempt('K16 an insight, which the file does not carry: NOT SAVED, whatever is merged meanwhile',async function(){
+    await silent();another();p.run("openInsightModal('i1')");type(p,'i-note','Nowhere');p.runTimers(AUTOSAVE);await wait();return label(p,'insight')==='NOT SAVED'||label(p,'insight');
+  });
+  await attempt('K17 a form closed on such a save stays closed once the file has it',async function(){
+    await silent();another();p.run("openCommModal('k2')");type(p,'k-hook','In the file');p.run('closeCommModal()');await wait();return !shown(p,'modal-comm')&&hook()==='In the file'||[shown(p,'modal-comm'),hook()].join(' / ');
+  });
+  await attempt('K18 more typed while the form waits: the word is the last write\'s',async function(){
+    await silent();p.run("openCommModal('k2')");type(p,'k-hook','One');p.runTimers(AUTOSAVE);await quiet();p.runTimers(3500);await quiet();type(p,'k-hook','Two');p.runTimers(AUTOSAVE);srv.always='down';await wait();
+    return label(p,'comm')==='NOT SAVED'||label(p,'comm')+' '+hook();
+  });
+
   // --- V: the state file ------------------------------------------------------------------------
   async function served(){srv=server();p=await open(null,second(),srv);p.runTimers();await quiet();p.runTimers(5000);await quiet();}
   function edit(text){p.run("openCommModal('k2')");type(p,'k-hook',text);p.run('closeCommModal()');}
