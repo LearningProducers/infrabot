@@ -194,7 +194,7 @@ var SCRIPT_ARGS=IS_NODE?process.argv.slice(2):(typeof arguments!=='undefined'?Ar
   check('I2 and never overwrites one already written',r2.skipped===1&&state.calls[0].door===DOOR&&state.calls[0].ask===ASK,JSON.stringify(r2));
 
   // --- V: the version ---------------------------------------------------------
-  check('V1 the four version sites read v0.23.8',html.indexOf("const APP_VERSION='infrabot-v0.23.8';")>0&&html.indexOf('<span class="version-pill" title="INFRABOT build">v0.23.8</span>')>0&&html.indexOf('INFRABOT v0.23.8 · LPI ·')>0&&/║  v0\.23\.8 \(TWO TABS, ONE BOOK\)/.test(html));
+  check('V1 the four version sites read v0.23.9',html.indexOf("const APP_VERSION='infrabot-v0.23.9';")>0&&html.indexOf('<span class="version-pill" title="INFRABOT build">v0.23.9</span>')>0&&html.indexOf('INFRABOT v0.23.9 · LPI ·')>0&&/║  v0\.23\.9 \(REAL SENDS COUNT\)/.test(html));
 
   out('');
   out('call_card_check: '+(failures?'FAIL':'PASS')+' ('+(checks-failures)+'/'+checks+' checks)');

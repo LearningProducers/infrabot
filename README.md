@@ -3,7 +3,7 @@
 infrabot is a single-file HTML console for outreach, built so your AI agent
 does the researching and drafting and you do the sending. It runs on your
 machine: one HTML file, one small Python server, no build step, no
-dependencies beyond Python 3 and a browser. This README describes v0.23.8.
+dependencies beyond Python 3 and a browser. This README describes v0.23.9.
 
 ## What it does
 
@@ -465,6 +465,12 @@ Every check in `tests/` runs standalone from the repo root against the real
   change or delete in either stands in both. When both changed the same
   field, the later save stays and a line at the top shows the other.
   A record another program writes to the state file with no ID gets one.
+- **v0.23.9.** Real sends count: a card counts as sent when it was sent and
+  the send was not taken back. A day planned ahead does not count, and WENT
+  QUIET takes only a sent card. When you take a send back, the day the page
+  gave it goes with it; a day you typed stays. Cards sent before this version
+  count as they did. `reconcile.py` writes the same day the page's reports
+  show.
 
 ## Licenses
 

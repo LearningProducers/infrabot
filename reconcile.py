@@ -18,12 +18,13 @@ and therefore zero conflict class. Narrative stays human-authored; the tool
 writes state, not story.
 
 FIELD DERIVATIONS, the two that are not verbatim:
-  App Sent        local date of the FIRST statusHistory entry with status
-                  'sent'. Derived from statusHistory, never the sentDate
-                  field (the founding rot case: a card whose sentDate was
-                  empty though it had been sent). Local means THIS machine's
-                  timezone, the generic analogue of the private reconcile's
-                  fixed home zone; the stored timestamp is a UTC instant.
+  App Sent        the day the card was really sent, by the rule the page's
+                  own reports read (derive_sent): the day on the card first,
+                  then the local date of the first 'sent' entry that was not
+                  taken back. Blank for a plan and for a send taken back.
+                  Local means THIS machine's timezone, the generic analogue
+                  of the private reconcile's fixed home zone; the stored
+                  timestamp is a UTC instant.
   App Went Quiet  local date of the ghosted statusHistory entry (the
                   auto-flagged one where present, else any ghosted entry).
                   Blank when the card never went quiet.
@@ -142,11 +143,52 @@ def local_date(iso_utc):
     return dt.astimezone().date().isoformat()
 
 
-def derive_sent(history):
-    for entry in history:
-        if isinstance(entry, dict) and entry.get("status") == "sent":
-            return local_date(entry.get("timestamp"))
-    return ""
+def derive_sent(comm, history):
+    """The day a card was really sent, or ''. The page's own rule (sentRecord in
+    infrabot.html); tests/send_cases.json holds both to one list of cases. A
+    sent row counts unless a later draft or scheduled row took it back; the day
+    on the card comes first, then the first sent row's own. A card from before
+    every move wrote its row counts by its day when its status says it went out
+    and its rows do not say otherwise."""
+    status = str(comm.get("status") or "").lower()
+    rows = [e for e in history if isinstance(e, dict)]
+    if status in ("draft", "scheduled"):
+        return ""
+    given = str(comm.get("sentDate") or "").strip()
+    try:
+        starts = datetime.datetime.strptime(given, "%Y-%m-%d")
+        day = given
+    except ValueError:
+        starts, day = None, local_date(given)
+    live, ever = None, False
+    for row in rows:
+        if row.get("status") == "sent":
+            ever = True
+            live = live or row
+        elif row.get("status") in ("draft", "scheduled"):
+            live = None
+    if live:
+        return day or local_date(live.get("timestamp"))
+    if not day or status in ("sent", "replied"):
+        return day
+    if status not in ("ghosted", "dead"):
+        return ""
+    if any(row.get("auto") for row in rows):  # the sweep moves only a sent card
+        return day
+    away = [row for row in rows if row.get("status") in ("ghosted", "dead")]
+    before = [row for row in rows if row.get("status") not in ("ghosted", "dead")]
+    if not before or before[-1].get("status") == "replied":
+        return day
+    if before[-1].get("status") != "draft" or ever:
+        return ""
+    if starts and away:  # put away before the day it was planned for
+        try:
+            shut = datetime.datetime.fromisoformat(str(away[-1].get("timestamp")).replace("Z", "+00:00"))
+        except ValueError:
+            return day
+        if starts.astimezone() > (shut if shut.tzinfo else shut.replace(tzinfo=datetime.timezone.utc)):
+            return ""
+    return day
 
 
 def derive_went_quiet(history):
@@ -169,7 +211,7 @@ def mechanical_row(comm):
         "City": comm.get("city", "") or "",
         "App Status": comm.get("status", "") or "",
         "App Section": comm.get("section", "") or "",
-        "App Sent": derive_sent(history),
+        "App Sent": derive_sent(comm, history),
         "App Went Quiet": derive_went_quiet(history),
     }
 
