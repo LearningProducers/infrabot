@@ -16,9 +16,10 @@ foreground, Ctrl-C to stop, exactly as before.
 Replaces the bare `python3 -m http.server 8119 --bind 127.0.0.1` line in the
 Desktop launcher (~/Desktop/open-infrabot.command, installed by hand). Two jobs:
 
-  1. SERVE: static files from this script's own directory (the repo clone),
-     exactly the door the app has opened at since the OPERATING ERA:
-     http://127.0.0.1:8119/infrabot.html
+  1. SERVE: the page at the door the app has opened at since the OPERATING
+     ERA, http://127.0.0.1:8119/infrabot.html, and the dossier beside it
+     (SERVED_FILES names every file this server hands out, from this
+     script's own directory; the state has its own path, /state).
      Every response carries Cache-Control: no-store (v0.5.3), so a plain
      reload shows the newest build; tests/nostore_check.py pins it.
   2. EXPORT: POST /export receives the app's boot auto-export payload (the
@@ -32,7 +33,10 @@ Desktop launcher (~/Desktop/open-infrabot.command, installed by hand). Two jobs:
 
 Loopback is structural, twice over: the socket binds 127.0.0.1 ONLY, and
 verify_request()/the POST handler both refuse any non-loopback peer address.
-No network-facing door exists.
+No network-facing door exists. The callers are the page this server serves
+and programs on this machine: every request names this server's own address
+as its Host, a POST with an Origin comes from this server's own page, and a
+state or an export is sent as application/json (tests/callers_check.py).
 
 Stdlib only, zero dependencies, by law (the app repo ships no build step and
 no requirements file, and this launcher inherits that).
@@ -51,7 +55,10 @@ clone with no launcher), POST /export simply fails and the app falls back to
 its browser-download path unchanged. Nothing here is load-bearing for a
 stranger's clone.
 """
+import contextlib
 import datetime
+import errno
+import hashlib
 import json
 import os
 import pathlib
@@ -59,9 +66,17 @@ import signal
 import socket
 import subprocess
 import sys
+import tempfile
+import threading
 import time
+from http import HTTPStatus
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from socketserver import TCPServer
+
+try:
+    import fcntl
+except ImportError:  # Windows has none; state_lock says what stands in for it
+    fcntl = None
 
 BIND_HOST = "127.0.0.1"
 # INFRABOT_PORT is a harness seam (v0.7.0): a check binds a free port beside
@@ -71,6 +86,10 @@ EXPORT_ENDPOINT_PATH = "/export"
 EXPORT_FILENAME = "infrabot_state_%s.json"  # %s = YYYY-MM-DD, local date
 MAX_PAYLOAD_BYTES = 10 * 1024 * 1024  # a state export is ~KBs; 10 MB is a sanity wall, not a quota
 APP_ROOT = pathlib.Path(__file__).resolve().parent
+# Every file this server hands out: the request path, exactly as written, and
+# the file beside this script. Any other path is the same 404.
+SERVED_FILES = {"/infrabot.html": "infrabot.html", "/dossier.txt": "dossier.txt"}
+DRAIN_WAIT_S = 2  # how long a refused request's unread body is waited for
 
 # ---------------------------------------------------------------------------
 # FILE-BACKED NARROW STATE (v0.5.0).
@@ -86,6 +105,10 @@ APP_ROOT = pathlib.Path(__file__).resolve().parent
 #      baseRev does not match draws 409 + the current rev, never a write.
 #   B  DATED SNAPSHOT : every accepted write snapshots the prior file into
 #      STATE_BACKUPS_DIR first, so a lost race is recoverable, never gone.
+# Two more hold them together. ONE SAVE AT A TIME: a write reads, compares,
+# snapshots and replaces under one lock (state_lock), which every program that
+# writes this file takes. A FILE THAT CANNOT BE READ IS KEPT: it is never
+# replaced; a copy goes to STATE_BACKUPS_DIR and the answer says so.
 # ---------------------------------------------------------------------------
 STATE_ENDPOINT_PATH = "/state"
 HEARTBEAT_ENDPOINT_PATH = "/heartbeat"
@@ -102,27 +125,134 @@ def resolve_state_dir():
     return APP_ROOT / "state"
 
 
-STATE_DIR = resolve_state_dir()
-STATE_FILE = STATE_DIR / "infrabot_state.json"
-STATE_BACKUPS_DIR = STATE_DIR / "backups"
-STATE_HEARTBEAT_FILE = STATE_DIR / "heartbeat"
-# v0.7.0: the detached server's log and PID, beside the state (gitignored).
-SERVE_LOG_FILE = STATE_DIR / "serve.log"
-SERVE_PID_FILE = STATE_DIR / "serve.pid"
+def use_state_dir(folder):
+    """Name every file the server keeps, in FOLDER. Each is a file, or for the
+    backups a folder, of the server's own: open_own and write_whole hold it so."""
+    global STATE_DIR, STATE_FILE, STATE_BACKUPS_DIR, STATE_HEARTBEAT_FILE
+    global STATE_LOCK_FILE, SERVE_LOG_FILE, SERVE_PID_FILE
+    STATE_DIR = folder
+    STATE_FILE = STATE_DIR / "infrabot_state.json"
+    STATE_BACKUPS_DIR = STATE_DIR / "backups"
+    STATE_HEARTBEAT_FILE = STATE_DIR / "heartbeat"
+    STATE_LOCK_FILE = STATE_DIR / "infrabot_state.lock"  # never deleted, never written to
+    # v0.7.0: the detached server's log and PID, beside the state (gitignored).
+    SERVE_LOG_FILE = STATE_DIR / "serve.log"
+    SERVE_PID_FILE = STATE_DIR / "serve.pid"
+
+
+use_state_dir(resolve_state_dir())
+STATE_LOCK_WAIT_S = 5
 SERVE_START_WAIT_S = 10
 SERVE_STOP_WAIT_S = 10
 
 
-def read_state_file():
-    """-> (rev, raw bytes) of the current state file; (0, None) when absent
-    or unreadable-as-JSON (a corrupt file reads as rev 0 so the next write
-    snapshots it aside rather than silently building on it)."""
+def settle_state_dir():
+    """The state folder, settled once at the start for as long as this server
+    runs, and named when it is not the one that was asked for."""
+    if STATE_DIR.is_symlink():
+        led = STATE_DIR.resolve()
+        print("infrabot: the state folder %s is a link; this server uses %s" % (STATE_DIR, led), flush=True)
+        use_state_dir(led)
+
+
+def open_own(path, flags, mode=0o600):
+    """os.open for one of the server's own files; anything else is refused by name."""
     try:
-        raw = STATE_FILE.read_bytes()
-        rev = json.loads(raw).get("rev", 0)
-        return (rev if isinstance(rev, int) and rev >= 0 else 0), raw
-    except (OSError, ValueError):
-        return 0, None
+        return os.open(str(path), flags | getattr(os, "O_NOFOLLOW", 0), mode)
+    except OSError as e:
+        if e.errno == errno.ELOOP:
+            raise OSError(errno.ELOOP, "%s is a link; the server keeps a file of its own there" % path.name)
+        raise
+
+
+def own_backups_dir():
+    """-> the backups folder, the server's own, made when it is not there."""
+    if STATE_BACKUPS_DIR.is_symlink():
+        raise OSError(errno.ELOOP, "%s is a link; the server keeps a folder of its own there" % STATE_BACKUPS_DIR.name)
+    STATE_BACKUPS_DIR.mkdir(parents=True, exist_ok=True)
+    return STATE_BACKUPS_DIR
+
+
+def read_state_file():
+    """-> (rev, raw bytes, why) of the current state file. No file: (0, None,
+    None). A whole one, an object with its comms and network lists: its rev (0
+    when it has none), its bytes, None. Anything else: why it cannot be used,
+    in words, with the bytes when they could be read."""
+    try:
+        with os.fdopen(open_own(STATE_FILE, os.O_RDONLY), "rb") as f:
+            raw = f.read()
+    except FileNotFoundError:
+        return 0, None, None
+    except OSError as e:
+        return 0, None, "it cannot be opened: %s" % e.strerror
+    try:
+        book = json.loads(raw)
+    except (ValueError, RecursionError):
+        return 0, raw, "it is not whole JSON"
+    if not isinstance(book, dict):
+        return 0, raw, "it is not an object"
+    for name in ("comms", "network"):
+        if not isinstance(book.get(name), list):
+            return 0, raw, "it has no %s list" % name
+    rev = book.get("rev", 0)
+    return (rev if type(rev) is int and rev >= 0 else 0), raw, None
+
+
+def write_whole(target, data):
+    """Put DATA at TARGET in one step: a temporary file of this write's own
+    beside it, then os.replace. On any failure the temporary file is removed
+    and TARGET is as it was."""
+    fd, tmp = tempfile.mkstemp(dir=str(target.parent), prefix=target.name + ".", suffix=".tmp")
+    try:
+        with os.fdopen(fd, "wb") as f:
+            f.write(data)
+            f.flush()
+            os.fsync(f.fileno())
+        os.replace(tmp, str(target))
+    except BaseException:
+        try:
+            os.unlink(tmp)
+        except OSError:
+            pass
+        raise
+
+
+class StateBusy(Exception):
+    """Another writer held the state lock for the whole wait."""
+
+
+_ONE_SAVE = threading.Lock()
+
+
+@contextlib.contextmanager
+def state_lock():
+    """Held while the state file is read, compared, snapshotted and replaced.
+    An flock on STATE_LOCK_FILE, not on the state file, which os.replace swaps
+    away: it shuts out this server's other threads and every other program
+    that takes it, and a program that ends lets go by itself. Where Python has
+    no flock, this server's own saves still go one at a time."""
+    if fcntl is None:
+        if not _ONE_SAVE.acquire(timeout=STATE_LOCK_WAIT_S):
+            raise StateBusy()
+        try:
+            yield
+        finally:
+            _ONE_SAVE.release()
+        return
+    fd = open_own(STATE_LOCK_FILE, os.O_RDWR | os.O_CREAT)
+    try:
+        end = time.monotonic() + STATE_LOCK_WAIT_S
+        while True:
+            try:
+                fcntl.flock(fd, fcntl.LOCK_EX | fcntl.LOCK_NB)
+                break
+            except BlockingIOError:
+                if time.monotonic() >= end:
+                    raise StateBusy()
+                time.sleep(0.02)
+        yield
+    finally:
+        os.close(fd)
 
 
 def resolve_exports_dir():
@@ -201,25 +331,98 @@ class InfrabotHandler(SimpleHTTPRequestHandler):
         self.send_header("Content-Type", "application/json")
         self.send_header("Content-Length", str(len(body)))
         self.end_headers()
-        self.wfile.write(body)
+        if self.command != "HEAD":
+            self.wfile.write(body)
+
+    def _refuse(self, code, why):
+        # The answer goes out first, then the body nobody read is taken in and
+        # dropped: a connection closed on unread bytes is reset, and the
+        # caller may never see the answer.
+        self.send_error(code, why)
+        try:
+            self.wfile.flush()
+            end = time.monotonic() + DRAIN_WAIT_S
+            left = min(int(self.headers.get("Content-Length") or 0), MAX_PAYLOAD_BYTES)
+            while left > 0 and time.monotonic() < end:
+                self.connection.settimeout(max(0.05, end - time.monotonic()))
+                got = self.rfile.read1(min(left, 65536))
+                if not got:
+                    break
+                left -= len(got)
+        except (OSError, ValueError):
+            pass
+
+    def _own_host(self):
+        # One Host header, naming this server at the port it is bound to.
+        names = [h.strip().lower() for h in self.headers.get_all("Host", [])]
+        port = self.server.server_port
+        return len(names) == 1 and names[0] in ("127.0.0.1:%d" % port, "localhost:%d" % port)
+
+    def _own_page(self):
+        # A browser names the page a POST comes from; a program on this
+        # machine sends neither header. When named, it is this server's page,
+        # at the same address the request was sent to.
+        origins = self.headers.get_all("Origin", [])
+        sites = self.headers.get_all("Sec-Fetch-Site", [])
+        own = "http://" + self.headers["Host"].strip().lower()
+        return all(o.strip() == own for o in origins) and all(s.strip() == "same-origin" for s in sites)
+
+    def _is_json(self):
+        kind = self.headers.get("Content-Type") or ""
+        return kind.split(";", 1)[0].strip().lower() == "application/json"
+
+    def _not_found(self):
+        # Written as the inherited file service writes its own, so every
+        # path that is not served gets the same answer.
+        self.send_error(HTTPStatus.NOT_FOUND, "File not found")
+
+    def _served_name(self):
+        return self.path.split("?", 1)[0].split("#", 1)[0]
+
+    def translate_path(self, path):
+        # The file's place comes from SERVED_FILES, never from the request.
+        return str(APP_ROOT / SERVED_FILES[self._served_name()])
+
+    def list_directory(self, path):
+        self._not_found()
+        return None
+
+    def do_HEAD(self):
+        if self._serve_own():
+            super().do_HEAD()
 
     def do_GET(self):
-        # GET /state serves the authoritative narrow file; 404 as JSON so the
+        if self._serve_own():
+            super().do_GET()
+
+    def _serve_own(self):
+        """The part GET and HEAD share. True when the inherited file service
+        is to send one of SERVED_FILES; False when this has answered."""
+        if not self._own_host():
+            self._refuse(403, "the Host is not this server's address")
+            return False
+        # /state serves the authoritative narrow file; 404 as JSON so the
         # page's bootstrap path (absent file -> POST local state as rev 1)
-        # can tell "no file yet" from "no server". Everything else stays the
-        # inherited static file service.
-        if self.path == STATE_ENDPOINT_PATH:
-            rev, raw = read_state_file()
+        # can tell "no file yet" from "no server".
+        if self._served_name() == STATE_ENDPOINT_PATH:
+            rev, raw, why = read_state_file()
+            if why:
+                self._send_damaged(raw, why)
+                return False
             if raw is None:
                 self._send_json(404, {"error": "no state file", "rev": 0})
-                return
+                return False
             self.send_response(200)
             self.send_header("Content-Type", "application/json")
             self.send_header("Content-Length", str(len(raw)))
             self.end_headers()
-            self.wfile.write(raw)
-            return
-        super().do_GET()
+            if self.command != "HEAD":
+                self.wfile.write(raw)
+            return False
+        if self._served_name() not in SERVED_FILES:
+            self._not_found()
+            return False
+        return True
 
     def _handle_state_post(self, raw):
         try:
@@ -234,38 +437,71 @@ class InfrabotHandler(SimpleHTTPRequestHandler):
                 or not isinstance(payload["state"].get("network"), list)):
             self.send_error(400, "not a state sync payload")
             return
-        current_rev, current_raw = read_state_file()
-        if payload["baseRev"] != current_rev:
-            # Fence A: a writer building on a stale base never writes. The
-            # current rev rides back so the loser can refetch and re-merge.
-            self._send_json(409, {"error": "stale baseRev", "rev": current_rev})
-            return
-        new_rev = current_rev + 1
-        stored = dict(payload["state"])
-        stored["rev"] = new_rev
+        # The answer is sent once the lock is let go: a slow caller holds nothing.
         try:
             STATE_DIR.mkdir(parents=True, exist_ok=True)
-            if current_raw is not None:
-                # Fence B: the prior truth is snapshotted before it is
-                # replaced, UTC-stamped, so a lost race is recoverable.
-                STATE_BACKUPS_DIR.mkdir(parents=True, exist_ok=True)
-                stamp = datetime.datetime.now(datetime.timezone.utc).strftime("%Y%m%d-%H%M%S-%f")
-                (STATE_BACKUPS_DIR / ("infrabot_state_%s.json" % stamp)).write_bytes(current_raw)
-            tmp = STATE_FILE.with_name(STATE_FILE.name + ".tmp")
-            tmp.write_text(json.dumps(stored, indent=2, sort_keys=True), encoding="utf-8")
-            os.replace(tmp, STATE_FILE)
+            with state_lock():
+                if STATE_BACKUPS_DIR.is_symlink():
+                    own_backups_dir()  # says so, before anything is read or written
+                current_rev, current_raw, why = read_state_file()
+                saved = not why and payload["baseRev"] == current_rev
+                if saved:
+                    self._replace_state(payload["state"], current_rev + 1, current_raw)
+        except StateBusy:
+            # 409, the one refusal the page answers by reading again and
+            # trying once more; nothing was written.
+            self._send_json(409, {"error": "state busy", "rev": read_state_file()[0]})
+            return
         except OSError as e:
             self.send_error(500, "state write failed: %s" % e)
             return
-        self._send_json(200, {"rev": new_rev})
+        if why:
+            self._send_damaged(current_raw, why)
+        elif saved:
+            self._send_json(200, {"rev": current_rev + 1})
+        else:
+            # Fence A: a writer building on a stale base never writes. The
+            # current rev rides back so the loser can refetch and re-merge.
+            self._send_json(409, {"error": "stale baseRev", "rev": current_rev})
+
+    def _replace_state(self, state, rev, prior):
+        # Called under the state lock and nowhere else.
+        if prior is not None:
+            # Fence B: the prior truth is snapshotted before it is
+            # replaced, UTC-stamped, so a lost race is recoverable.
+            backups = own_backups_dir()
+            stamp = datetime.datetime.now(datetime.timezone.utc).strftime("%Y%m%d-%H%M%S-%f")
+            write_whole(backups / ("infrabot_state_%s.json" % stamp), prior)
+        stored = dict(state)
+        # A list this save leaves out says nothing about the records in it:
+        # the file's own stays. One that is there and empty means empty.
+        for name, held in (json.loads(prior) if prior is not None else {}).items():
+            if isinstance(held, list) and not isinstance(stored.get(name), list):
+                stored[name] = held
+        stored["rev"] = rev
+        write_whole(STATE_FILE, json.dumps(stored, indent=2, sort_keys=True).encode("utf-8"))
+
+    def _send_damaged(self, raw, why):
+        # The file stays where it is. Its copy is named by its content, so
+        # asking again makes no second one.
+        kept = None
+        if raw is not None:
+            kept = "infrabot_state.damaged-" + hashlib.sha256(raw).hexdigest()[:12]
+            try:
+                copy = own_backups_dir() / kept
+                if not copy.exists():
+                    write_whole(copy, raw)
+                    self.log_message("%s", "state file cannot be used, %s; not replaced, a copy is kept: backups/%s" % (why, kept))
+            except OSError:
+                kept = None
+        self._send_json(500, {"error": "state file damaged", "damaged": True, "why": why, "kept": kept})
 
     def _handle_heartbeat_post(self):
         # Fence C's beacon: the page beats while a tab is open; the external
         # writer reads this file's mtime and refuses while it is fresh.
         try:
             STATE_DIR.mkdir(parents=True, exist_ok=True)
-            STATE_HEARTBEAT_FILE.write_text(
-                str(datetime.datetime.now(datetime.timezone.utc).isoformat()), encoding="utf-8")
+            write_whole(STATE_HEARTBEAT_FILE, datetime.datetime.now(datetime.timezone.utc).isoformat().encode("utf-8"))
         except OSError as e:
             self.send_error(500, "heartbeat write failed: %s" % e)
             return
@@ -275,11 +511,20 @@ class InfrabotHandler(SimpleHTTPRequestHandler):
         if not is_loopback(self.client_address[0]):
             self.send_error(403, "loopback only")
             return
+        if not self._own_host():
+            self._refuse(403, "the Host is not this server's address")
+            return
+        if not self._own_page():
+            self._refuse(403, "a POST comes from this server's own page or from a local program")
+            return
         if self.path == HEARTBEAT_ENDPOINT_PATH:
             self._handle_heartbeat_post()
             return
         if self.path not in (EXPORT_ENDPOINT_PATH, STATE_ENDPOINT_PATH):
-            self.send_error(404, "unknown endpoint")
+            self._refuse(404, "unknown endpoint")
+            return
+        if not self._is_json():
+            self._refuse(415, "send this with Content-Type: application/json")
             return
         try:
             length = int(self.headers.get("Content-Length", "0"))
@@ -287,7 +532,7 @@ class InfrabotHandler(SimpleHTTPRequestHandler):
             self.send_error(400, "bad Content-Length")
             return
         if length <= 0 or length > MAX_PAYLOAD_BYTES:
-            self.send_error(400, "payload length out of range")
+            self._refuse(400, "payload length out of range")
             return
         raw = self.rfile.read(length)
         if self.path == STATE_ENDPOINT_PATH:
@@ -308,9 +553,7 @@ class InfrabotHandler(SimpleHTTPRequestHandler):
         target = EXPORTS_DIR / (EXPORT_FILENAME % stamp)
         try:
             EXPORTS_DIR.mkdir(parents=True, exist_ok=True)
-            tmp = target.with_name(target.name + ".tmp")
-            tmp.write_bytes(raw)
-            os.replace(tmp, target)  # atomic; same-day overwrite by design
+            write_whole(target, raw)  # same-day overwrite by design
         except OSError as e:
             self.send_error(500, "export write failed: %s" % e)
             return
@@ -375,6 +618,15 @@ def port_listener_pid():
     return None
 
 
+def write_pid_file(pid):
+    write_whole(SERVE_PID_FILE, ("%d\n" % pid).encode("utf-8"))
+
+
+def open_log():
+    """-> a descriptor that adds to the server's log."""
+    return open_own(SERVE_LOG_FILE, os.O_WRONLY | os.O_CREAT | os.O_APPEND, 0o644)
+
+
 def _clear_pid_file(pid=None):
     """Remove the PID file when it names PID (or unconditionally)."""
     if pid is None or read_pid_file() == pid:
@@ -387,6 +639,7 @@ def _clear_pid_file(pid=None):
 def serve():
     """Serve until Ctrl-C or SIGTERM (what --stop sends). Returns 0."""
     ensure_exports_dir()
+    settle_state_dir()
     STATE_DIR.mkdir(parents=True, exist_ok=True)
     httpd = LoopbackOnlyServer((BIND_HOST, PORT), InfrabotHandler)
     print("infrabot serving %s (pid %d)" % (DOOR, os.getpid()), flush=True)
@@ -422,7 +675,13 @@ def detach():
         who = ("pid %d" % pid) if is_serve_process(pid) else "pid not on record"
         print("infrabot already serving %s (%s); nothing started" % (DOOR, who), flush=True)
         return 0
+    settle_state_dir()
     STATE_DIR.mkdir(parents=True, exist_ok=True)
+    try:
+        log_fd = open_log()
+    except OSError as e:
+        print("infrabot did not start: %s" % e.strerror, flush=True)
+        return 1
     child = os.fork()
     if child == 0:
         # The child: a new session (no controlling terminal, so a closed
@@ -432,7 +691,6 @@ def detach():
         # A window's hangup never reaches a new session; an explicit
         # SIGHUP is ignored too, so only --stop, SIGTERM or SIGKILL ends it.
         signal.signal(signal.SIGHUP, signal.SIG_IGN)
-        log_fd = os.open(str(SERVE_LOG_FILE), os.O_WRONLY | os.O_CREAT | os.O_APPEND, 0o644)
         os.dup2(log_fd, 1)
         os.dup2(log_fd, 2)
         os.close(log_fd)
@@ -441,7 +699,7 @@ def detach():
         devnull = os.open(os.devnull, os.O_RDONLY)
         os.dup2(devnull, 0)
         os.close(devnull)
-        SERVE_PID_FILE.write_text("%d\n" % os.getpid(), encoding="utf-8")
+        write_pid_file(os.getpid())
         print("infrabot detached start %s" % datetime.datetime.now().isoformat(timespec="seconds"), flush=True)
         try:
             code = serve()
@@ -450,6 +708,7 @@ def detach():
             _clear_pid_file(os.getpid())
             code = 1
         os._exit(code)
+    os.close(log_fd)
     # The parent: wait for the door or for the child to die, whichever first.
     end = time.time() + SERVE_START_WAIT_S
     while time.time() < end:
