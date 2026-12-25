@@ -161,7 +161,7 @@ var SCRIPT_ARGS=IS_NODE?process.argv.slice(2):(typeof arguments!=='undefined'?Ar
   check('S4 the fullscreen viewer keeps its lock, and its release is guarded by the test hideModal uses (source)',extractFn(html,'openFullscreen').indexOf("document.body.style.overflow='hidden'")>0&&extractFn(html,'closeFullscreen').indexOf("if(!document.querySelector('.modal-bg.wide-bg.show'))document.body.style.overflow='';")>0);
 
   // --- V: the version ----------------------------------------------------------
-  check('V1 the four version sites read v0.23.3',html.indexOf("const APP_VERSION='infrabot-v0.23.3';")>0&&html.indexOf('<span class="version-pill" title="INFRABOT build">v0.23.3</span>')>0&&html.indexOf('INFRABOT v0.23.3 · LPI ·')>0&&/║  v0\.23\.3 \(EVERY VALUE AS TEXT\)/.test(html));
+  check('V1 the four version sites read v0.23.4',html.indexOf("const APP_VERSION='infrabot-v0.23.4';")>0&&html.indexOf('<span class="version-pill" title="INFRABOT build">v0.23.4</span>')>0&&html.indexOf('INFRABOT v0.23.4 · LPI ·')>0&&/║  v0\.23\.4 \(THE IMPORT CHECK\)/.test(html));
 
   out('');
   out('wide_modal_check: '+(failures?'FAIL':'PASS')+' ('+(checks-failures)+'/'+checks+' checks)');

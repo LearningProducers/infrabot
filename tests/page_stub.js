@@ -10,9 +10,12 @@
 //               and the second open is a reload
 // opts.fetch    a stand-in for fetch; without one the page is served from
 //               file:// and every request is refused
+// opts.noDots   leave out the map's background dots, the same for every book
+//               and half the cost of an open, in a check that opens many
 // Timers are held, never waited on: runTimers() fires what is due.
 
 var vm=require('vm');
+process.on('unhandledRejection',function(){}); // a browser logs a page's rejected promise and goes on
 var VOID={area:1,base:1,br:1,col:1,hr:1,img:1,input:1,link:1,meta:1};
 var NAMED={amp:'&',lt:'<',gt:'>',quot:'"',apos:"'",middot:'·',ldquo:'“',rdquo:'”',nbsp:' ',times:'×'};
 function decode(s){
@@ -23,7 +26,9 @@ function decode(s){
 }
 // One selector: a list of descendant chains of tag, #id, .class, [attr] and
 // [attr="value"]. Anything else throws, as a browser does.
-function parseSelector(sel){
+var parsed={}; // each selector read once
+function parseSelector(sel){return parsed[sel]||(parsed[sel]=readSelector(sel));}
+function readSelector(sel){
   return String(sel).split(',').map(function(chain){
     return chain.trim().split(/\s+(?![^\[]*\])/).map(function(part){
       var rest=part,want=[];
@@ -102,7 +107,7 @@ El.prototype={
   focus:function(){},blur:function(){},scrollIntoView:function(){},setSelectionRange:function(){}
 };
 function parseInto(root,src){
-  var at=0,cur=root;
+  var at=0,cur=root,low=null;
   var text=function(s){if(s)cur.childNodes.push(decode(s));};
   while(at<src.length){
     var lt=src.indexOf('<',at);
@@ -130,7 +135,7 @@ function parseInto(root,src){
     }
     cur.childNodes.push(el);el.parentNode=cur;
     if(el.tag==='textarea'||el.tag==='style'||el.tag==='script'||el.tag==='title'){
-      var stop=src.toLowerCase().indexOf('</'+el.tag,at);if(stop<0)stop=src.length;
+      low=low||src.toLowerCase();var stop=low.indexOf('</'+el.tag,at);if(stop<0)stop=src.length;
       var body=src.slice(at,stop);if(body)el.childNodes.push(el.tag==='textarea'||el.tag==='title'?decode(body):body);
       at=src.indexOf('>',stop)+1||src.length;continue;
     }
@@ -177,6 +182,7 @@ function open(html,opts){
   page.runTimers=function(){var due=timers;timers=[];due.forEach(function(f){if(f)f();});};
   page.el=doc.getElementById;page.body=doc.body;page.shape=shape;
   vm.runInContext(html.slice(scriptOpen+10,scriptClose+1),ctx,{filename:'infrabot.html'});
+  if(opts.noDots)page.run('CONTINENT_POLYS.length=0');
   var toast=win.toast;
   win.toast=function(m,k){page.toasts.push(String(m));return toast(m,k);};
   (doc.on.DOMContentLoaded||[]).forEach(function(f){f();});
