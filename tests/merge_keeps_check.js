@@ -273,6 +273,11 @@ async function agree(list){
     a.run(DELETE.comms[0]);await a.save();await b.save();
     var r=row('comms','k3');return !!r&&r.hook==='Typed in the other page'&&/Card k3/.test(b.asks())||JSON.stringify([r&&r.hook,b.asks()]);
   });
+  await attempt('D7 the same for a card a program wrote with few fields, which the page filled in as it read it',async function(){
+    [a]=await pages(1);await elsewhere(function(s){s.comms.push({id:'bare',title:'Bare',status:'draft',target:'bare@example.com'});});await a.read();await a.save();
+    if(!a.rec('comms','bare'))return 'it never came';await elsewhere(function(s){s.comms=s.comms.filter(function(c){return c.id!=='bare';});});await a.read();
+    return !a.rec('comms','bare')&&a.asks()===''||'it stayed: '+a.asks();
+  });
   await attempt('D6 deleted elsewhere and untouched here: it goes, as before',async function(){
     two=await pages(2);a=two[0];b=two[1];a.run(DELETE.comms[0]);await a.save();await b.read();return !b.rec('comms','k3')||'it stayed';
   });
@@ -288,6 +293,46 @@ async function agree(list){
     if(held.join()!=='true,2')return 'the page holds '+held;
     await a.save();var f=file();
     return f.comms.some(function(c){return c.title==='Made meanwhile';})&&f.blockedHosts.length===2||'the file does not have them';
+  });
+
+  await attempt('N2 cards and people a program wrote with no ID, or a number for one: each is there once, in both pages and the file, with an ID its button finds',async function(){
+    two=await pages(2);a=two[0];b=two[1];
+    await elsewhere(function(s){['One','Two','Three'].forEach(function(n,i){s.comms.push({title:'Agent '+n,status:'draft',target:n+'@example.com',updatedAt:later()});s.network.push({id:i+7,name:'Person '+n,email:n+'@example.net',updatedAt:later()});});s.events[0].met=[8];s.events[0].updatedAt=later();});
+    await a.read();await b.read();await a.save();await b.save();await a.read();await b.read();
+    var ok=await agree(two);if(ok!==true)return ok;
+    var f=file(),t=f.comms.map(function(c){return c.title;}).filter(function(x){return /Agent/.test(x);}).sort().join(),n=f.network.map(function(c){return c.name;}).filter(function(x){return /^Person (One|Two|Three)$/.test(x);}).sort().join();
+    if(t!=='Agent One,Agent Three,Agent Two'||n!=='Person One,Person Three,Person Two')return t+' / '+n;
+    if(!f.comms.concat(f.network).every(function(r){return typeof r.id==='string'&&r.id;}))return 'a row has no ID';
+    var met=f.events.filter(function(e){return e.id==='e1';})[0].met.map(function(id){return f.network.filter(function(c){return c.id===id;}).map(function(c){return c.name;}).join();}).join();
+    if(met!=='Person Two')return 'the room met '+met;
+    a.run("g('comm-search').value='agent two';renderCommSearch()");a.page.el('comm-search-results').querySelector('[data-id]').click();return a.page.el('k-title').value==='Agent Two'||'the button opened '+a.page.el('k-title').value;
+  });
+  var twin=function(text,note){return {title:text,status:'draft',target:'same@example.com',subject:note,updatedAt:later()};};
+  function twins(list){return list.filter(function(c){return c.target==='same@example.com';}).map(function(c){return c.title+'/'+c.subject;}).sort().join();}
+  await attempt('N4 two rows about the same thing, both with no ID: two they stay, each with its own words, whatever order they come in',async function(){
+    two=await pages(2);a=two[0];b=two[1];
+    await elsewhere(function(s){s.comms.push(twin('Same','one'),twin('Same','two'));});await a.read();await a.read();await b.read();
+    if(twins(a.get('state.comms'))!=='Same/one,Same/two')return 'page one: '+twins(a.get('state.comms'));
+    await elsewhere(function(s){s.comms.reverse();s.comms.unshift(twin('Same','three'));});await a.read();await b.read();
+    var ok=await agree(two);if(ok!==true)return ok;var t=[file().comms,a.get('state.comms'),b.get('state.comms')].map(twins).join(' | ');
+    return t==='Same/one,Same/three,Same/two | Same/one,Same/three,Same/two | Same/one,Same/three,Same/two'||t;
+  });
+  await attempt('N5 a row with no ID whose words change between two reads is one row, with the new words',async function(){
+    two=await pages(2);a=two[0];b=two[1];
+    await elsewhere(function(s){s.comms.push(twin('First words','one'));});await a.read();await b.read();
+    await elsewhere(function(s){var c=s.comms.filter(function(c){return c.target==='same@example.com';})[0];c.title='Other words';c.updatedAt=later();});await a.read();
+    var ok=await agree(two);if(ok!==true)return ok;var t=[file().comms,a.get('state.comms'),b.get('state.comms')].map(twins).join(' | ');
+    return t==='Other words/one | Other words/one | Other words/one'||t;
+  });
+  await attempt('N6 its words change after the page has written its ID: the same row still',async function(){
+    [a]=await pages(1);await elsewhere(function(s){s.comms.push(twin('First words','one'));});await a.read();await a.save();
+    var id=file().comms.filter(function(c){return c.target==='same@example.com';})[0].id;
+    await elsewhere(function(s){var c=find(s,'comms',id);c.title='Other words';c.updatedAt=later();s.comms.push(twin('First words','a new one'));});await a.read();await a.save();
+    var t=twins(file().comms);return t==='First words/a new one,Other words/one'&&find(file(),'comms',id).title==='Other words'||t;
+  });
+  await attempt('N3 an empty row in the file holds nothing: the page reads the rest',async function(){
+    [a]=await pages(1);await elsewhere(function(s){var c=find(s,'comms','k2');c.subject='Read';c.updatedAt=later();s.comms.push(null);});await a.read();
+    return a.rec('comms','k2').subject==='Read'&&a.get('state.comms.length')===5||a.rec('comms','k2').subject;
   });
 
   // --- M: a list the file does not carry ----------------------------------------------------------

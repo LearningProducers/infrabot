@@ -149,6 +149,7 @@ var SCRIPT_ARGS=IS_NODE?process.argv.slice(2):(typeof arguments!=='undefined'?Ar
         'var MERGE_STORY={};["comms","network","events","artifacts","calls"].forEach(function(l){MERGE_STORY[l]={state:l==="network"?"tier":"status",rows:l==="network"?"tierHistory":"statusHistory"};});function isRecord(r){return !!r&&typeof r==="object";}function fieldMark(v){return JSON.stringify(v);}'+
         // v0.23.6: no fingerprints here, so the merge runs as it did before them
         'var _autosaveTimer=null,_autosaveSurface=null;function syncBase(){return {seen:{},gone:{}};}function listsMarks(){return {};}'+
+        "var FILE_LISTS=['comms','network','events','artifacts','calls','blockedHosts'];function isRecord(r){return !!r&&typeof r==='object';}function mendBackup(f){return f;}function aboutId(){}"+ // v0.23.8: every row here has its ID
         'function openFormRecords(){return {};}function refreshOpenForms(){}function tellMerge(){}function askField(){}'+
         'var state=null,_isMergingServerState=false,_syncedIds=null,_stateRev=0,syncs=0;'+
         'var editingCommId=null,editingContactId=null,editingEventId=null,editingArtifactId=null,editingCallId=null;'+

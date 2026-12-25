@@ -464,6 +464,7 @@ Every check in `tests/` runs standalone from the repo root against the real
   book, and each save joins what the other tab saved since. What you make,
   change or delete in either stands in both. When both changed the same
   field, the later save stays and a line at the top shows the other.
+  A record another program writes to the state file with no ID gets one.
 
 ## Licenses
 

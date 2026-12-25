@@ -85,7 +85,7 @@
 ║  L  8219– 8582  EXPAND TO FULLSCREEN OVERLAY — open/close/render/size        ║
 ║  L  8583– 8594  initCrewBlock, drawer toggle, crew status                    ║
 ║  L  8595– 8639  saveGroqKey, clearGroqKey                                    ║
-║  L  8640– 10162  exportAll, importJson, wipeAll                              ║
+║  L  8640– 10179  exportAll, importJson, wipeAll                              ║
 ║  ·  v4.7.0 READ LOOP: parseDossierText + additiveImportComms +              ║
 ║      importDraftsFile + fetchDossierOnLoad (before wipeAll; grep by name)    ║
 ║  ·  v0.2.0 STATUS MIRROR: buildStatusMirror + exportStatusMirror            ║
@@ -508,7 +508,7 @@
 ║      deleted stands in both, an open form included. In a nearly full store   ║
 ║      the fingerprints give way before the book's second copy.                ║
 ║      tests/two_tabs_check.js.                                                ║
-║  L 10163– 10506  wireEvents + DOMContentLoaded boot                          ║
+║  L 10180– 10523  wireEvents + DOMContentLoaded boot                          ║
 ║                                                                              ║
 ║  ── DOCTRINE LOCK ───────────────────────────────────────────────────        ║
 ║  · L ranges computed by tests/file_map_check.js --write on every ship        ║
@@ -9145,6 +9145,13 @@ function listsMarks(o,lists){
 // record by record; the profile, the slots and the like go field by field, and
 // where both changed one, this tab's later pick stands.
 let _bookText='';
+// An ID made from who or what a row is about, the same in every tab and page
+// that reads the row; a second row about the same takes the next number.
+function aboutId(r,held){
+  const key='id_'+textMark(JSON.stringify([r.title,r.name,r.company,r.label,r.target,r.email,r.url,r.website,r.start]));
+  let id=key;for(let n=2;held.has(id);n++)id=key+'_'+n;
+  return id;
+}
 const BOOK_LISTS=FILE_LISTS.concat(['insights','worldClocks','posts']);
 function bookAsRead(){try{_bookText=localStorage.getItem(STATE_KEY)||'';}catch(_){}} // this tab's book takes its place on purpose
 function joinStoredBook(){
@@ -9157,13 +9164,11 @@ function joinStoredBook(){
   const before=openFormRecords(),asked=[],sameAs=(a,b)=>fieldMark(a)===fieldMark(b);
   // A row with no ID is known by who or what it is about, for the length of the joining.
   const named=(rows,on)=>{
-    const n={};
+    const held=new Set();
     rows.forEach(r=>{
       if(!isRecord(r))return;
       if(!on){if(/^~/.test(String(r.id)))delete r.id;return;}
-      if(r.id)return;
-      const key='~'+textMark(JSON.stringify([r.title,r.name,r.company,r.label,r.target,r.email,r.url,r.website,r.start]));
-      n[key]=(n[key]||0)+1;r.id=key+'.'+n[key];
+      if(!r.id){r.id='~'+aboutId(r,held);held.add(r.id.slice(1));}
     });
   };
   BOOK_LISTS.forEach(list=>{
@@ -9225,6 +9230,11 @@ function adoptSyncBase(raw){
 function changedSince(r,marks){
   const now=recordMarks(r);
   return Object.keys(Object.assign({},now,marks)).some(k=>k!=='updatedAt'&&k!=='updated'&&k!=='metAt'&&(now[k]||'')!==(marks[k]||''));
+}
+// Whether a person changed it since: its words differ and so does its stamp. What
+// the page itself fills in on a record that lacks it leaves the stamp alone.
+function editedSince(r,marks){
+  return changedSince(r,marks)&&(fieldMark(r.updatedAt)!==(marks.updatedAt||'')||fieldMark(r.updated)!==(marks.updated||''));
 }
 // Two lists of rows as one: every row of either once, in the order of their instants.
 function unionRows(theirs,mine){
@@ -9427,7 +9437,7 @@ function mergeRecordSlice(local,incoming,editingId,synced,base){
     if(incomingIds[r.id])return;
     var was=base&&base.seen[base.list+':'+r.id];
     if(synced&&synced[r.id]&&!(editingId&&r.id===editingId)){
-      if(!was||!changedSince(r,was)){dropped.push(r.id);return;}
+      if(!was||!editedSince(r,was)){dropped.push(r.id);return;}
       base.tell(mergeName(base.list,r)+' stays: it was deleted elsewhere, and you changed it here.');
     }
     localWon=true;out.push(r);
@@ -9473,6 +9483,12 @@ function mergeServerState(file){
   _isMergingServerState=true;
   var owed=false;
   try{
+    // v0.23.8: a row another program wrote with no ID, or a number for one, gets
+    // one here, the same in every page that reads it, and the sync writes it back.
+    var asRead=JSON.stringify(FILE_LISTS.map(function(l){return file[l];}));
+    file=mendBackup(file,null,aboutId);
+    FILE_LISTS.forEach(function(l){if(Array.isArray(file[l]))file[l]=file[l].filter(isRecord);});
+    if(JSON.stringify(FILE_LISTS.map(function(l){return file[l];}))!==asRead)owed=true;
     file.comms.forEach(function(c){if(c&&!Array.isArray(c.sources))owed=true;}); // v0.16.0: a file copy with no sources field gets them here and the sync below writes them back
     file=filledFile(file);
     if(backfillSentDates(file.comms,state.profile&&state.profile.homeTz))owed=true;
@@ -9821,7 +9837,8 @@ function backupText(key,v){
 }
 // book: the records the file is added to, when it is added and not put in their
 // place (IMPORT STATE); no number becomes an ID the book already holds.
-function mendBackup(b,book){
+// newId: how a row gets a new ID, when every reader must give it the same one.
+function mendBackup(b,book,newId){
   if(!isRecord(b))return b;
   const moved={}; // per list: the ID a record came with, as JSON so 7 and "7" stay two, and the ID it has now
   for(const list of Object.keys(BACKUP_LISTS)){
@@ -9834,7 +9851,7 @@ function mendBackup(b,book){
       const r=Object.assign({},row);
       if(want.id&&!(typeof r.id==='string'&&r.id)){
         const was=JSON.stringify(r.id);
-        const now=typeof r.id==='number'&&!held.has(String(r.id))?String(r.id):uid();
+        const now=typeof r.id==='number'&&!held.has(String(r.id))?String(r.id):newId?newId(r,held):uid();
         held.add(now);
         if(was!==undefined&&!moved[list].has(was))moved[list].set(was,now);
         r.id=now;
