@@ -70,9 +70,9 @@ function server(){
   };
   return s;
 }
-async function open(ls,idb,srv){
+async function open(ls,idb,srv,before){
   if(!ls){ls=first();var b=stub.book();b.councilHistory={};b.commsView='pipeline';ls.set(KEY,JSON.stringify(b));}
-  var p=stub.open(html,{storage:ls,indexedDB:idb&&idb.api,fetch:srv&&srv.fetch,noDots:true});p.run('buildMap=renderMapPins');
+  var p=stub.open(before?html.replace('\n<script>\n','\n<script>\n'+before+'\n'):html,{storage:ls,indexedDB:idb&&idb.api,fetch:srv&&srv.fetch,noDots:true});p.run('buildMap=renderMapPins');
   p.ls=ls;p.idb=idb;p.srv=srv;await quiet();return p;
 }
 function type(p,id,text){var el=p.el(id);el.value=text;el.dispatchEvent({type:'input',bubbles:true});}
@@ -109,6 +109,28 @@ var AUTOSAVE=600; // the form's own wait is under this; the server's is over it
     idb=second();p=await open(null,idb);p.run("openCommModal('k2')");type(p,'k-body','Long. '+'x'.repeat(500));p.runTimers(AUTOSAVE);await quiet();
     idb.mode='aborts';await new Promise(function(r){setTimeout(r,5);});type(p,'k-body','Short');p.runTimers(AUTOSAVE);await quiet();
     q=await open(p.ls,second(idb.kept));return q.run("state.comms.find(function(c){return c.id==='k2';}).body")==='Short'||'the older text came back';
+  });
+  // The computer's clock, as the page reads it: moved by off() milliseconds.
+  var CLOCK='var Date_=Date,off_=0;Date=class extends Date_{constructor(...a){if(a.length)super(...a);else super(Date_.now()+off_);}static now(){return Date_.now()+off_;}};';
+  await attempt('K5b the later copy is the book when the computer\'s clock has been moved back between two saves',async function(){
+    idb=second();p=await open(null,idb,null,CLOCK);p.run("openCommModal('k2')");type(p,'k-body','Long and first. '+'x'.repeat(300));p.runTimers(AUTOSAVE);await quiet();
+    p.run('off_=-3600000');p.ls.mode='refuses';type(p,'k-body','Second');p.runTimers(AUTOSAVE);await quiet();if(label(p,'comm')!=='SAVED')return label(p,'comm');
+    p.ls.mode='takes';q=await open(p.ls,second(idb.kept),null,CLOCK+'off_=-3600000;');return q.run("state.comms.find(function(c){return c.id==='k2';}).body")==='Second'||q.run("state.comms.find(function(c){return c.id==='k2';}).body").slice(0,30);
+  });
+  await attempt('K5c and the same through a launch in between, in either store',async function(){
+    idb=second(idb.kept);q=await open(p.ls,idb,null,CLOCK+'off_=-7200000;');q.run("openCommModal('k2')");type(q,'k-body','Third');q.runTimers(AUTOSAVE);await quiet();
+    p=await open(q.ls,second(idb.kept),null,CLOCK+'off_=-7200000;');if(p.run("state.comms.find(function(c){return c.id==='k2';}).body")!=='Third')return 'the third is not the book';
+    p.ls.mode='refuses';p.run("openCommModal('k2')");type(p,'k-body','Fourth');p.runTimers(AUTOSAVE);await quiet();p.ls.mode='takes';
+    q=await open(p.ls,second(p.idb.kept),null,CLOCK+'off_=-9000000;');return q.run("state.comms.find(function(c){return c.id==='k2';}).body")==='Fourth'||q.run("state.comms.find(function(c){return c.id==='k2';}).body");
+  });
+  await attempt('K11 a second store that never answers: after a few seconds the form says NOT SAVED, and the line is there',async function(){
+    idb=second();p=await open(null,idb);p.ls.mode='refuses';idb.mode='holds';p.run("openCommModal('k2')");type(p,'k-hook','Typed');p.runTimers(AUTOSAVE);await quiet();var at=label(p,'comm');
+    p.runTimers(10000);await quiet();var said=label(p,'comm'),up=line(p);idb.release();await quiet();
+    return at==='SAVING'&&said==='NOT SAVED'&&/^NOT SAVED/.test(up)&&line(p)===''||[at,said,up,line(p)].join(' / ');
+  });
+  await attempt('K12 the same when the second store never opens, and for a card\'s close',async function(){
+    p=await open(null,{api:{open:function(){return {};}},kept:new Map()});p.ls.mode='refuses';p.run("openCommModal('k2')");type(p,'k-hook','Typed');p.run('closeCommModal()');await quiet();
+    p.runTimers(10000);await quiet();return shown(p,'modal-comm')&&p.el('k-hook').value==='Typed'&&/^NOT SAVED/.test(line(p))||[shown(p,'modal-comm'),line(p)].join(' / ');
   });
   await attempt('K6 neither store, and the state file takes a card: SAVED once the file has it; an insight, which the file does not carry: NOT SAVED',async function(){
     srv=server();p=await open(null,null,srv);p.runTimers();await quiet();p.ls.mode='refuses';
@@ -179,6 +201,16 @@ var AUTOSAVE=600; // the form's own wait is under this; the server's is over it
     p=await open(p.ls,second(),srv);var said=line(p);srv.state.comms.find(function(c){return c.id==='k3';}).hook='Elsewhere';srv.state.comms.find(function(c){return c.id==='k3';}).updatedAt=new Date(Date.now()+1000).toISOString();
     p.runTimers();await quiet();p.runTimers();await quiet();
     return /behind/i.test(said)&&line(p)===''&&p.run("state.comms.find(function(c){return c.id==='k3';}).hook")==='Elsewhere'||[said,line(p)].join(' / ');
+  });
+  for(how of [500,503])await (async function(how){
+    await attempt('V5b the first launch of this version, the server answers '+how+': a browser that has used the file before is told, and the page goes on trying',async function(){
+      srv=server();var ls=first(),b=stub.book();b.councilHistory={};ls.set(KEY,JSON.stringify(b));ls.set('earthinfra_synced_ids_v01',JSON.stringify(['k1','k2']));srv.next=[how];
+      p=await open(ls,second(),srv);var said=line(p);p.runTimers();await quiet();p.runTimers();await quiet();return /behind/i.test(said)&&line(p)===''&&srv.posts>0||[said,line(p),srv.posts].join(' / ');
+    });
+  })(how);
+  await attempt('V6b a page opened from disk twice, or from a plain file server twice, says nothing the second time either',async function(){
+    p=await open(null,second());p.run('saveState()');p.runTimers();await quiet();q=await open(p.ls,second());q.runTimers();await quiet();var a=line(q);
+    srv=server();srv.plain=true;p=await open(null,second(),srv);p.run('saveState()');p.runTimers();await quiet();q=await open(p.ls,second(),srv);q.runTimers();await quiet();return a===''&&line(q)===''||[a,line(q)].join(' / ');
   });
   await attempt('V6 a plain file server, or a page opened from disk, has no state file: no line, and no tries',async function(){
     srv=server();srv.plain=true;p=await open(null,second(),srv);edit('One');p.runTimers(5000);await quiet();p.runTimers();await quiet();

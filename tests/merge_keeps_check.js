@@ -361,7 +361,7 @@ async function agree(list){
     [a]=await pages(1);var size=JSON.stringify(a.get('state')).length;
     a.storage.delete('earthinfra_sync_base_v01');a=browser(tight(a.storage,size*2+4000));await a.open();await a.save();
     if(a.storage.has('earthinfra_sync_base_v01'))return 'the store was not full';
-    a.run("openCommModal('k3')");a.type('k-hook','Typed in a full browser');a.run('closeCommModal()');
+    a.run("openCommModal('k3')");a.type('k-hook','Typed in a full browser');a.run('closeCommModal()');await a.quiet(); // this page's own save first
     await elsewhere(function(s){reply(s,'k2');});await a.save();await a.open();await a.save();
     var got=[row('comms','k3').hook,row('comms','k2').status,a.rec('comms','k3').hook,a.rec('comms','k2').status,file().comms.length,a.get('state.comms.length')].join('|');
     return got==='Typed in a full browser|replied|Typed in a full browser|replied|5|5'||got;

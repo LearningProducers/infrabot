@@ -57,35 +57,35 @@
 ║  L  1643– 1855  APP_VERSION + constants: *_KEY, MAX_PRIOR_DRAFTS, TZ         ║
 ║  L  1856– 2135  COUNCIL_SYSTEM_BASE doctrine + buildSystemPrompt             ║
 ║  L  2136– 2173  g, esc, uid, toast helpers + state globals                   ║
-║  L  2174– 2753  freshState, loadState (migrations), saveState                ║
-║  L  2754– 2979  fmtClockHMS, fmtTzShort, fmtDateShort (clock formatters)     ║
-║  L  2980– 3021  launchApp (gate flow removed in v0.2.5)                      ║
-║  L  3022– 3067  populateTimezoneSelects, startLiveClock (live clock loop)    ║
-║  L  3068– 4831  switchTab, renderAll, renderOverview, renderNetwork          ║
-║  L  4832– 4953  getCommBucket + age helpers, setCommsView                    ║
-║  L  4954– 5325  AUTO_ARCHIVE_DAYS + autoArchiveStaleComms (v3.2)             ║
-║  L  5326– 5552  renderComms — full status/triage rendering                   ║
-║  L  5553– 5586  archiveComm + reviveComm                                     ║
-║  L  5587– 5713  renderReportsPanel + computeMonthStats                       ║
-║  L  5714– 5931  *** v3.3 downloadMonthReport — slim format ***               ║
-║  L  5932– 6205  MAP_W: map data — MAP_W/H, projection, polys, coords         ║
-║  L  6206– 6256  resolveStateFallback, resolveCity, pointInPolygon            ║
-║  L  6257– 6537  *** v3.3 buildMap: map render — pin builders ***             ║
-║  L  6538– 6688  showModal, hideModal, contact CRUD, logTouch, openComm       ║
-║  L  6689– 6756  *** openCityPopup (v3.3) + updateCityHint ***                ║
-║  L  6757– 7049  commitCommRecord, closeCommModal, deleteComm,                ║
+║  L  2174– 2766  freshState, loadState (migrations), saveState                ║
+║  L  2767– 2992  fmtClockHMS, fmtTzShort, fmtDateShort (clock formatters)     ║
+║  L  2993– 3034  launchApp (gate flow removed in v0.2.5)                      ║
+║  L  3035– 3080  populateTimezoneSelects, startLiveClock (live clock loop)    ║
+║  L  3081– 4844  switchTab, renderAll, renderOverview, renderNetwork          ║
+║  L  4845– 4966  getCommBucket + age helpers, setCommsView                    ║
+║  L  4967– 5338  AUTO_ARCHIVE_DAYS + autoArchiveStaleComms (v3.2)             ║
+║  L  5339– 5565  renderComms — full status/triage rendering                   ║
+║  L  5566– 5599  archiveComm + reviveComm                                     ║
+║  L  5600– 5726  renderReportsPanel + computeMonthStats                       ║
+║  L  5727– 5944  *** v3.3 downloadMonthReport — slim format ***               ║
+║  L  5945– 6218  MAP_W: map data — MAP_W/H, projection, polys, coords         ║
+║  L  6219– 6269  resolveStateFallback, resolveCity, pointInPolygon            ║
+║  L  6270– 6550  *** v3.3 buildMap: map render — pin builders ***             ║
+║  L  6551– 6701  showModal, hideModal, contact CRUD, logTouch, openComm       ║
+║  L  6702– 6769  *** openCityPopup (v3.3) + updateCityHint ***                ║
+║  L  6770– 7062  commitCommRecord, closeCommModal, deleteComm,                ║
 ║                 commPlainText / COPY ALL helpers                             ║
 ║                 + councilTranscriptText / downloadCouncilTranscript (v4.1.0) ║
-║  L  7050– 7164  *** INSIGHT VAULT *** — render/open/save/delete              ║
-║  L  7165– 7195  saveProfile + clock save/remove                              ║
-║  L  7196– 7349  openCouncil, closeCouncil, refreshUI, renderStream           ║
-║  L  7350– 7529  buildCouncilContext (system+profile+body+intel)              ║
-║  L  7530– 7774  callGroq, fireSlot, clearCouncilHistory, wipeMem             ║
-║  L  7775– 8193  TTS (Web Speech) + Memory Inspector modal                    ║
-║  L  8194– 8557  EXPAND TO FULLSCREEN OVERLAY — open/close/render/size        ║
-║  L  8558– 8569  initCrewBlock, drawer toggle, crew status                    ║
-║  L  8570– 8614  saveGroqKey, clearGroqKey                                    ║
-║  L  8615– 10044  exportAll, importJson, wipeAll                              ║
+║  L  7063– 7177  *** INSIGHT VAULT *** — render/open/save/delete              ║
+║  L  7178– 7208  saveProfile + clock save/remove                              ║
+║  L  7209– 7362  openCouncil, closeCouncil, refreshUI, renderStream           ║
+║  L  7363– 7542  buildCouncilContext (system+profile+body+intel)              ║
+║  L  7543– 7787  callGroq, fireSlot, clearCouncilHistory, wipeMem             ║
+║  L  7788– 8206  TTS (Web Speech) + Memory Inspector modal                    ║
+║  L  8207– 8570  EXPAND TO FULLSCREEN OVERLAY — open/close/render/size        ║
+║  L  8571– 8582  initCrewBlock, drawer toggle, crew status                    ║
+║  L  8583– 8627  saveGroqKey, clearGroqKey                                    ║
+║  L  8628– 10060  exportAll, importJson, wipeAll                              ║
 ║  ·  v4.7.0 READ LOOP: parseDossierText + additiveImportComms +              ║
 ║      importDraftsFile + fetchDossierOnLoad (before wipeAll; grep by name)    ║
 ║  ·  v0.2.0 STATUS MIRROR: buildStatusMirror + exportStatusMirror            ║
@@ -502,7 +502,7 @@
 ║      next save and every 30 seconds (fileMissed). #save-line says NOT        ║
 ║      SAVED, that the file is behind, or that it is damaged, until it is      ║
 ║      over. tests/saved_kept_check.js.                                        ║
-║  L 10045– 10388  wireEvents + DOMContentLoaded boot                          ║
+║  L 10061– 10404  wireEvents + DOMContentLoaded boot                          ║
 ║                                                                              ║
 ║  ── DOCTRINE LOCK ───────────────────────────────────────────────────        ║
 ║  · L ranges computed by tests/file_map_check.js --write on every ship        ║
@@ -2291,7 +2291,7 @@ function loadState(){
 
 function saveState(){
   if(!state)return false;
-  const payload=JSON.stringify(state),at=Date.now();
+  const payload=JSON.stringify(state),at=nextInstant();
   let ok=false;
   try{
     localStorage.setItem(STATE_KEY,payload);
@@ -2336,16 +2336,28 @@ function saveState(){
 // v0.23.7 SAVED MEANS KEPT. Where the last save went: 'browser' (either of its
 // stores), 'file' (the state file alone, which carries the cards, the people,
 // the rooms, the calls, the artifacts and the blocked hosts) or '' (nowhere).
+// The instant of a save: always later than every one before it, whatever the
+// computer's clock does.
+let _lastAt=0;
+function nextInstant(){
+  let first=0;try{first=Number(localStorage.getItem(LOCK_KEY))||0;}catch(_){}
+  return _lastAt=Math.max(Date.now(),_lastAt+1,first+1);
+}
+const STORE_WAIT_MS=5000; // a store that has not answered by then has not kept the save
 let _saveOk=true,_saveSeq=0,_saveWent=Promise.resolve('browser'),_notKept='';
 function noteKept(ok,second,seq){
   if(ok){_saveWent=Promise.resolve('browser');setNotKept('');return;}
   const merging=_isMergingServerState; // what a merge brings is in the file already
-  _saveWent=second.then(kept=>{
+  const inTime=Promise.race([second,new Promise(resolve=>setTimeout(()=>resolve(false),STORE_WAIT_MS))]);
+  // An answer that comes late after all still takes the line away.
+  second.then(kept=>{if(kept&&seq===_saveSeq){_saveWent=Promise.resolve('browser');setNotKept('');}});
+  _saveWent=inTime.then(kept=>{
     if(kept)return 'browser';
     if(merging)return 'file';
     return seq===_saveSeq?syncStateToServer(false).then(took=>took?'file':''):'';
   });
-  _saveWent.then(went=>{if(seq===_saveSeq)setNotKept(went==='browser'?'':went==='file'?'file':'none');});
+  const went_=_saveWent;
+  went_.then(went=>{if(seq===_saveSeq&&_saveWent===went_)setNotKept(went==='browser'?'':went==='file'?'file':'none');});
 }
 // Whether the last save is kept: inFile says the state file carries this kind of record.
 function saveKept(inFile){return _saveWent.then(went=>went==='browser'||(!!inFile&&went==='file'));}
@@ -2444,6 +2456,7 @@ async function idbBootRecover(){
 }
 async function idbChoose(){
   const idbRaw=await idbRead(IDB_KEY),idbAt=await idbRead(IDB_AT_KEY);
+  _lastAt=Math.max(_lastAt,Number(idbAt)||0);
   if(!idbRaw)return;
   let lsRaw=null;
   try{lsRaw=localStorage.getItem(STATE_KEY);}catch(_){}
@@ -2463,8 +2476,8 @@ async function idbChoose(){
       state=recovered;syncBase().seen={}; // v0.23.6: another store's copy, so no fingerprint speaks for it
       // Re-mirror the recovered state back into localStorage so subsequent reads are consistent
       const text=JSON.stringify(state);
-      try{localStorage.setItem(STATE_KEY,text);localStorage.setItem(LOCK_KEY,String(Date.now()));}catch(_){}
-      if(_idbPending){_idbPending.payload=text;_idbPending.at=Date.now();}
+      try{localStorage.setItem(STATE_KEY,text);localStorage.setItem(LOCK_KEY,String(nextInstant()));}catch(_){}
+      if(_idbPending){_idbPending.payload=text;_idbPending.at=nextInstant();}
       renderAll();
       setTimeout(()=>toast('RECOVERED UNSAVED WORK FROM LOCAL DB','green'),400);
     }
@@ -8961,6 +8974,7 @@ var _stateEndpointAlive=null;  // null=no answer yet; false=no state file is ser
 // file missed a save. _fileDamaged: the server says the file cannot be used.
 // Either way the next save tries again, and so does one slow timer.
 const STATE_RETRY_MS=30000;
+var _usedFile=false; // this browser's ledger was here before this page wrote one
 var _stateReached=false,_fileBehind=false,_fileDamaged=null,_stateRetryTimer=null;
 var _stateSyncTimer=null;
 var _isMergingServerState=false; // suppresses the POST echo while a merge persists locally
@@ -8988,7 +9002,7 @@ function fileAnswered(caughtUp){
 // page opened from disk).
 function fileMissed(res){
   return (res&&res.json?res.json().catch(function(){return null;}):Promise.resolve(null)).then(function(j){
-    var damaged=!!(j&&j.damaged),known=damaged||_stateReached||Object.keys(syncBase().seen).length>0;
+    var damaged=!!(j&&j.damaged),known=damaged||_stateReached||_usedFile||Object.keys(syncBase().seen).length>0;
     if(damaged){_fileDamaged={why:String(j.why||''),kept:String(j.kept||'')};_fileBehind=false;}
     else if(known&&!_fileDamaged)_fileBehind=true;
     if(!known&&(res||!/^https?:$/.test(location.protocol))){_stateEndpointAlive=false;return false;}
@@ -9416,6 +9430,8 @@ function initStateSync(){
   if(typeof fetch!=='function')return;
   // v0.10.0: the ledger loads before the first merge; a tab with none (from
   // before this version) is taken as synced and seeds from what it holds.
+  // v0.23.7: a ledger from before says this browser has used the file.
+  if(_syncedIds===null&&loadSyncedIds()!==null&&/^https?:$/.test(location.protocol))_usedFile=true;
   if(_syncedIds===null){_syncedIds=loadSyncedIds();if(_syncedIds===null)saveSyncedIds(allStateIds());}
   fetch(STATE_ENDPOINT_PATH,{cache:'no-store'})
     .then(function(res){
