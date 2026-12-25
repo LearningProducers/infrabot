@@ -200,6 +200,87 @@ var AUTOSAVE=600; // the form's own wait is under this; the server's is over it
     return label(p,'comm')==='NOT SAVED'||label(p,'comm')+' '+hook();
   });
 
+  // --- F: every watched field of every form --------------------------------------------------------
+  // The page's own list says which fields are watched, so a field or a form added there is measured here.
+  // Each is typed alone, the page closes with the form open, and a new page on the same store shows it.
+  var EVERY={comm:["openCommModal('k2')",'openCommModal()','comms','openCommModal','k-title'],contact:["openContactModal('p1')",'openContactModal()','network','openContactModal','c-name'],
+    insight:["openInsightModal('i1')",'openInsightModal()','insights','openInsightModal','i-title'],profile:['openProfileModal()'],clock:[null,'openClockModal()','worldClocks',null,'clock-label']};
+  var CHOICE={'k-direction':'inbound','k-channel':'call','k-status':'replied','k-sentdate':'2026-11-05','c-tz':'Asia/Tokyo','prof-tz':'Asia/Tokyo','clock-tz':'Asia/Tokyo'};
+  p=await open(null,second());var watched=JSON.parse(p.run('JSON.stringify(Object.keys(AUTOSAVE_SURFACES).map(function(k){return [k,AUTOSAVE_SURFACES[k].fields];}))'));
+  for(var w of watched)await (async function(kind,fields){
+    var how=EVERY[kind],typed=function(id){return CHOICE[id]||'Typed in '+id;};
+    async function lost(old){
+      var out=[];
+      for(var id of fields){
+        p=await open(null,second());p.run(old?how[0]:how[1]);if(!old&&id!==how[4])type(p,how[4],'Fixture first'),p.runTimers(AUTOSAVE);
+        type(p,id,typed(id));p.runTimers(AUTOSAVE);await quiet();var said=label(p,kind);q=await open(p.ls,second());var back;
+        if(kind==='clock')back=q.run('state.worldClocks[state.worldClocks.length-1].'+(id==='clock-tz'?'tz':'label'));
+        else{q.run(old?how[0]:how[3]+'(state.'+how[2]+'[state.'+how[2]+'.length-1].id)');back=q.el(id).value;}
+        if(back!==typed(id)||said!=='SAVED')out.push(id+' reads '+JSON.stringify(back)+' after '+said);
+      }
+      return out.length?out.join(', '):true;
+    }
+    if(!how)return attempt('F '+kind+': this form has no row in EVERY',async function(){return 'add one';});
+    if(how[0])await attempt('F1 '+kind+': each watched field typed in an existing record is kept, all '+fields.length,function(){return lost(true);});
+    if(how[1])await attempt('F2 '+kind+': the same in a new record, the first field typed before it',function(){return lost(false);});
+  })(w[0],w[1]);
+
+  // --- L: the word when a field is left -----------------------------------------------------------
+  // A browser fires change, then blur, on a field that is left after it was typed in.
+  function leave(p,id){var el=p.el(id);el.dispatchEvent({type:'change',bubbles:true});el.dispatchEvent({type:'blur'});}
+  var FORMS=[['comm',"openCommModal('k2')",'k-hook'],['contact',"openContactModal('p1')",'c-notes'],['insight',"openInsightModal('i1')",'i-note'],['profile','openProfileModal()','prof-offering']];
+  for(var form of FORMS)await (async function(kind,opens,id){
+    await attempt('L1 '+kind+': the text is kept and the field is left: the word is SAVED, not SAVING for good',async function(){
+      p=await open(null,second());p.run(opens);type(p,id,'Typed');p.runTimers(AUTOSAVE);await quiet();var at=label(p,kind);p.runTimers(2000);leave(p,id);await quiet();p.runTimers(2000);await quiet();
+      return at==='SAVED'&&/^(AUTO)?SAVED$/.test(label(p,kind))||at+' then '+label(p,kind);
+    });
+    await attempt('L2 '+kind+': neither store takes it and the field is left: the word is NOT SAVED',async function(){
+      p=await open(null,null);p.ls.mode='refuses';p.run(opens);type(p,id,'Typed');p.runTimers(AUTOSAVE);await quiet();var at=label(p,kind);leave(p,id);await quiet();p.runTimers(2000);await quiet();
+      return at==='NOT SAVED'&&label(p,kind)==='NOT SAVED'||at+' then '+label(p,kind);
+    });
+  })(form[0],form[1],form[2]);
+  await attempt('L3 an insight closed by its X while neither store takes it: the form that comes back says NOT SAVED',async function(){
+    p=await open(null,null);p.ls.mode='refuses';p.run("openInsightModal('i1')");type(p,'i-note','Still here');p.runTimers(AUTOSAVE);await quiet();leave(p,'i-note');
+    p.run("flushAutosaveNow();hideModal('modal-insight');standByForm('modal-insight')");await quiet();
+    return shown(p,'modal-insight')&&p.el('i-note').value==='Still here'&&label(p,'insight')==='NOT SAVED'||[shown(p,'modal-insight'),label(p,'insight')].join(' / ');
+  });
+  await attempt('L4 the second store takes its time and the field is left meanwhile: SAVING until it has finished, then SAVED',async function(){
+    idb=second();p=await open(null,idb);p.ls.mode='refuses';idb.mode='holds';p.run("openInsightModal('i1')");type(p,'i-note','Typed');p.runTimers(AUTOSAVE);await quiet();leave(p,'i-note');await quiet();
+    var before=label(p,'insight');idb.release();await quiet();return before==='SAVING'&&label(p,'insight')==='SAVED'||before+' then '+label(p,'insight');
+  });
+  await attempt('L5 a letter typed and taken back before the first write: nothing was saved, and the word is the one the form opened with',async function(){
+    p=await open(null,second());p.run("openInsightModal('i1')");var at=label(p,'insight'),was=p.el('i-note').value;type(p,'i-note',was+'x');type(p,'i-note',was);p.runTimers(AUTOSAVE);await quiet();
+    return at==='AUTOSAVE ON'&&label(p,'insight')===at||at+' then '+label(p,'insight');
+  });
+  await attempt('L6 the same in a new form: no record is made',async function(){
+    p=await open(null,second());var n=p.run('state.insights.length');p.run('openInsightModal()');type(p,'i-note','x');type(p,'i-note','');p.runTimers(AUTOSAVE);await quiet();
+    return p.run('state.insights.length')===n&&label(p,'insight')==='AUTOSAVE ON'||[p.run('state.insights.length')-n,label(p,'insight')].join(' / ');
+  });
+  await attempt('L7 a clock is kept, its label is emptied and another zone chosen: the word is the opening one, also when the field is left again',async function(){
+    p=await open(null,second());p.run('openClockModal()');var n=p.run('state.worldClocks.length');type(p,'clock-label','Fixture clock');p.runTimers(AUTOSAVE);await quiet();var at=label(p,'clock');
+    type(p,'clock-label','');p.el('clock-tz').value='Asia/Tokyo';leave(p,'clock-tz');await quiet();var once=label(p,'clock');leave(p,'clock-tz');await quiet();
+    return at==='SAVED'&&once==='AUTOSAVE ON'&&label(p,'clock')===once&&p.run('state.worldClocks.length')===n+1||[at,once,label(p,'clock'),p.run('state.worldClocks.length')-n].join(' / ');
+  });
+  await attempt('L8 the same while the second store takes its time: its late answer does not say SAVED for the emptied form',async function(){
+    idb=second();p=await open(null,idb);p.ls.mode='refuses';idb.mode='holds';p.run('openClockModal()');type(p,'clock-label','Fixture clock');p.runTimers(AUTOSAVE);await quiet();
+    type(p,'clock-label','');leave(p,'clock-label');await quiet();idb.release();await quiet();return label(p,'clock')==='AUTOSAVE ON'||label(p,'clock');
+  });
+  var GONE=[['comm',"openCommModal('k2')",'k-hook',"editingCommId='k2';deleteComm()",'comms','k2'],['contact',"openContactModal('p1')",'c-notes',"editingContactId='p1';deleteContact()",'network','p1'],['insight',"openInsightModal('i1')",'i-note',"editingInsightId='i1';deleteInsight()",'insights','i1']];
+  for(var gone of GONE)await (async function(kind,opens,id,deletes,list,rec){
+    async function goneElsewhere(){
+      p=await open(null,second());p.run(opens);type(p,id,'Typed');p.runTimers(AUTOSAVE);await quiet();var at=label(p,kind);
+      q=await open(p.ls,second());q.run(deletes);p.run('saveState()');await quiet();
+      if(at!=='SAVED'||p.run('state.'+list+'.some(function(r){return r.id==="'+rec+'";})'))throw new Error('the check did not reach its case: '+at);
+    }
+    await attempt('L9 '+kind+': kept, then deleted in another tab, and the field is left: the word is NOT SAVED',async function(){
+      await goneElsewhere();leave(p,id);await quiet();return label(p,kind)==='NOT SAVED'&&p.el(id).value==='Typed'||label(p,kind);
+    });
+    await attempt('L10 '+kind+': the same with new text: NOT SAVED, and the deleted record stays deleted',async function(){
+      await goneElsewhere();type(p,id,'Typed on');p.runTimers(AUTOSAVE);await quiet();
+      return label(p,kind)==='NOT SAVED'&&!p.run('state.'+list+'.some(function(r){return r.id==="'+rec+'";})')||label(p,kind);
+    });
+  })(gone[0],gone[1],gone[2],gone[3],gone[4],gone[5]);
+
   // --- V: the state file ------------------------------------------------------------------------
   async function served(){srv=server();p=await open(null,second(),srv);p.runTimers();await quiet();p.runTimers(5000);await quiet();}
   function edit(text){p.run("openCommModal('k2')");type(p,'k-hook',text);p.run('closeCommModal()');}
