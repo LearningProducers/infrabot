@@ -18,15 +18,24 @@ and therefore zero conflict class. Narrative stays human-authored; the tool
 writes state, not story.
 
 FIELD DERIVATIONS, the two that are not verbatim:
-  App Sent        local date of the FIRST statusHistory entry with status
-                  'sent'. Derived from statusHistory, never the sentDate
-                  field (the founding rot case: a card whose sentDate was
-                  empty though it had been sent). Local means THIS machine's
-                  timezone, the generic analogue of the private reconcile's
-                  fixed home zone; the stored timestamp is a UTC instant.
+  App Sent        the day the card was really sent, by the rule the page's
+                  own reports read (derive_sent): the day on the card first,
+                  then the local date of the first 'sent' entry that was not
+                  taken back straight after. Blank for a plan and for a send
+                  taken back.
+                  Local means THIS machine's timezone, the generic analogue
+                  of the private reconcile's fixed home zone; the stored
+                  timestamp is a UTC instant.
   App Went Quiet  local date of the ghosted statusHistory entry (the
                   auto-flagged one where present, else any ghosted entry).
                   Blank when the card never went quiet.
+
+A CELL IS TEXT. An app-owned cell that begins with a sign a spreadsheet
+reads as the start of something else (= + - @, a tab, a line end) is written
+with one apostrophe before it, so it shows as the text it is; a phone number
+keeps its + and every digit. The tool takes that apostrophe off when it reads
+its own rows back, so a comparison is always against the app's true text. The
+state file and the export are not touched, and neither is Notes.
 
 RECORD LAW. A tracker row whose App ID no longer appears in the export is
 CARRIED UNTOUCHED, never deleted: the live app view is not the record, and a
@@ -54,9 +63,11 @@ default: --allow-outside-export-dir.
 """
 import csv
 import datetime
+import io
 import json
 import os
 import pathlib
+import re
 import sys
 
 APP_ROOT = pathlib.Path(__file__).resolve().parent
@@ -142,11 +153,92 @@ def local_date(iso_utc):
     return dt.astimezone().date().isoformat()
 
 
-def derive_sent(history):
-    for entry in history:
-        if isinstance(entry, dict) and entry.get("status") == "sent":
-            return local_date(entry.get("timestamp"))
-    return ""
+def instant(value):
+    """A stored instant as a time with its zone (UTC when it names none), or None."""
+    try:
+        dt = datetime.datetime.fromisoformat(str(value).replace("Z", "+00:00"))
+    except ValueError:
+        return None
+    return dt if dt.tzinfo else dt.replace(tzinfo=datetime.timezone.utc)
+
+
+def history_is_whole(comm, rows):
+    """historyIsWhole in infrabot.html: the card carries the mark of one made
+    since every move wrote its row, and its rows bear that out."""
+    return (comm.get("historyWhole") is True and bool(rows)
+            and rows[-1].get("status") == comm.get("status")
+            and all(not r.get("auto") or (i > 0 and rows[i - 1].get("status") == "sent")
+                    for i, r in enumerate(rows)))
+
+
+def derive_sent(comm, history):
+    """The day a card was really sent, or ''. The page's own rule (sentRecord in
+    infrabot.html); tests/send_cases.json holds both to one list of cases. A
+    sent row counts unless a draft or scheduled row straight after it took it
+    back; one that was answered, went quiet or was closed stood. The day on the
+    card comes first, then the first standing row's own; a day later than the
+    end of that send, on a card gone on to its next message, is the next one's.
+    A card from before every move wrote its row counts by its day when its
+    status says it went out and its rows do not say otherwise. A card whose
+    history is whole is not read that way (history_is_whole)."""
+    status = str(comm.get("status") or "").lower()
+    rows = [e for e in history if isinstance(e, dict)]
+    given = str(comm.get("sentDate") or "").strip()
+    try:
+        starts = datetime.datetime.strptime(given, "%Y-%m-%d")
+        day = given
+    except ValueError:
+        starts, day = None, local_date(given)
+    back = status in ("draft", "scheduled")
+    live = stood = end = prev = None
+    ever = on_next = False
+    for row in rows + ([{"status": status}] if back else []):
+        now = row.get("status")
+        if now == "sent":
+            ever, on_next, live = True, False, live or row
+        elif now in ("draft", "scheduled"):
+            on_next = True
+            if prev == "sent":
+                live = stood
+        elif now in ("replied", "ghosted", "dead"):
+            if prev == "sent" and not stood:
+                stood, end = live, row.get("timestamp")
+        else:
+            continue
+        prev = now
+    if live:
+        begins, ends = starts.astimezone() if starts else instant(given), instant(end)
+        if day and not (on_next and status != "sent" and begins and ends and begins > ends):
+            return day
+        return local_date(live.get("timestamp"))
+    if history_is_whole(comm, rows):
+        # No sent row stands. A reply says that something was sent, and so does a
+        # card first logged as quiet or closed: the day on the card is that send's,
+        # unless it is later than the reply or that first row.
+        said = [r for r in rows if r.get("status") == "replied"][-1:] or [
+            r for r in rows[:1] if r.get("status") in ("ghosted", "dead")]
+        begins = starts.astimezone() if starts else instant(given)
+        ends = instant(said[0].get("timestamp")) if said else None
+        return day if said and not (begins and ends and begins > ends) else ""
+    if back:
+        return ""
+    if not day or status in ("sent", "replied"):
+        return day
+    if status not in ("ghosted", "dead"):
+        return ""
+    if any(row.get("auto") for row in rows):  # the sweep moves only a sent card
+        return day
+    away = [row for row in rows if row.get("status") in ("ghosted", "dead")]
+    before = [row for row in rows if row.get("status") not in ("ghosted", "dead")]
+    if not before or before[-1].get("status") == "replied":
+        return day
+    if before[-1].get("status") != "draft" or ever:
+        return ""
+    if starts and away:  # put away before the day it was planned for
+        shut = instant(away[-1].get("timestamp"))
+        if shut and starts.astimezone() > shut:
+            return ""
+    return day
 
 
 def derive_went_quiet(history):
@@ -169,9 +261,34 @@ def mechanical_row(comm):
         "City": comm.get("city", "") or "",
         "App Status": comm.get("status", "") or "",
         "App Section": comm.get("section", "") or "",
-        "App Sent": derive_sent(history),
+        "App Sent": derive_sent(comm, history),
         "App Went Quiet": derive_went_quiet(history),
     }
+
+
+# Apostrophes of the text's own come first, so that a text which has one is
+# told apart from a text which was given one.
+NOT_AS_TEXT = re.compile("'*(?:[\\t\\r\\n]|\\s*[=+\\-@\uff1d\uff0b\uff0d\uff20])")
+
+
+def as_text(value):
+    return "'" + value if isinstance(value, str) and NOT_AS_TEXT.match(value) else value
+
+
+def true_text(cell):
+    return cell[1:] if isinstance(cell, str) and cell[:1] == "'" and NOT_AS_TEXT.match(cell) else cell
+
+
+def on_app_cells(row, change):
+    return {k: v if k in HUMAN_FIELDS else change(v) for k, v in row.items()}
+
+
+def csv_line(row):
+    """One row, ended by a line feed. The writer quotes a carriage return only
+    when its own line end holds one, so it writes that and the end is swapped."""
+    out = io.StringIO(newline="")
+    csv.DictWriter(out, fieldnames=HEADER, lineterminator="\r\n").writerow(row)
+    return out.getvalue()[:-2] + "\n"
 
 
 def read_tracker():
@@ -186,7 +303,7 @@ def read_tracker():
             fail("tracker.csv header is not the template header; refusing to "
                  "guess through a hand-restructured tracker. Expected: %s"
                  % ",".join(HEADER))
-        rows = [dict(r) for r in reader]
+        rows = [on_app_cells(r, true_text) for r in reader]
     index = {}
     for i, row in enumerate(rows):
         key = row.get("App ID", "")
@@ -229,9 +346,8 @@ def main():
 
     tmp = TRACKER.with_name(TRACKER.name + ".tmp")
     with open(tmp, "w", newline="", encoding="utf-8") as f:
-        writer = csv.DictWriter(f, fieldnames=HEADER, lineterminator="\n")
-        writer.writeheader()
-        writer.writerows(rows)
+        f.write(csv_line(dict(zip(HEADER, HEADER))))
+        f.writelines(csv_line(on_app_cells(row, as_text)) for row in rows)
     os.replace(tmp, TRACKER)
 
     print("reconciled %s -> %s" % (export_path.name, TRACKER.name))

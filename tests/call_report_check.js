@@ -98,7 +98,7 @@ var SCRIPT_ARGS=IS_NODE?process.argv.slice(2):(typeof arguments!=='undefined'?Ar
   var ge=eval;
   ['HOST_NAME_FLOOR','esc','CALL_STATUSES','CALL_DISPOSITIONS','CALL_STAGE_LABELS','CALL_TERMINAL','APP_VERSION'].forEach(function(n){ge(extractVar(html,n));});
   ['localYearMonth','callsList','eventsVisible','blockedHostsList','hostBlocked','hostMatches','eventHosts','normHostName','normalizeCoHosts','wallTimeToDate','eventStartMonth','byEventStart','personTier','acquaintanceMonth','normalizeSupport','normalizeAttempts','lastAttempt','legacyDialAt','callDialed','callStage','normalizeCall','calledAt','callCommItems','callAttemptItems','callsInMonth',
-   'sentRecord','standingArchiveEntries','computeMonthStats','roomsInMonth','metInMonth','renderReportsPanel','downloadMonthReport'].forEach(function(n){ge(extractFn(html,n));});
+   'sendWalk','historyIsWhole','sentRecord','standingArchiveEntries','computeMonthStats','roomsInMonth','metInMonth','renderReportsPanel','downloadMonthReport'].forEach(function(n){ge(extractFn(html,n));});
 
   var failures=0,checks=0;
   function check(name,ok,detail){

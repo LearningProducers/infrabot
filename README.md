@@ -3,7 +3,7 @@
 infrabot is a single-file HTML console for outreach, built so your AI agent
 does the researching and drafting and you do the sending. It runs on your
 machine: one HTML file, one small Python server, no build step, no
-dependencies beyond Python 3 and a browser. This README describes v0.23.2.
+dependencies beyond Python 3 and a browser. This README describes v0.23.14.
 
 ## What it does
 
@@ -277,6 +277,8 @@ answers; it renders exactly as it did.
    changed state, key stripped), then double-click `reconcile.command`:
    `tracker.csv` updates to match, statuses and dates, nothing stale. The
    Notes column is yours; the tool never writes it.
+   A cell that begins with `=`, `+`, `-` or `@` gets an apostrophe before
+   it, so a spreadsheet shows it as text.
 
 ## The workshop pattern
 
@@ -436,6 +438,67 @@ Every check in `tests/` runs standalone from the repo root against the real
   one. A draft is never moved to went quiet. On launch, a card sent before
   this version with no send date takes the day of its first sent entry,
   and the merge with the state file writes that date to the file.
+- **v0.23.3.** Every value drawn as text: every insight opens from its OPEN
+  button, whatever characters its ID holds. LOG on a call card reads the
+  menu beside it, so it works for any ID too.
+- **v0.23.4.** The import check: IMPORT JSON checks that a file is an
+  infrabot backup before it replaces anything. A file that is not one, or
+  that holds a row the page cannot open, is refused, the message names the
+  list and the row, and nothing changes. Everything this app exports still
+  imports, backups from older versions too: a record with no ID, or a
+  number for one, gets an ID of its own, and the links to it follow. The
+  question before the replace also shows the count of cards, people and
+  calls now and in the file.
+- **v0.23.5.** The state check: IMPORT STATE reads the whole file before it
+  adds any of it. A record with no ID, or a number for one, gets an ID of its
+  own and its links follow. A file with a card or a person the page cannot
+  open is refused, the message names the list and the row, and nothing is
+  added; a bad room, artifact or call is counted and left out, as before.
+- **v0.23.6.** The merge keeps records: what you change in the page and what
+  another program writes to the state file both stand, field by field, an
+  open form included. When both changed the same field, yours stays and one
+  line at the top of the page shows the other and asks. A record you delete
+  stays deleted; one that was changed elsewhere since comes back, and a line
+  says so. A record made while a save is out is kept, and so is a list the
+  file leaves out.
+- **v0.23.7.** SAVED means kept: a form says SAVED once the write has
+  finished in the browser or, for the records it carries, in the state file.
+  When nothing kept it, the form says NOT SAVED and stays open with its
+  text. When the state file misses a save, a line at the top says it is
+  behind and the page tries again, at your next change and every 30 seconds.
+  A damaged state file is named in a line that stays.
+- **v0.23.8.** Two tabs, one book: two tabs of one browser keep one stored
+  book, and each save joins what the other tab saved since. What you make,
+  change or delete in either stands in both. When both changed the same
+  field, the later save stays and a line at the top shows the other.
+  A record another program writes to the state file with no ID gets one.
+- **v0.23.9.** Real sends count: a card counts as sent when it was sent and
+  the send was not taken back. A day planned ahead does not count, and WENT
+  QUIET takes only a sent card. When you take a send back, the day the page
+  gave it goes with it; a day you typed stays. Cards sent before this version
+  count as they did. `reconcile.py` writes the same day the page's reports
+  show.
+- **v0.23.10.** The name on a reply: when a model has left Groq's catalog
+  and another answers in its slot, the reply, the transcript and the copied
+  text carry the name of the one that answered. Earlier exchanges stay as
+  they are.
+- **v0.23.11.** An error without the key: when a provider's error repeats
+  the key, the page, the browser's console, the history, the transcript and
+  the exports carry `[key]` in its place. The rest of the error reads as
+  before.
+- **v0.23.12.** IMPORT STATE knows its own: a card or a person the book
+  holds is counted as already present, also when its target or its email
+  changed since the file was made. Two different records that carry the
+  same ID both come in, each with its own links. The count names artifacts
+  and calls too.
+- **v0.23.13.** Errors read fast: a long provider error is read at once,
+  whatever signs it is made of, and a key written as a list of byte numbers
+  reads `[key]` too.
+- **v0.23.14.** New cards show their sends: a card made from this version
+  on says that its history is whole, so a card never sent is no send,
+  whatever day it was planned for. One marked replied without a sent row
+  counts on the day you typed, unless that day is ahead. A card from before
+  counts as it did.
 
 ## Licenses
 

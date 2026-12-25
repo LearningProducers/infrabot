@@ -2,7 +2,7 @@
 <!--
 ╔══════════════════════════════════════════════════════════════════════════════╗
 ║  INFRABOT — FILE MAP                                                       ║
-║  v0.23.2 (THE SEND DATE) 26-12-03                                            ║
+║  v0.23.14 (NEW CARDS SHOW THEIR SENDS) 26-12-25                              ║
 ╠══════════════════════════════════════════════════════════════════════════════╣
 ║                                                                              ║
 ║  Single-file static HTML. Section line ranges below act as a TOC             ║
@@ -11,81 +11,81 @@
 ║  rewrites them; a stale range or a missing anchor fails the check).          ║
 ║                                                                              ║
 ║  ── HEAD ────────────────────────────────────────────────────────────        ║
-║  L     1–  508  DOCTYPE, FILE MAP comment, <html><head>, meta, title         ║
+║  L     1–  577  DOCTYPE, FILE MAP comment, <html><head>, meta, title         ║
 ║                                                                              ║
 ║  ── CSS ─────────────────────────────────────────────────────────────        ║
-║  L   510–  536  :root, CSS variables, fonts, reset, body                     ║
-║  L   537–  594  SHELL — app shell, header, top bar, tabs, main               ║
-║  L   595–  637  *** v3.3 MAP — 1800x900, hover-magnify, city popup           ║
-║  L   638–  655  CLOCKS — live clock grid                                     ║
-║  L   656–  749  CARDS — contact card, comm card, status pills                ║
-║  L   750–  776  TRIAGE BAR (v3.0) — DRAFTS/PIPELINE/ARCHIVE/REPORTS          ║
-║  L   777–  786  REPORTS PANEL (v3.0) — monthly accordion                     ║
-║  L   787–  792  EMPTY: state placeholder                                     ║
-║  L   793–  816  MODAL — bg, box, header, footer                              ║
-║  L   817–  832  DRAWER — settings drawer + backdrop                          ║
-║  L   833–  838  COUNCIL: stream items (legacy reused)                        ║
-║  L   839–  845  TOAST: notification                                          ║
-║  L   846–  921  STATS: grid + profile block                                  ║
-║  L   922–  944  CREW BLOCK — Groq key row, council slots                     ║
-║  L   945–  966  INLINE COUNCIL SURFACE — ctx strip, resp grid                ║
-║  L   967–  972  Per-response copy button (v1.2)                              ║
-║  L   973–  992  MEMORY INSPECTOR (v1.3)                                      ║
-║  L   993–  999  v1.4: Foundation context source blocks                       ║
-║  L  1000– 1084  FULLSCREEN OVERLAY for response boxes                        ║
-║  L  1085– 1111  INSIGHT VAULT                                                ║
+║  L   579–  605  :root, CSS variables, fonts, reset, body                     ║
+║  L   606–  663  SHELL — app shell, header, top bar, tabs, main               ║
+║  L   664–  706  *** v3.3 MAP — 1800x900, hover-magnify, city popup           ║
+║  L   707–  724  CLOCKS — live clock grid                                     ║
+║  L   725–  818  CARDS — contact card, comm card, status pills                ║
+║  L   819–  845  TRIAGE BAR (v3.0) — DRAFTS/PIPELINE/ARCHIVE/REPORTS          ║
+║  L   846–  855  REPORTS PANEL (v3.0) — monthly accordion                     ║
+║  L   856–  861  EMPTY: state placeholder                                     ║
+║  L   862–  885  MODAL — bg, box, header, footer                              ║
+║  L   886–  901  DRAWER — settings drawer + backdrop                          ║
+║  L   902–  907  COUNCIL: stream items (legacy reused)                        ║
+║  L   908–  918  TOAST: notification                                          ║
+║  L   919–  994  STATS: grid + profile block                                  ║
+║  L   995– 1017  CREW BLOCK — Groq key row, council slots                     ║
+║  L  1018– 1039  INLINE COUNCIL SURFACE — ctx strip, resp grid                ║
+║  L  1040– 1045  Per-response copy button (v1.2)                              ║
+║  L  1046– 1065  MEMORY INSPECTOR (v1.3)                                      ║
+║  L  1066– 1072  v1.4: Foundation context source blocks                       ║
+║  L  1073– 1157  FULLSCREEN OVERLAY for response boxes                        ║
+║  L  1158– 1184  INSIGHT VAULT                                                ║
 ║                                                                              ║
 ║  ── HTML BODY ───────────────────────────────────────────────────────        ║
-║  L  1116– 1134  APP: shell — header, brand, top clock, settings              ║
-║  L  1135– 1142  TABS: nav — OVERVIEW/NETWORK/COMMS/VAULT                     ║
-║  L  1143– 1181  TAB-OVERVIEW — map, clocks, by month, today, profile         ║
-║  L  1182– 1191  TAB-NETWORK — contacts list                                  ║
-║  L  1192– 1285  TAB-COMMS — crew block (Groq) + comms list                   ║
-║  L  1286– 1300  TAB-VAULT — insights                                         ║
-║  L  1301– 1430  MODAL-CONTACT — add/edit contact                             ║
-║  L  1431– 1471  MODAL-COMM — add/edit communication                          ║
-║  L  1472– 1493  MODAL-PROFILE — edit your profile                            ║
-║  L  1494– 1508  MODAL-CLOCK — add world clock                                ║
-║  L  1509– 1524  MODAL-INSIGHT — add/edit insight                             ║
-║  L  1525– 1558  DRAWER — profile, data, version footer                       ║
-║  L  1559– 1578  FS-OVERLAY — fullscreen response viewer                      ║
-║  L  1579– 1590  MODAL-MEM — memory inspector                                 ║
-║  L  1591– 1597  *** MODAL-CITY (v3.3) — city pin popup ***                   ║
-║  L  1598– 1599  TOAST: container                                             ║
+║  L  1189– 1207  APP: shell — header, brand, top clock, settings              ║
+║  L  1208– 1218  TABS: nav — OVERVIEW/NETWORK/COMMS/VAULT                     ║
+║  L  1219– 1257  TAB-OVERVIEW — map, clocks, by month, today, profile         ║
+║  L  1258– 1267  TAB-NETWORK — contacts list                                  ║
+║  L  1268– 1361  TAB-COMMS — crew block (Groq) + comms list                   ║
+║  L  1362– 1376  TAB-VAULT — insights                                         ║
+║  L  1377– 1506  MODAL-CONTACT — add/edit contact                             ║
+║  L  1507– 1547  MODAL-COMM — add/edit communication                          ║
+║  L  1548– 1569  MODAL-PROFILE — edit your profile                            ║
+║  L  1570– 1584  MODAL-CLOCK — add world clock                                ║
+║  L  1585– 1600  MODAL-INSIGHT — add/edit insight                             ║
+║  L  1601– 1634  DRAWER — profile, data, version footer                       ║
+║  L  1635– 1654  FS-OVERLAY — fullscreen response viewer                      ║
+║  L  1655– 1666  MODAL-MEM — memory inspector                                 ║
+║  L  1667– 1673  *** MODAL-CITY (v3.3) — city pin popup ***                   ║
+║  L  1674– 1675  TOAST: container                                             ║
 ║                                                                              ║
 ║  ── JS ──────────────────────────────────────────────────────────────        ║
-║  L  1602– 1812  APP_VERSION + constants: *_KEY, MAX_PRIOR_DRAFTS, TZ         ║
-║  L  1813– 2092  COUNCIL_SYSTEM_BASE doctrine + buildSystemPrompt             ║
-║  L  2093– 2130  g, esc, uid, toast helpers + state globals                   ║
-║  L  2131– 2636  freshState, loadState (migrations), saveState                ║
-║  L  2637– 2862  fmtClockHMS, fmtTzShort, fmtDateShort (clock formatters)     ║
-║  L  2863– 2901  launchApp (gate flow removed in v0.2.5)                      ║
-║  L  2902– 2947  populateTimezoneSelects, startLiveClock (live clock loop)    ║
-║  L  2948– 4687  switchTab, renderAll, renderOverview, renderNetwork          ║
-║  L  4688– 4809  getCommBucket + age helpers, setCommsView                    ║
-║  L  4810– 5181  AUTO_ARCHIVE_DAYS + autoArchiveStaleComms (v3.2)             ║
-║  L  5182– 5408  renderComms — full status/triage rendering                   ║
-║  L  5409– 5442  archiveComm + reviveComm                                     ║
-║  L  5443– 5569  renderReportsPanel + computeMonthStats                       ║
-║  L  5570– 5787  *** v3.3 downloadMonthReport — slim format ***               ║
-║  L  5788– 6061  MAP_W: map data — MAP_W/H, projection, polys, coords         ║
-║  L  6062– 6112  resolveStateFallback, resolveCity, pointInPolygon            ║
-║  L  6113– 6393  *** v3.3 buildMap: map render — pin builders ***             ║
-║  L  6394– 6544  showModal, hideModal, contact CRUD, logTouch, openComm       ║
-║  L  6545– 6612  *** openCityPopup (v3.3) + updateCityHint ***                ║
-║  L  6613– 6903  commitCommRecord, closeCommModal, deleteComm,                ║
+║  L  1678– 1890  APP_VERSION + constants: *_KEY, MAX_PRIOR_DRAFTS, TZ         ║
+║  L  1891– 2170  COUNCIL_SYSTEM_BASE doctrine + buildSystemPrompt             ║
+║  L  2171– 2208  g, esc, uid, toast helpers + state globals                   ║
+║  L  2209– 2821  freshState, loadState (migrations), saveState                ║
+║  L  2822– 3047  fmtClockHMS, fmtTzShort, fmtDateShort (clock formatters)     ║
+║  L  3048– 3089  launchApp (gate flow removed in v0.2.5)                      ║
+║  L  3090– 3135  populateTimezoneSelects, startLiveClock (live clock loop)    ║
+║  L  3136– 4899  switchTab, renderAll, renderOverview, renderNetwork          ║
+║  L  4900– 5021  getCommBucket + age helpers, setCommsView                    ║
+║  L  5022– 5394  AUTO_ARCHIVE_DAYS + autoArchiveStaleComms (v3.2)             ║
+║  L  5395– 5629  renderComms — full status/triage rendering                   ║
+║  L  5630– 5665  archiveComm + reviveComm                                     ║
+║  L  5666– 5849  renderReportsPanel + computeMonthStats                       ║
+║  L  5850– 6067  *** v3.3 downloadMonthReport — slim format ***               ║
+║  L  6068– 6341  MAP_W: map data — MAP_W/H, projection, polys, coords         ║
+║  L  6342– 6392  resolveStateFallback, resolveCity, pointInPolygon            ║
+║  L  6393– 6673  *** v3.3 buildMap: map render — pin builders ***             ║
+║  L  6674– 6824  showModal, hideModal, contact CRUD, logTouch, openComm       ║
+║  L  6825– 6892  *** openCityPopup (v3.3) + updateCityHint ***                ║
+║  L  6893– 7185  commitCommRecord, closeCommModal, deleteComm,                ║
 ║                 commPlainText / COPY ALL helpers                             ║
 ║                 + councilTranscriptText / downloadCouncilTranscript (v4.1.0) ║
-║  L  6904– 7018  *** INSIGHT VAULT *** — render/open/save/delete              ║
-║  L  7019– 7049  saveProfile + clock save/remove                              ║
-║  L  7050– 7203  openCouncil, closeCouncil, refreshUI, renderStream           ║
-║  L  7204– 7383  buildCouncilContext (system+profile+body+intel)              ║
-║  L  7384– 7628  callGroq, fireSlot, clearCouncilHistory, wipeMem             ║
-║  L  7629– 8047  TTS (Web Speech) + Memory Inspector modal                    ║
-║  L  8048– 8411  EXPAND TO FULLSCREEN OVERLAY — open/close/render/size        ║
-║  L  8412– 8423  initCrewBlock, drawer toggle, crew status                    ║
-║  L  8424– 8468  saveGroqKey, clearGroqKey                                    ║
-║  L  8469– 9449  exportAll, importJson, wipeAll                               ║
+║  L  7186– 7300  *** INSIGHT VAULT *** — render/open/save/delete              ║
+║  L  7301– 7331  saveProfile + clock save/remove                              ║
+║  L  7332– 7485  openCouncil, closeCouncil, refreshUI, renderStream           ║
+║  L  7486– 7723  buildCouncilContext (system+profile+body+intel)              ║
+║  L  7724– 7978  callGroq, fireSlot, clearCouncilHistory, wipeMem             ║
+║  L  7979– 8397  TTS (Web Speech) + Memory Inspector modal                    ║
+║  L  8398– 8761  EXPAND TO FULLSCREEN OVERLAY — open/close/render/size        ║
+║  L  8762– 8773  initCrewBlock, drawer toggle, crew status                    ║
+║  L  8774– 8819  saveGroqKey, clearGroqKey                                    ║
+║  L  8820– 10407  exportAll, importJson, wipeAll                              ║
 ║  ·  v4.7.0 READ LOOP: parseDossierText + additiveImportComms +              ║
 ║      importDraftsFile + fetchDossierOnLoad (before wipeAll; grep by name)    ║
 ║  ·  v0.2.0 STATUS MIRROR: buildStatusMirror + exportStatusMirror            ║
@@ -468,7 +468,76 @@
 ║      entry, never a seed's; mergeServerState runs it on the merged comms     ║
 ║      and owes the file a sync. reviveComm takes a real day only.             ║
 ║      tests/sent_date_check.js, tests/state_merge_check.js.                   ║
-║  L  9450– 9791  wireEvents + DOMContentLoaded boot                           ║
+║  ·  v0.23.3 EVERY VALUE AS TEXT: every insight opens from its OPEN button,   ║
+║      whatever characters its ID holds. Two more places use the one helper    ║
+║      for drawn values, and LOG on a call card reads the menu beside it.      ║
+║      tests/drawn_text_check.js runs the whole page on an invented book,      ║
+║      through tests/page_stub.js.                                             ║
+║  ·  v0.23.4 THE IMPORT CHECK: IMPORT JSON reads the whole file before it     ║
+║      asks. Whatever this app exports and can open, it imports: a row with no ║
+║      ID, or a number for one, gets an ID its button finds and its links      ║
+║      follow (mendBackup). A file that is not an infrabot backup, or holds a  ║
+║      row the page cannot open, is refused by list and row, nothing changes   ║
+║      (backupProblem). The question also shows the cards, people and calls    ║
+║      now and in the file. tests/import_backup_check.js.                      ║
+║  ·  v0.23.5 THE STATE CHECK: IMPORT STATE reads the file first the way       ║
+║      IMPORT JSON does. A row with no ID, or a number for one, gets an ID of  ║
+║      its own, never one the book holds, and its links follow. A card or a    ║
+║      person it cannot open refuses the file, nothing added; a bad room,      ║
+║      artifact or call is counted and left out. tests/import_state_check.js.  ║
+║  ·  v0.23.6 THE MERGE KEEPS RECORDS: the page keeps a fingerprint of each    ║
+║      field as the file last had it (openSyncBase, in this browser only), so  ║
+║      a merge reads which side changed what. What was changed here and what   ║
+║      was changed elsewhere both stand; a status, its history and its date    ║
+║      move as one (MERGE_STORY); one field changed on both sides is put to    ║
+║      the person in one line at the top (#merge-asks). A deletion is marked   ║
+║      until the file has taken it; a record made while a save is out stays;   ║
+║      a list the file leaves out is kept. tests/merge_keeps_check.js.         ║
+║  ·  v0.23.7 SAVED MEANS KEPT: a form says SAVED once the write has finished  ║
+║      in either of the browser's stores or, for the records it carries, in    ║
+║      the state file (noteKept, saveKept); when none kept it the form says    ║
+║      NOT SAVED and stays with its text. The second store's copy carries its  ║
+║      instant, so the later copy is the book at the next launch. After a      ║
+║      failed answer the saves to the file go on: the page tries at the        ║
+║      next save and every 30 seconds (fileMissed). #save-line says NOT        ║
+║      SAVED, that the file is behind, or that it is damaged, until it is      ║
+║      over. tests/saved_kept_check.js.                                        ║
+║  ·  v0.23.8 TWO TABS, ONE BOOK: the tabs of one browser keep one stored      ║
+║      book. A tab that finds another tab's book in the store joins it with    ║
+║      its own before it saves (joinStoredBook), so what each made, changed or ║
+║      deleted stands in both, an open form included. In a nearly full store   ║
+║      the fingerprints give way before the book's second copy.                ║
+║      tests/two_tabs_check.js.                                                ║
+║  ·  v0.23.9 REAL SENDS COUNT: a card counts as sent when its history has a   ║
+║      sent row that was not taken back; a planned day is no send (sentRecord, ║
+║      and derive_sent in reconcile.py, one rule held to one list of cases). A ║
+║      send taken back takes the day the page gave it; a typed day stays. WENT ║
+║      QUIET takes only a sent card. A card from before every move wrote its   ║
+║      row still counts by its day. tests/real_sends_check.js and .py.         ║
+║  ·  v0.23.10 THE NAME ON A REPLY: when a model has left the catalog and      ║
+║      another answers in its slot, the record, the panel, the transcript and  ║
+║      the copied text name the one that answered, and it is told its own      ║
+║      name. Each slot takes its own successor. Earlier exchanges stay as      ║
+║      they are. tests/reply_name_check.js.                                    ║
+║  ·  v0.23.11 AN ERROR WITHOUT THE KEY: a provider's error is shown and kept  ║
+║      with [key] where the stored key, or the one the request used, stood:    ║
+║      whole, in parts or encoded. One function, withoutKey, on the way to     ║
+║      the page, the console and the history. The rest of the error reads as   ║
+║      before. tests/error_text_check.js.                                      ║
+║  ·  v0.23.12 IMPORT STATE KNOWS ITS OWN: a card or a person whose ID this    ║
+║      app made and the book holds is ALREADY PRESENT, also when its target    ║
+║      or its email changed since the file was made. Another kind of ID that   ║
+║      the book holds gets a new one, and its links follow. The count names    ║
+║      artifacts and calls too. tests/import_state_check.js, K1 to K8.         ║
+║  ·  v0.23.13 ERRORS READ FAST: a long error with a run of backslashes is     ║
+║      read at once, and a key written as a list of byte numbers reads [key]   ║
+║      too. tests/error_text_check.js, S1.                                     ║
+║  ·  v0.23.14 NEW CARDS SHOW THEIR SENDS: a card made from this version on    ║
+║      carries historyWhole, since every move writes its row. With no sent     ║
+║      row and no reply it was never sent, whatever its day. A card with no    ║
+║      mark counts as before and gets none. The page and reconcile.py keep     ║
+║      the one rule. tests/send_cases.json, tests/real_sends_check.js, W1-W11. ║
+║  L 10408– 10770  wireEvents + DOMContentLoaded boot                          ║
 ║                                                                              ║
 ║  ── DOCTRINE LOCK ───────────────────────────────────────────────────        ║
 ║  · L ranges computed by tests/file_map_check.js --write on every ship        ║
@@ -842,6 +911,10 @@ textarea{font-family:var(--sans);font-size:14px;line-height:1.6;resize:vertical;
 #toast.err{border-color:var(--red);color:var(--red)}
 #toast.amber{border-color:var(--amber);color:var(--amber)}
 #toast.green{border-color:var(--green);color:var(--green)}
+.merge-ask{display:flex;gap:12px;flex-wrap:wrap;align-items:flex-start;margin:0 0 10px;padding:10px 14px;border:1px solid var(--amber);font-family:var(--mono);font-size:12px;line-height:1.5}
+.merge-ask.not-saved{border-color:var(--red);color:var(--red)}
+.merge-ask>div{flex:1 1 320px;min-width:0;overflow-wrap:anywhere}
+.merge-text{white-space:pre-wrap;max-height:110px;overflow:auto;color:var(--text-dim)}
 
 /* STATS */
 /* v0.20.0 THE OVERVIEW: six counters under the chart, one word each; teal
@@ -1127,7 +1200,7 @@ textarea{font-family:var(--sans);font-size:14px;line-height:1.6;resize:vertical;
       <span class="city" id="top-clock-city">HOME · CHICAGO</span>
     </div>
     <div class="top-actions">
-      <span class="version-pill" title="INFRABOT build">v0.23.2</span>
+      <span class="version-pill" title="INFRABOT build">v0.23.14</span>
       <button class="icon-btn" id="btn-drawer">⚙ <span class="drawer-label-full">SETTINGS</span></button>
     </div>
   </header>
@@ -1138,6 +1211,9 @@ textarea{font-family:var(--sans);font-size:14px;line-height:1.6;resize:vertical;
     <button data-tab="comms"><span class="tab-num">03</span>COMMUNICATIONS</button>
     <button data-tab="vault"><span class="tab-num">04</span>VAULT</button>
   </nav>
+
+  <div id="save-line" role="status"></div>
+  <div id="merge-asks"></div>
 
   <main>
     <section class="tab-pane active" id="tab-overview">
@@ -1552,7 +1628,7 @@ textarea{font-family:var(--sans);font-size:14px;line-height:1.6;resize:vertical;
   </div>
 
   <div class="drawer-block" style="border-bottom:none">
-    <p class="tiny dim mono">INFRABOT v0.23.2 · LPI · Single-user · In-person first · Email last</p>
+    <p class="tiny dim mono">INFRABOT v0.23.14 · LPI · Single-user · In-person first · Email last</p>
   </div>
 </div>
 
@@ -1599,7 +1675,7 @@ textarea{font-family:var(--sans);font-size:14px;line-height:1.6;resize:vertical;
 
 <script>
 'use strict';
-const APP_VERSION='infrabot-v0.23.2';
+const APP_VERSION='infrabot-v0.23.14';
 // v0.2.3 HUMANIZED STATUS LABELS (display layer ONLY). The stored status
 // VALUES ('ghosted','dead') are permanent data anchors, same law as the
 // earthinfra_* storage keys (see D-NAME guard): statusHistory, the mirror
@@ -1625,6 +1701,8 @@ const STATE_KEY='earthinfra_state_v01';
 const BACKUP_KEY='earthinfra_state_backup_v01';
 const LOCK_KEY='earthinfra_lock_v01';
 const SYNCED_IDS_KEY='earthinfra_synced_ids_v01'; // v0.10.0: the sync ledger, ids only
+const SYNC_BASE_KEY='earthinfra_sync_base_v01'; // v0.23.6: what the file last had, as fingerprints, and the deletions it has not taken
+const MERGE_ASKS_KEY='earthinfra_merge_asks_v01'; // v0.23.6: the lines a merge puts to the person
 const PASS_KEY='earthinfra_pass_v01'; // RETIRED v0.2.5 (password gate removed): no code reads or writes this key anymore. The string stays as a data anchor per the rule above; never rename, reuse, or delete it.
 
 // v2.2: SINGLE SOURCE OF TRUTH for the prior-draft cap. Applied at THREE sites:
@@ -2248,7 +2326,8 @@ function loadState(){
 
 function saveState(){
   if(!state)return false;
-  const payload=JSON.stringify(state);
+  joinStoredBook(); // v0.23.8: another tab's book in the store is joined, never written over
+  const payload=JSON.stringify(state),at=nextInstant();
   let ok=false;
   try{
     localStorage.setItem(STATE_KEY,payload);
@@ -2258,15 +2337,24 @@ function saveState(){
     // This stops the indicator from going green on a write that didn't persist.
     const readback=localStorage.getItem(STATE_KEY);
     ok=(readback===payload);
-  }catch(e){console.warn('save primary failed',e);ok=false;}
-  try{localStorage.setItem(BACKUP_KEY,payload);}catch(e){console.warn('save backup failed',e);}
-  try{localStorage.setItem(LOCK_KEY,String(Date.now()));}catch(_){}
-  // v4.4.0-fix2: ALSO mirror to IndexedDB (fire-and-forget). IDB persists under file://
-  // where localStorage is often dropped, so this is the real backstop for the founder's
-  // downloaded-file open-context. If localStorage worked, IDB is just a redundant copy.
-  // If localStorage silently failed (ok===false), IDB is what saves the work, and boot
-  // recovery (idbBootRecover) pulls it back on next load.
-  idbSave(payload);
+  }catch(e){
+    console.warn('save primary failed',e);ok=false;
+    // v0.23.6: the fingerprints give their room to the book.
+    try{localStorage.removeItem(SYNC_BASE_KEY);localStorage.setItem(STATE_KEY,payload);ok=localStorage.getItem(STATE_KEY)===payload;}catch(_){}
+  }
+  if(ok)_bookText=payload;
+  // The second copy before the fingerprints: in a nearly full store the fingerprints give way.
+  try{localStorage.setItem(BACKUP_KEY,payload);}
+  catch(e){
+    try{localStorage.removeItem(SYNC_BASE_KEY);localStorage.setItem(BACKUP_KEY,payload);}catch(_){console.warn('save backup failed',e);}
+  }
+  if(ok)keepSyncBase(payload);
+  if(ok)try{localStorage.setItem(LOCK_KEY,String(at));}catch(_){} // v0.23.7: the instant of the last write this store kept
+  // v4.4.0-fix2: ALSO mirror to IndexedDB. IDB persists under file:// where localStorage
+  // is often dropped, so it is the real backstop for a downloaded file. If localStorage
+  // kept the write, IDB is a redundant copy; if not (ok===false), IDB is what keeps the
+  // work, and idbBootRecover brings it back on the next load by the instant written with it.
+  const second=idbSave(payload,at);
   // v0.5.0: schedule the narrow-slice POST to the launcher's /state file.
   // NOT the removed v0.3.0 export hook returning: that fired browser
   // DOWNLOADS (noise, the silent-sessions rule); this is a silent loopback
@@ -2276,72 +2364,159 @@ function saveState(){
   // v4.4.0-fix3: any state change means the on-disk snapshot is now stale. Surface the
   // amber dirty dot on the SNAPSHOT button so the founder knows to download before closing.
   markSnapshotDirty();
-  // Success is reported if EITHER store accepted the write. localStorage readback is the
-  // fast signal; IDB is async so we optimistically count it once the DB is known-open.
+  // v0.23.7 SAVED MEANS KEPT. True says the first store holds the write, read back. When it
+  // does not, saveKept answers once the second store, and then the state file, have spoken.
   // v0.3.5 SILENT SESSIONS: the v0.3.0 scheduleAutoExport hook that lived here is REMOVED.
   // saveState still commits every keystroke locally; the download now fires at boot only
   // (launchApp), so a session mutates in silence and the next launch exports the truth.
-  return ok||_idbReady;
+  _saveOk=ok;_saveSeq++;
+  noteKept(ok,second,_saveSeq);
+  return ok;
+}
+
+// v0.23.7 SAVED MEANS KEPT. Where the last save went: 'browser' (either of its
+// stores), 'file' (the state file alone, which carries the cards, the people,
+// the rooms, the calls, the artifacts and the blocked hosts) or '' (nowhere).
+// The instant of a save: always later than every one before it, whatever the
+// computer's clock does.
+let _lastAt=0;
+function nextInstant(){
+  let first=0;try{first=Number(localStorage.getItem(LOCK_KEY))||0;}catch(_){}
+  return _lastAt=Math.max(Date.now(),_lastAt+1,first+1);
+}
+const STORE_WAIT_MS=5000; // a store that has not answered by then has not kept the save
+let _saveOk=true,_saveSeq=0,_saveWent=Promise.resolve('browser'),_notKept='';
+function noteKept(ok,second,seq){
+  if(ok){_saveWent=Promise.resolve('browser');setNotKept('');return;}
+  const merging=_isMergingServerState; // what a merge brings is in the file already; what it keeps of this page's may not be
+  const inTime=Promise.race([second,new Promise(resolve=>setTimeout(()=>resolve(false),STORE_WAIT_MS))]);
+  // An answer that comes late after all still takes the line away.
+  second.then(kept=>{if(kept&&seq===_saveSeq){_saveWent=Promise.resolve('browser');setNotKept('');}});
+  _saveWent=inTime.then(kept=>{
+    if(kept)return 'browser';
+    if(merging&&fileHoldsAll())return 'file';
+    return seq===_saveSeq?syncStateToServer(false).then(took=>took?'file':''):'';
+  });
+  const went_=_saveWent;
+  went_.then(went=>{if(seq===_saveSeq&&_saveWent===went_)setNotKept(went==='browser'?'':went==='file'?'file':'none');});
+}
+// Whether the last save is kept: inFile says the state file carries this kind of record.
+// Each save holds the whole book, so when a newer one came while this one waited,
+// what the newer one's answer says holds for both.
+function saveKept(inFile){
+  const mine=_saveWent;
+  return mine.then(went=>went==='browser'||(!!inFile&&went==='file')||(mine!==_saveWent&&saveKept(inFile)));
+}
+// Whether every record here stands in the state file as it was last read or written.
+function fileHoldsAll(){
+  const here=listsMarks(JSON.parse(buildStateExport())),there=syncBase().seen,ids=Object.keys(here);
+  return ids.length===Object.keys(there).length&&ids.every(k=>JSON.stringify(_canonicalJson(here[k]))===JSON.stringify(_canonicalJson(there[k]||{})));
+}
+function setNotKept(v){if(_notKept===v)return;_notKept=v;renderSaveLine();}
+// The lines that stay up until what they say is over.
+function renderSaveLine(){
+  const box=g('save-line');if(!box)return;
+  const lines=[];
+  if(_notKept==='none')lines.push(['not-saved','NOT SAVED. This browser refused to keep the last change, and no state file has it. It is on this page only, until the page closes. Copy what matters, or export.']);
+  if(_notKept==='file')lines.push(['not-saved','NOT SAVED IN THIS BROWSER. The state file has your cards, people, rooms, calls and artifacts. Anything else you change is on this page only, until the page closes.']);
+  if(_fileDamaged)lines.push(['not-saved','The state file is damaged. Nothing is being saved to it.'+(_fileDamaged.kept?' A copy is kept: backups/'+_fileDamaged.kept+'.':'')+(_fileDamaged.why?' Why: '+_fileDamaged.why+'.':'')]);
+  else if(_fileBehind)lines.push(['','The state file is behind: the last save did not reach it. The page tries again at your next change, and by itself every '+STATE_RETRY_MS/1000+' seconds.']);
+  box.innerHTML=lines.map(l=>`<div class="merge-ask ${l[0]}"><div>${esc(l[1])}</div></div>`).join('');
+}
+// The form's own word for its last save, said when the write has finished.
+const _wordTurn={};
+function showKept(kind){
+  const turn=_wordTurn[kind]=(_wordTurn[kind]||0)+1; // the form's later write has the word
+  if(_saveOk){setAutosaveState(kind,'saved');return;}
+  saveKept(kind==='comm'||kind==='contact').then(kept=>{if(turn===_wordTurn[kind])setAutosaveState(kind,kept?'saved':'error');});
+}
+// A form that closed on a save nobody kept comes back with its text, once: a
+// second close leaves it. again() binds the form to its record; kept() runs
+// when the save is kept.
+let _leftUnkept='';
+function standByForm(modal){if(_formWrote[modal.replace('modal-','')])stayIfNotKept(modal);}
+function stayIfNotKept(modal,again,kept){
+  if(_saveOk){_leftUnkept='';if(kept)kept();return;}
+  saveKept(modal!=='modal-insight'&&modal!=='modal-profile').then(ok=>{
+    if(ok){_leftUnkept='';if(kept)kept();return;}
+    if(_leftUnkept===modal){_leftUnkept='';return;}
+    if(document.querySelector('.modal-bg.show'))return; // another form is open by now; the line says it
+    _leftUnkept=modal;if(again)again();showModal(modal);
+    toast('NOT SAVED · YOUR TEXT IS STILL IN THE FORM','err');
+  });
 }
 
 // ---- v4.4.0-fix2: IndexedDB mirror (file://-resilient persistence backstop) ----
 const IDB_NAME='earthinfra_idb_v01';
 const IDB_STORE='state';
 const IDB_KEY='main';
+const IDB_AT_KEY='main_at'; // v0.23.7: the instant of the save the copy is from
 let _idb=null;        // open DB handle once ready
 let _idbReady=false;  // becomes true once the DB is open and writable
-let _idbPending=null; // last payload queued before the DB finished opening
+let _idbPending=null; // the last save made before the boot has read this store
+let _idbSettled=false; // the boot has read this store and chosen: from here a save writes to it
+let _firstKeptAt=0;   // the instant of the first store's copy, as the page found it
 function idbOpen(){
   return new Promise((resolve)=>{
     let req;
     try{req=indexedDB.open(IDB_NAME,1);}catch(_){resolve(null);return;}
     req.onupgradeneeded=()=>{try{req.result.createObjectStore(IDB_STORE);}catch(_){}};
-    req.onsuccess=()=>{_idb=req.result;_idbReady=true;resolve(_idb);
-      if(_idbPending!==null){const p=_idbPending;_idbPending=null;idbWrite(p);}};
+    req.onsuccess=()=>{_idb=req.result;_idbReady=true;resolve(_idb);};
     req.onerror=()=>{resolve(null);};
     req.onblocked=()=>{resolve(null);};
   });
 }
-function idbWrite(payload){
-  if(!_idb)return;
-  try{
-    const tx=_idb.transaction(IDB_STORE,'readwrite');
-    tx.objectStore(IDB_STORE).put(payload,IDB_KEY);
-  }catch(_){}
+// Answers true once the write has finished, false when it did not.
+function idbWrite(payload,at){
+  return new Promise(resolve=>{
+    if(!_idb){resolve(false);return;}
+    try{
+      const tx=_idb.transaction(IDB_STORE,'readwrite'),st=tx.objectStore(IDB_STORE);
+      tx.oncomplete=()=>resolve(true);tx.onabort=()=>resolve(false);tx.onerror=()=>resolve(false);
+      st.put(payload,IDB_KEY);st.put(at,IDB_AT_KEY);
+    }catch(_){resolve(false);}
+  });
 }
-function idbSave(payload){
-  if(_idbReady){idbWrite(payload);}else{_idbPending=payload;}
+// A save made while the boot is still reading this store waits until the boot
+// has chosen.
+function idbSave(payload,at){
+  if(_idbSettled)return idbWrite(payload,at);
+  return new Promise(resolve=>{_idbPending={payload:payload,at:at,done:(_idbPending?_idbPending.done:[]).concat(resolve)};});
 }
-function idbRead(){
+function idbSettle(){
+  _idbSettled=true;
+  const p=_idbPending;_idbPending=null;
+  if(p)idbWrite(p.payload,p.at).then(ok=>p.done.forEach(f=>f(ok)));
+}
+function idbRead(key){
   return new Promise((resolve)=>{
     if(!_idb){resolve(null);return;}
     try{
       const tx=_idb.transaction(IDB_STORE,'readonly');
-      const r=tx.objectStore(IDB_STORE).get(IDB_KEY);
+      const r=tx.objectStore(IDB_STORE).get(key);
       r.onsuccess=()=>resolve(r.result||null);
       r.onerror=()=>resolve(null);
     }catch(_){resolve(null);}
   });
 }
-// Called once at boot AFTER loadState. If IndexedDB holds more-complete data than what
-// localStorage gave us (i.e. localStorage was being dropped under file://), swap it in
-// and re-render. Compares by serialized length as a cheap "has more data" proxy, then
-// by deep content so we never clobber good localStorage data with a stale IDB copy.
+// Called once at boot AFTER loadState. Each store's copy carries the instant it was
+// written (v0.23.7), so the later one is the book, and the
+// other store then takes the same one. A copy from before the instants falls
+// back to the old measure, the longer text.
 async function idbBootRecover(){
-  await idbOpen();
-  if(!_idbReady)return;
-  const idbRaw=await idbRead();
+  try{await idbOpen();if(_idbReady)await idbChoose();}finally{idbSettle();}
+}
+async function idbChoose(){
+  const idbRaw=await idbRead(IDB_KEY),idbAt=await idbRead(IDB_AT_KEY);
+  _lastAt=Math.max(_lastAt,Number(idbAt)||0);
   if(!idbRaw)return;
   let lsRaw=null;
   try{lsRaw=localStorage.getItem(STATE_KEY);}catch(_){}
-  // If localStorage matches IDB, nothing to do. If IDB differs and is non-trivially
-  // larger (more comms/edits captured while LS was dropping writes), recover from IDB.
   if(lsRaw===idbRaw)return;
   try{
     const idbState=JSON.parse(idbRaw);
     const lsLen=lsRaw?lsRaw.length:0;
-    // Recover if LS gave us nothing, OR IDB clearly has more persisted content.
-    if(!lsRaw || idbRaw.length>lsLen){
+    if(!lsRaw||(idbAt?idbAt>_firstKeptAt:idbRaw.length>lsLen)){
       // The IDB payload was produced by JSON.stringify(state) of an already-migrated
       // state, so it's structurally current. Apply freshState defaults defensively and
       // re-assert the array guards loadState relies on, then adopt it.
@@ -2350,9 +2525,11 @@ async function idbBootRecover(){
       if(!Array.isArray(recovered.network))recovered.network=[];
       if(!Array.isArray(recovered.insights))recovered.insights=[];
       recovered.comms.forEach(c=>{if(!Array.isArray(c.history))c.history=[];if(!Array.isArray(c.statusHistory))c.statusHistory=[{status:c.status||'draft',timestamp:c.createdAt||new Date().toISOString()}];});
-      state=recovered;
+      state=recovered;syncBase().seen={}; // v0.23.6: another store's copy, so no fingerprint speaks for it
       // Re-mirror the recovered state back into localStorage so subsequent reads are consistent
-      try{localStorage.setItem(STATE_KEY,JSON.stringify(state));}catch(_){}
+      const text=JSON.stringify(state);
+      try{localStorage.setItem(STATE_KEY,text);localStorage.setItem(LOCK_KEY,String(nextInstant()));_bookText=text;}catch(_){}
+      if(_idbPending){_idbPending.payload=text;_idbPending.at=nextInstant();}
       renderAll();
       setTimeout(()=>toast('RECOVERED UNSAVED WORK FROM LOCAL DB','green'),400);
     }
@@ -2394,6 +2571,10 @@ function autosaveReadFields(cfg){
 function autosaveRequiredMet(cfg,vals){
   return cfg.required.every(id=>(vals[id]||'').trim().length>0);
 }
+
+// Which open forms have written since they opened, so a close knows whether it has a save to stand by.
+let _formWrote={};
+function formSaved(kind){_formWrote[kind]=true;showKept(kind);}
 
 // The debounced trigger every watched field calls. Single shared timer; the last
 // keystroke wins (CW §2 debounce-after-last-keystroke). _isRestoringFields short-
@@ -2445,9 +2626,9 @@ function runAutosave(surfaceKey){
       offering:(vals['prof-offering']||'').trim(),
       needing:(vals['prof-needing']||'').trim()
     };
-    const okP=saveState();
+    saveState();
     _lastAutosaveSnapshot=snap;
-    setAutosaveState('profile',okP?'saved':'error');
+    formSaved('profile');
     return 'wrote';
   }
 
@@ -2459,9 +2640,12 @@ function runAutosave(surfaceKey){
     if(!rec){return 'noop';} // record vanished, don't recreate from a stale form
     autosaveApplyFields(surfaceKey,cfg,rec,vals);
     rec.updatedAt=new Date().toISOString();
-    const okE=saveState();
-    _lastAutosaveSnapshot=snap;
-    setAutosaveState(surfaceKey,okE?'saved':'error');
+    // v0.23.9: a send taken back clears the day in the form as on the card.
+    const dayGone=surfaceKey==='comm'&&!rec.sentDate&&!!vals['k-sentdate'];
+    if(dayGone)g('k-sentdate').value='';
+    saveState();
+    _lastAutosaveSnapshot=dayGone?autosaveSnapshot(surfaceKey):snap;
+    formSaved(surfaceKey);
     return 'wrote';
   }
 
@@ -2476,7 +2660,7 @@ function runAutosave(surfaceKey){
   if(surfaceKey==='clock'){
     if(!autosaveRequiredMet(cfg,vals)){_lastAutosaveSnapshot=snap;return 'noop';}
     const promotedC=autosavePromote(surfaceKey,cfg,vals);
-    if(promotedC){const okC=saveState();_lastAutosaveSnapshot=snap;setAutosaveState(surfaceKey,okC?'saved':'error');return 'promoted';}
+    if(promotedC){saveState();_lastAutosaveSnapshot=snap;formSaved(surfaceKey);return 'promoted';}
     return 'noop';
   }
   // Don't create an empty ghost from merely opening+closing the modal: require at least one
@@ -2485,9 +2669,9 @@ function runAutosave(surfaceKey){
   if(!anyContent){_lastAutosaveSnapshot=snap;return 'noop';}
   const promoted=autosavePromote(surfaceKey,cfg,vals);
   if(promoted){
-    const okPr=saveState();
+    saveState();
     _lastAutosaveSnapshot=snap;
-    setAutosaveState(surfaceKey,okPr?'saved':'error');
+    formSaved(surfaceKey);
     return 'promoted';
   }
   return 'noop';
@@ -2531,7 +2715,7 @@ function autosaveApplyFields(surfaceKey,cfg,rec,vals){
 function autosavePromote(surfaceKey,cfg,vals){
   const nowISO=new Date().toISOString();
   if(surfaceKey==='comm'){
-    const rec={id:uid(),createdAt:nowISO,history:[],
+    const rec={id:uid(),createdAt:nowISO,history:[],historyWhole:true,
       statusHistory:[{status:vals['k-status'],timestamp:nowISO}],
       title:(vals['k-title']||'').trim(),direction:vals['k-direction'],channel:vals['k-channel'],
       target:(vals['k-target']||'').trim(),city:(vals['k-city']||'').trim(),trail:'',
@@ -2540,7 +2724,7 @@ function autosavePromote(surfaceKey,cfg,vals){
       sentDate:vals['k-sentdate']||'',
       person:(vals['k-person']||'').trim(),company:(vals['k-company']||'').trim(),
       updatedAt:nowISO};
-    if(rec.status==='sent'&&!rec.sentDate){rec.sentDate=homeDate(new Date(nowISO));const el=g('k-sentdate');if(el)el.value=rec.sentDate;} // #59
+    if(rec.status==='sent'&&!rec.sentDate){rec.sentDate=homeDate(new Date(nowISO));rec.statusHistory[0].dated=true;const el=g('k-sentdate');if(el)el.value=rec.sentDate;} // #59
     state.comms.push(rec);editingCommId=rec.id;return rec;
   }else if(surfaceKey==='contact'){
     const rec={id:uid(),addedAt:nowISO,lastTouchAt:null,touches:[],
@@ -2571,7 +2755,7 @@ function scheduledPromptDraftSave(){
 }
 function savePromptDraft(){
   const el=g('council-prompt');if(!el)return;
-  try{localStorage.setItem(AUTOSAVE_PROMPT_KEY,el.value||'');setAutosaveState('prompt','saved');}
+  try{localStorage.setItem(AUTOSAVE_PROMPT_KEY,el.value||'');setAutosaveState('prompt',localStorage.getItem(AUTOSAVE_PROMPT_KEY)===(el.value||'')?'saved':'error');}
   catch(e){console.warn('prompt draft save failed',e);setAutosaveState('prompt','error');}
 }
 function restorePromptDraft(){
@@ -2589,6 +2773,7 @@ function clearPromptDraft(){
 // 'pending' | 'saved' | 'error'. 'saved' auto-fades to a quiet AUTO state after a beat.
 let _autosaveFadeTimer=null;
 function resetAutosaveIndicator(surfaceKey){
+  _formWrote[surfaceKey]=false;
   const el=g('autosave-'+surfaceKey);if(!el)return;
   if(_autosaveFadeTimer){clearTimeout(_autosaveFadeTimer);_autosaveFadeTimer=null;}
   el.classList.remove('as-pending','as-saved','as-error');
@@ -2607,7 +2792,7 @@ function setAutosaveState(surfaceKey,st){
     el.classList.add('as-saved');if(lbl)lbl.textContent=surfaceKey==='prompt'?'DRAFT SAVED':'SAVED';
     _autosaveFadeTimer=setTimeout(()=>{el.classList.remove('as-saved');el.classList.add('as-faded');if(lbl)lbl.textContent=surfaceKey==='prompt'?'DRAFT SAVED':'AUTOSAVED';},1400);
   }else if(st==='error'){
-    el.classList.add('as-error');if(lbl)lbl.textContent='SAVE FAILED';
+    el.classList.add('as-error');if(lbl)lbl.textContent='NOT SAVED';
   }
 }
 
@@ -2861,6 +3046,8 @@ function fmtClockHM(d,tz){
 }
 
 function launchApp(){
+  openSyncBase();
+  try{_firstKeptAt=Number(localStorage.getItem(LOCK_KEY))||0;}catch(_){} // before anything here saves
   state=loadState();
   // v0.2.10: run the went-quiet sweep BEFORE first render so the founder sees the
   // post-sweep state on their pipeline view (not a flash of stale cards that then
@@ -2874,6 +3061,7 @@ function launchApp(){
   switchTab('overview');
   initCrewBlock();
   renderAll();
+  renderMergeAsks();
   // v4.4.0-fix2: open the IndexedDB mirror and recover any work that localStorage dropped
   // (the file:// open-context case). Async; if IDB has more-complete data than localStorage
   // gave us at boot, it swaps in and re-renders. Harmless no-op when localStorage is healthy.
@@ -2982,8 +3170,8 @@ function monthFigures(ym){
 function activityMonths(){
   const set=new Set();
   (state.comms||[]).forEach(c=>{
-    const stamps=[c.createdAt,c.updatedAt,c.sentDate].filter(Boolean);
-    if(Array.isArray(c.statusHistory))c.statusHistory.forEach(x=>stamps.push(x.timestamp));
+    const stamps=[c.createdAt,c.updatedAt,(sentRecord(c)||{}).when].filter(Boolean);
+    if(Array.isArray(c.statusHistory))c.statusHistory.forEach(x=>{if(x)stamps.push(x.timestamp);});
     stamps.forEach(x=>{const ym=localYearMonth(x);if(ym)set.add(ym);});
   });
   eventsVisible().forEach(e=>{if(e.status==='attended'){const ym=eventStartMonth(e);if(ym)set.add(ym);}});
@@ -3609,7 +3797,7 @@ function blockHost(eventId){
 function unblockHost(id){
   const list=blockedHostsList();const b=list.find(x=>x.id===id);if(!b)return false;
   if(!confirm('UNBLOCK '+(b.name||b.organizerId)+'? Their rooms show again from now on and the feed may write them again.'))return false;
-  state.blockedHosts=list.filter(x=>x.id!==id);
+  state.blockedHosts=list.filter(x=>x.id!==id);markGone('blockedHosts',id);
   saveState();renderBlockedHosts();renderNetwork();renderOverview();
   toast('UNBLOCKED · '+String(b.name||b.organizerId).toUpperCase(),'green');
   return true;
@@ -3808,7 +3996,7 @@ function openEventModal(eventId){
   g('ev-met').value=metNamesText(v);
   g('ev-after').style.opacity=(v.start&&eventPassed(v))?'1':'.55';
   g('ev-gate').textContent='';
-  refreshFieldLink('ev-url');applyEditSize(fsCurrentSize);
+  refreshFieldLink('ev-url');applyEditSize(fsCurrentSize);openedOn('modal-event',e);
   showModal('modal-event');
   setTimeout(()=>g('ev-title').focus(),100);
 }
@@ -3823,13 +4011,22 @@ function saveEvent(){
   if(!title){gate.textContent='TITLE REQUIRED. The card has nothing to show without one.';g('ev-title').focus();return false;}
   gate.textContent='';
   const data={title:title,organizer:g('ev-organizer').value.trim(),venue:g('ev-venue').value.trim(),city:g('ev-city').value.trim(),tz:g('ev-tz').value,start:g('ev-start').value.trim(),url:g('ev-url').value.trim(),cost:normalizeCost(g('ev-cost').value),whyThisRoom:why,outcome:g('ev-outcome').value,notes:g('ev-notes').value.trim()};
-  const status=g('ev-status').value;
+  let status=g('ev-status').value;
   const now=new Date().toISOString();
   const wasEdit=!!editingEventId;
   let moved=false;
   if(wasEdit){
     const e=eventsList().find(x=>x.id===editingEventId);
-    if(e){Object.assign(e,data,{updatedAt:now});e.met=linkMetNames(parseMetNames(g('ev-met').value),e,now);moved=moveEventStatus(e,status,now);}
+    if(e){
+      keepElsewhere('events',e,data,{title:'ev-title',organizer:'ev-organizer',venue:'ev-venue',city:'ev-city',tz:'ev-tz',start:'ev-start',url:'ev-url',cost:'ev-cost',whyThisRoom:'ev-why',outcome:'ev-outcome',notes:'ev-notes'});
+      if(movedElsewhere(e,'status')&&!formTouched('ev-status'))status=e.status;
+      const other=movedElsewhere(e,'status')&&e.status!==status?storyOf('events',e):null;
+      const metMoved=movedElsewhere(e,'met'),others=metMoved?e.met.filter(id=>!(_openedForm.rec.met||[]).includes(id)):[];
+      Object.assign(e,data,{updatedAt:now});
+      if(!metMoved||formTouched('ev-met')){e.met=linkMetNames(parseMetNames(g('ev-met').value),e,now);others.forEach(id=>{if(!e.met.includes(id))e.met.push(id);});}
+      moved=moveEventStatus(e,status,now);
+      if(other)askField('events',e,'status',storyOf('events',e),other);
+    }
   }else{
     const e=normalizeEvent(Object.assign({id:uid(),createdAt:now,updatedAt:now,status:status,statusHistory:[{status:status,timestamp:now}],met:[]},data));
     e.met=linkMetNames(parseMetNames(g('ev-met').value),e,now);
@@ -3838,6 +4035,8 @@ function saveEvent(){
   syncMetLinks(now);
   saveState();hideModal('modal-event');renderNetwork();renderOverview();
   if(!moved)toast(wasEdit?'EVENT UPDATED':'EVENT ADDED','green');
+  const kept=editingEventId||eventsList()[eventsList().length-1].id;
+  stayIfNotKept('modal-event',()=>{editingEventId=kept;});
   editingEventId=null;
   return true;
 }
@@ -3846,7 +4045,7 @@ function deleteEvent(){
   const e=eventsList().find(x=>x.id===editingEventId);if(!e)return;
   if(!confirm('Delete "'+(e.title||'(untitled)')+'"? Cannot be undone.'))return;
   state.events=eventsList().filter(x=>x.id!==editingEventId);
-  syncMetLinks(new Date().toISOString());
+  syncMetLinks(new Date().toISOString());markGone('events',editingEventId);
   saveState();hideModal('modal-event');renderNetwork();renderOverview();
   toast('EVENT DELETED','amber');
   editingEventId=null;
@@ -4328,7 +4527,7 @@ function openCallModal(callId){
   g('cl-follow').value=followThroughText(person?person.name:v.followName,v.followChannel);g('cl-notes').value=v.notes;
   openedCallHistory=Array.isArray(v.statusHistory)?v.statusHistory.slice():[];openedCallAttempts=normalizeAttempts(v.attempts);refreshStagePreview();
   g('cl-gate').textContent='';
-  refreshFieldLink('cl-website');refreshPhoneLink('cl-phone');refreshSupportPreview();applyEditSize(fsCurrentSize);
+  refreshFieldLink('cl-website');refreshPhoneLink('cl-phone');refreshSupportPreview();applyEditSize(fsCurrentSize);openedOn('modal-call',c);
   showModal('modal-call');
   setTimeout(()=>g('cl-company').focus(),100);
 }
@@ -4352,9 +4551,12 @@ function saveCall(){
   const wasEdit=!!editingCallId;
   const c=wasEdit?callsList().find(x=>x.id===editingCallId):null;
   const data={company:company,location:g('cl-location').value.trim(),phone:g('cl-phone').value.trim(),website:g('cl-website').value.trim(),door:g('cl-door').value.trim(),hook:hook,ask:g('cl-ask').value.trim(),support:parseSupportLines(g('cl-support').value),attempts:parsed.attempts,followChannel:ft.channel,notes:g('cl-notes').value.trim()};
-  const who=resolveFollowThrough(c?c.contactId:'',ft.name,ft.channel,data.location,now);
-  data.contactId=who.contactId;data.followName=who.followName;
-  const closed=g('cl-closed').checked;
+  const followMoved=!!c&&!formTouched('cl-follow')&&['contactId','followName','followChannel'].some(k=>movedElsewhere(c,k));
+  const who=followMoved?{contactId:c.contactId,followName:c.followName,renamed:false}:resolveFollowThrough(c?c.contactId:'',ft.name,ft.channel,data.location,now);
+  data.contactId=who.contactId;data.followName=who.followName;if(followMoved)data.followChannel=c.followChannel;
+  if(c)keepElsewhere('calls',c,data,{company:'cl-company',location:'cl-location',phone:'cl-phone',website:'cl-website',door:'cl-door',hook:'cl-hook',ask:'cl-ask',support:'cl-support',attempts:'cl-attempts',followName:'cl-follow',followChannel:'cl-follow',notes:'cl-notes'});
+  if(data.attempts)data.attempts=normalizeAttempts(data.attempts);
+  const closed=c&&movedElsewhere(c,'closedAt')&&!formTouched('cl-closed')?!!String(c.closedAt||'').trim():g('cl-closed').checked;
   let moved=false;
   if(wasEdit){
     if(c){
@@ -4371,6 +4573,8 @@ function saveCall(){
   saveState();hideModal('modal-call');renderNetwork();
   if(who.renamed)toast('PERSON RENAMED: '+who.followName.toUpperCase(),'amber');
   if(!moved)toast(wasEdit?'CALL UPDATED':'CALL ADDED','green');
+  const kept=editingCallId||callsList()[callsList().length-1].id;
+  stayIfNotKept('modal-call',()=>{editingCallId=kept;});
   editingCallId=null;
   return true;
 }
@@ -4378,7 +4582,7 @@ function deleteCall(){
   if(!editingCallId)return;
   const c=callsList().find(x=>x.id===editingCallId);if(!c)return;
   if(!confirm('Delete the brief for "'+(c.company||'(no company)')+'"? Cannot be undone.'))return;
-  state.calls=callsList().filter(x=>x.id!==editingCallId);
+  state.calls=callsList().filter(x=>x.id!==editingCallId);markGone('calls',editingCallId);
   editingCallId=null;
   saveState();hideModal('modal-call');renderNetwork();
   toast('CALL DELETED','amber');
@@ -4583,7 +4787,7 @@ function openArtifactModal(artifactId){
   const cards=state.comms.slice().sort((x,y)=>(y.createdAt||'').localeCompare(x.createdAt||''));
   g('ar-opened').innerHTML='<option value="">NOTHING YET</option>'+cards.map(c=>`<option value="${esc(c.id)}"${c.id===v.openedCardId?' selected':''}>${esc(c.title||'(untitled)')}${c.company?' · '+esc(c.company):''}</option>`).join('');
   g('ar-gate').textContent='';
-  refreshFieldLink('ar-url');applyEditSize(fsCurrentSize);
+  refreshFieldLink('ar-url');applyEditSize(fsCurrentSize);openedOn('modal-artifact',a);
   showModal('modal-artifact');
   setTimeout(()=>g('ar-title').focus(),100);
 }
@@ -4596,7 +4800,8 @@ function saveArtifact(){
   if(!title){gate.textContent='TITLE REQUIRED. The ledger has nothing to show without one.';g('ar-title').focus();return false;}
   if(!why){gate.textContent='NO REASON, NO CARD. Say why this artifact earned its place before it can be saved.';g('ar-why').focus();return false;}
   gate.textContent='';
-  const status=g('ar-status').value;
+  const held=editingArtifactId?artifactsList().find(x=>x.id===editingArtifactId):null;
+  const status=held&&movedElsewhere(held,'status')&&!formTouched('ar-status')?held.status:g('ar-status').value;
   const now=new Date().toISOString();
   let delivered=g('ar-delivered').value.trim();
   if(status==='delivered'&&!delivered)delivered=homeDate(new Date());
@@ -4605,12 +4810,19 @@ function saveArtifact(){
   const wasEdit=!!editingArtifactId;
   if(wasEdit){
     const a=artifactsList().find(x=>x.id===editingArtifactId);
-    if(a){Object.assign(a,data,{updated:now});setArtifactStatus(a,status,now);}
+    if(a){
+      keepElsewhere('artifacts',a,data,{title:'ar-title',type:'ar-type',url:'ar-url',forWhom:'ar-forwhom',delivered:'ar-delivered',whyItEarned:'ar-why',outcome:'ar-outcome',openedCardId:'ar-opened',notes:'ar-notes'});
+      const other=movedElsewhere(a,'status')&&a.status!==status?storyOf('artifacts',a):null;
+      Object.assign(a,data,{updated:now});setArtifactStatus(a,status,now);
+      if(other)askField('artifacts',a,'status',storyOf('artifacts',a),other);
+    }
   }else{
     artifactsList().push(normalizeArtifact(Object.assign({id:uid(),created:now,updated:now,status:status,statusHistory:[{status:status,timestamp:now}]},data)));
   }
   saveState();hideModal('modal-artifact');renderVault();renderOverview();
   toast(wasEdit?'ARTIFACT UPDATED':'ARTIFACT LOGGED','green');
+  const kept=editingArtifactId||artifactsList()[artifactsList().length-1].id;
+  stayIfNotKept('modal-artifact',()=>{editingArtifactId=kept;});
   editingArtifactId=null;
   return true;
 }
@@ -4618,7 +4830,7 @@ function deleteArtifact(){
   if(!editingArtifactId)return;
   const a=artifactsList().find(x=>x.id===editingArtifactId);if(!a)return;
   if(!confirm('Delete "'+(a.title||'(untitled)')+'"? Cannot be undone.'))return;
-  state.artifacts=artifactsList().filter(x=>x.id!==editingArtifactId);
+  state.artifacts=artifactsList().filter(x=>x.id!==editingArtifactId);markGone('artifacts',editingArtifactId);
   saveState();hideModal('modal-artifact');renderVault();renderOverview();
   toast('ARTIFACT DELETED','amber');
   editingArtifactId=null;
@@ -4824,6 +5036,7 @@ function autoArchiveStaleComms(){
     const sentMs=commSendClockMs(c);
     if(sentMs===null||sentMs>cutoffMs)return;
     if(!Array.isArray(c.statusHistory))c.statusHistory=[];
+    beforeMove(c,'ghosted');
     c.statusHistory.push({status:'ghosted',timestamp:new Date().toISOString(),auto:true});
     c.status='ghosted';
     c.updatedAt=new Date().toISOString();
@@ -5351,6 +5564,7 @@ function setCommStatus(k,status,when){
   const st=String(status||'');
   if(!st)return false;
   if(!Array.isArray(k.statusHistory))k.statusHistory=[];
+  beforeMove(k,st);
   const lastEntry=k.statusHistory.length?k.statusHistory[k.statusHistory.length-1]:null;
   const last=lastEntry?lastEntry.status:null;
   const ts=when||new Date().toISOString();
@@ -5358,9 +5572,16 @@ function setCommStatus(k,status,when){
   // The stamp is the send's own day: a card already SENT with no date (a record from
   // before) takes its last entry's day, never the day the form was next touched.
   const sentAt=(st===last&&lastEntry&&!isNaN(Date.parse(lastEntry.timestamp)))?lastEntry.timestamp:ts;
-  if(st!==last){k.statusHistory.push({status:st,timestamp:ts});moved=true;}
+  // v0.23.9 A SEND TAKEN BACK takes the day the page gave it (dated, on its row);
+  // a day the person typed is theirs and stays, and so does the day of a send
+  // that was answered, went quiet or was closed first.
+  let given=null;
+  for(let i=k.statusHistory.length-1;i>=0&&k.statusHistory[i]&&k.statusHistory[i].status==='sent';i--)if(k.statusHistory[i].dated)given=k.statusHistory[i];
+  if((st==='draft'||st==='scheduled')&&given&&k.sentDate===homeDate(new Date(given.timestamp))){k.sentDate='';moved=true;}
+  let row=null;
+  if(st!==last){row={status:st,timestamp:ts};k.statusHistory.push(row);moved=true;}
   if(k.status!==st){k.status=st;moved=true;}
-  if(st==='sent'&&!k.sentDate){k.sentDate=homeDate(new Date(sentAt));moved=true;}
+  if(st==='sent'&&!k.sentDate){k.sentDate=homeDate(new Date(sentAt));if(row)row.dated=true;moved=true;}
   if(moved)k.updatedAt=ts;
   return moved;
 }
@@ -5393,7 +5614,7 @@ function backfillSentDates(comms,homeTz){
     if(!c||c.direction==='inbound'||c.sentDate)return;
     if(c.status!=='sent'&&c.status!=='ghosted')return;
     const h=Array.isArray(c.statusHistory)?c.statusHistory:[];
-    const i=h.findIndex(e=>e&&e.status==='sent');
+    const i=h.indexOf(sendWalk(h).live); // v0.23.9: the first send that stands
     if(i<1)return;
     const t=Date.parse(h[i].timestamp);
     if(isNaN(t))return;
@@ -5408,10 +5629,12 @@ function commsSentUndated(){
 
 function archiveComm(id){
   const k=state.comms.find(x=>x.id===id);if(!k)return;
-  // v0.23.2 (#59): a card never sent cannot go quiet: a draft, or a card with no send on it.
-  if(k.status==='draft'||commSendClockMs(k)===null){toast('NEVER SENT · NOT MOVED TO WENT QUIET','err');return;}
+  // v0.23.2 (#59), v0.23.9: a card never sent cannot go quiet: a draft, a planned
+  // card whatever its day, or a card with no send on it.
+  if(!sentRecord(k)){toast('NEVER SENT · NOT MOVED TO WENT QUIET','err');return;}
   if(!confirm(`Mark "${k.title}" as Went Quiet?\n\nThis moves it to the Archive view. You can revive it later if they reply.`))return;
   if(!Array.isArray(k.statusHistory))k.statusHistory=[];
+  beforeMove(k,'ghosted');
   k.statusHistory.push({status:'ghosted',timestamp:new Date().toISOString()});
   k.status='ghosted';
   k.updatedAt=new Date().toISOString();
@@ -5444,8 +5667,8 @@ function renderReportsPanel(){
   // Gather every (year,month) pair that has any activity across all comms.
   const monthSet=new Set();
   state.comms.forEach(c=>{
-    const stamps=[c.createdAt,c.updatedAt,c.sentDate].filter(Boolean);
-    if(Array.isArray(c.statusHistory))c.statusHistory.forEach(s=>stamps.push(s.timestamp));
+    const stamps=[c.createdAt,c.updatedAt,(sentRecord(c)||{}).when].filter(Boolean);
+    if(Array.isArray(c.statusHistory))c.statusHistory.forEach(s=>{if(s)stamps.push(s.timestamp);});
     // v0.4.4: month enumeration rides localYearMonth, the shared derivation,
     // never a browser-local Date getter and never a UTC slice.
     stamps.forEach(s=>{const ym=localYearMonth(s);if(ym)monthSet.add(ym);});
@@ -5489,22 +5712,79 @@ function renderReportsPanel(){
 // month) stays for replied; sent and archived read the two helpers below and
 // never walk statusHistory directly. Comments authored with zero brace pairs.
 //
-// sentRecord: ONE send per card. Dated by sentDate first (the true send date;
-// the v0.5.0 post-send close writes it), falling back to the card's FIRST
-// sent entry; null when neither resolves to a month, never a guess. Returns
-// the local year-month and the value behind it (a bare sentDate, or the
-// entry's instant), so the .txt report prints the date the count was
-// bucketed by; fmtDate below prints a bare date as itself.
+// sentRecord: ONE send per card, and only a real one (v0.23.9; derive_sent
+// in reconcile.py is the same one, and tests/send_cases.json holds both to it).
+// A card counts when its history has a sent row that was not taken back. Only a
+// draft or a plan straight after a sent row takes it back; a send that was
+// answered, went quiet or was closed stood, whatever the card is used for next.
+// A card counts once, for its first send that stands. The day is the one on the
+// card first, typed or given, then that sent row's own; when the card has gone on
+// to its next message, a day later than the end of that send is the next one's.
+// A card from before every move wrote its row may have no sent row. With a day on
+// it, it counts when the card says it went out (sent or replied, or quiet or
+// closed), unless its rows say otherwise: planned and never sent, taken back, or
+// put away before the day it was planned for. The sweep's own row (auto) settles
+// it: only a sent card is swept. null when nothing resolves to a month, never a
+// guess. Returns the local year-month and the value behind it (a bare day, or the
+// row's instant), so the .txt report prints the date the count was bucketed by;
+// fmtDate below prints a bare date as itself.
+function sendWalk(rows){
+  let live=null,stood=null,end='',ever=false,next=false,prev='';
+  rows.forEach(e=>{
+    const s=e?e.status:'';
+    if(s==='sent'){ever=true;next=false;if(!live)live=e;}
+    else if(s==='draft'||s==='scheduled'){next=true;if(prev==='sent')live=stood;}
+    else if(s==='replied'||s==='ghosted'||s==='dead'){if(prev==='sent'&&!stood){stood=live;end=e.timestamp;}}
+    else return;
+    prev=s;
+  });
+  // live: the send that counts. end: when it was answered, went quiet or was
+  // closed. next: the card is on its next message, not sent yet.
+  return {live:live,end:end,ever:ever,next:next};
+}
+// v0.23.14 A WHOLE HISTORY. A card made from this version on carries historyWhole:
+// every move it makes writes its row, so with no sent row and no reply it was
+// never sent, and the reading of old cards below is not for it. The rows must still bear it out:
+// the last one is the card's status, and a sweep, which moves only a sent card,
+// comes straight after a sent row. A card a program moved with no row, and a card
+// with no mark, are read as old cards are.
+function historyIsWhole(c){
+  const rows=(Array.isArray(c.statusHistory)?c.statusHistory:[]).filter(e=>e&&typeof e==='object');
+  return c.historyWhole===true&&!!rows.length&&rows[rows.length-1].status===c.status&&rows.every((e,i)=>!e.auto||(i>0&&rows[i-1].status==='sent'));
+}
+// Before a move: the mark leaves a card whose rows do not bear it out. And in the
+// form's first sitting, the draft row a new card was kept under while it was typed
+// gives way to the status it is logged with: an outreach logged late was no draft.
+function beforeMove(k,st){
+  if(!k.historyWhole)return;
+  if(!historyIsWhole(k)){delete k.historyWhole;return;}
+  const snap=_restoreSnapshots['modal-comm'];
+  if(snap&&snap.wasNew&&k.id===editingCommId&&(st==='replied'||st==='ghosted'||st==='dead')&&k.statusHistory.every(e=>e&&(e.status==='draft'||e.status==='scheduled')))k.statusHistory=[];
+}
 function sentRecord(c){
   if(!c)return null;
-  const viaDate=localYearMonth(c.sentDate);
-  if(viaDate)return {ym:viaDate,when:c.sentDate};
-  const h=Array.isArray(c.statusHistory)?c.statusHistory:[];
-  for(let i=0;i<h.length;i++){
-    const e=h[i];
-    if(e&&e.status==='sent'){const ym=localYearMonth(e.timestamp);return ym?{ym:ym,when:e.timestamp}:null;}
+  const s=String(c.status||'').toLowerCase(),rows=(Array.isArray(c.statusHistory)?c.statusHistory:[]).filter(e=>e&&typeof e==='object');
+  const back=s==='draft'||s==='scheduled',{live,end,ever,next}=sendWalk(back?rows.concat({status:s}):rows);
+  const day=localYearMonth(c.sentDate),onDay=day?{ym:day,when:c.sentDate}:null;
+  const d=/^(\d{4})-(\d{2})-(\d{2})$/.exec(String(c.sentDate).trim()),starts=d?new Date(+d[1],+d[2]-1,+d[3]).getTime():Date.parse(c.sentDate);
+  if(live){
+    if(onDay&&!(next&&s!=='sent'&&starts>Date.parse(end)))return onDay;
+    const ym=localYearMonth(live.timestamp);return ym?{ym:ym,when:live.timestamp}:null;
   }
-  return null;
+  if(c.historyWhole===true&&historyIsWhole(c)){
+    // No sent row stands. A reply says that something was sent, and so does a card first logged as quiet
+    // or closed: the day on the card is that send's, unless it is later than the reply or that first row.
+    const said=rows.filter(e=>e.status==='replied').pop()||(rows[0].status==='ghosted'||rows[0].status==='dead'?rows[0]:null);
+    return said&&!(starts>Date.parse(said.timestamp))?onDay:null;
+  }
+  if(back)return null;
+  if(!onDay||s==='sent'||s==='replied')return onDay;
+  if(s!=='ghosted'&&s!=='dead')return null;
+  if(rows.some(e=>e.auto))return onDay;
+  const away=e=>e.status==='ghosted'||e.status==='dead',before=rows.filter(e=>!away(e)).pop(),shut=rows.filter(away).pop();
+  if(!before||before.status==='replied')return onDay;
+  if(before.status!=='draft'||ever)return null;
+  return d&&shut&&starts>Date.parse(shut.timestamp)?null:onDay;
 }
 
 // standingArchiveEntries: the ghosted or dead entries no later sent entry
@@ -6477,7 +6757,7 @@ function deleteContact(){
   if(!editingContactId)return;
   const c=state.network.find(x=>x.id===editingContactId);if(!c)return;
   if(!confirm(`Delete ${c.name}? Cannot be undone.`))return;
-  state.network=state.network.filter(x=>x.id!==editingContactId);
+  state.network=state.network.filter(x=>x.id!==editingContactId);markGone('network',editingContactId);
   const gone=new Date().toISOString();
   eventsList().forEach(e=>{if(Array.isArray(e.met)&&e.met.includes(editingContactId)){e.met=e.met.filter(id=>id!==editingContactId);e.updatedAt=gone;}});
   saveState();hideModal('modal-contact');renderNetwork();renderOverview();
@@ -6671,7 +6951,7 @@ function commitCommRecord(){
       // this month?" / "what got replied to this month?" / "what got archived this month?"
       // v0.23.2 (#59): the fields land, then the status moves through setCommStatus, the one act that
       // appends the history entry on a change and stamps a sent date on a card sent with none.
-      Object.assign(k,data);
+      Object.assign(k,data,{status:k.status});
       setCommStatus(k,data.status);
       k.updatedAt=new Date().toISOString();
       committed=true;
@@ -6683,8 +6963,8 @@ function commitCommRecord(){
     if(anyContent){
       // v3.0: seed statusHistory with the creation status so first-time logs aren't invisible to reports
       const nowISO=new Date().toISOString();
-      const born=Object.assign({id:uid(),createdAt:nowISO,history:[],statusHistory:[{status:data.status,timestamp:nowISO}]},data);
-      if(born.status==='sent'&&!born.sentDate)born.sentDate=homeDate(new Date(nowISO)); // #59
+      const born=Object.assign({id:uid(),createdAt:nowISO,history:[],historyWhole:true,statusHistory:[{status:data.status,timestamp:nowISO}]},data);
+      if(born.status==='sent'&&!born.sentDate){born.sentDate=homeDate(new Date(nowISO));born.statusHistory[0].dated=true;} // #59
       state.comms.push(born);
       committed=true;
     }else{
@@ -6723,18 +7003,20 @@ function commitCommRecord(){
 // a no-op close stays exactly as quiet as v0.3.4 made it.
 function closeCommModal(){
   flushAutosaveNow();
+  const count=state.comms.length,snap=_restoreSnapshots['modal-comm'];
   const res=commitCommRecord();
+  const id=editingCommId||(state.comms.length>count?state.comms[state.comms.length-1].id:null);
   hideModal('modal-comm');
   clearRestore('modal-comm');
   editingCommId=null;
-  if(res&&res.committed)toast('SAVED','green');
+  if(res&&res.committed)stayIfNotKept('modal-comm',()=>{editingCommId=id;_restoreSnapshots['modal-comm']=snap;},()=>toast('SAVED','green'));
 }
 
 function deleteComm(){
   if(!editingCommId)return;
   const k=state.comms.find(x=>x.id===editingCommId);if(!k)return;
   if(!confirm(`Delete "${k.title}"?`))return;
-  state.comms=state.comms.filter(x=>x.id!==editingCommId);
+  state.comms=state.comms.filter(x=>x.id!==editingCommId);markGone('comms',editingCommId);
   saveState();hideModal('modal-comm');renderComms();renderOverview();renderMapPins();
   toast('COMMUNICATION DELETED','amber');
   clearRestore('modal-comm');
@@ -6932,7 +7214,7 @@ function renderVault(){
       ${ins.note?`<div class="insight-note">${esc(ins.note)}</div>`:''}
       ${tagsHtml}
       <div class="insight-actions">
-        <button class="btn ghost" data-act="edit-insight" data-id="${ins.id}">OPEN</button>
+        <button class="btn ghost" data-act="edit-insight" data-id="${esc(ins.id)}">OPEN</button>
       </div>
     </div>`;
   });
@@ -7381,7 +7663,66 @@ function groqRateLimitReason(txt,waited){
   return said+did+' Groq counts these limits per organization, not per key: any other caller on the same Groq account shares this window. Re-fire after the stated wait.';
 }
 
-async function callGroq(model,messages){
+// v0.23.11: AN ERROR'S TEXT, WITHOUT THE KEY. Every error text goes through here
+// before the page, the console or the history gets it. _keysUsed: the keys this
+// page has sent since it opened, in memory only, so a key changed while an answer
+// was out is still known. The text is read three times, letters and digits only:
+// as it stands, with its escapes undone, and with its numbers as bytes. Six
+// characters in a row that a key also has, forwards, backwards, in base64 or in
+// hex (twelve there), become [key]. Each pattern here is bounded, so a long error
+// is read at once.
+const _keysUsed=new Set();
+function keyForms(key){
+  const plain=s=>s.toLowerCase().replace(/[^a-z0-9]/g,'');
+  const bytes=Array.from(new TextEncoder().encode(key),b=>String.fromCharCode(b)).join('');
+  const k=plain(key),forms=[[k,6],[k.split('').reverse().join(''),6]];
+  // base64 reads three bytes at a time, so a key has three spellings in it; the
+  // characters shared with a neighbour are left off.
+  [0,1,2].forEach(n=>{
+    const s=btoa('\0'.repeat(n)+bytes),end=Math.floor((n+bytes.length)*8/6);
+    forms.push([plain(s.slice(Math.ceil(n*8/6),end)),6]);
+  });
+  forms.push([Array.from(bytes,c=>c.charCodeAt(0).toString(16).padStart(2,'0')).join(''),12]);
+  return forms;
+}
+function withoutKey(text){
+  const s=String(text==null?'':text),grams=new Map();
+  new Set([state.groqKey,..._keysUsed]).forEach(key=>{
+    if(!key||String(key).length<4)return;
+    keyForms(String(key)).forEach(([form,size])=>{
+      const n=Math.min(size,form.length);if(n<4)return;
+      if(!grams.has(n))grams.set(n,new Set());
+      for(let i=0;i+n<=form.length;i++)grams.get(n).add(form.slice(i,i+n));
+    });
+  });
+  if(!grams.size)return s;
+  const hit=new Uint8Array(s.length);
+  const esc=/%(?:25)*([0-9a-f]{2})|\\{1,8}u00([0-9a-f]{2})|\\{1,8}x([0-9a-f]{2})|&(?:amp;)*#x0*([0-9a-f]{2});|&(?:amp;)*#0*(\d{2,3});/gi;
+  // Bytes written as numbers (122,75 or 0x7a, 0x4b), passing over the numbers that only count them ("0":122).
+  const bytes=/"\d{1,4}\\{0,8}"\s{0,3}:|0x([0-9a-f]{2})|\d+/gi;
+  ['as it stands','escapes undone','bytes'].forEach(way=>{
+    let letters='';const from=[],to=[];
+    const put=(c,a,b)=>{c=c.toLowerCase();if(/^[a-z0-9]$/.test(c)){letters+=c;from.push(a);to.push(b);}};
+    const run=(a,b)=>{for(let i=a;i<b;i++)put(s[i],i,i+1);};
+    let at=0;
+    if(way==='bytes')for(const m of s.matchAll(bytes)){
+      const n=m[1]?parseInt(m[1],16):+m[0];if(n>31&&n<127)put(String.fromCharCode(n),m.index,m.index+m[0].length);
+    }
+    if(way==='escapes undone')for(const m of s.matchAll(esc)){
+      run(at,m.index);at=m.index+m[0].length;
+      const h=m[1]||m[2]||m[3]||m[4];put(String.fromCharCode(h?parseInt(h,16):+m[5]),m.index,at);
+    }
+    if(way!=='bytes')run(at,s.length);
+    grams.forEach((set,n)=>{for(let i=0;i+n<=letters.length;i++)if(set.has(letters.slice(i,i+n)))hit.fill(1,from[i],to[i+n-1]);});
+  });
+  let out='';
+  for(let i=0;i<s.length;i++){if(!hit[i])out+=s[i];else if(!i||!hit[i-1])out+='[key]';}
+  return out;
+}
+// slot: the slot that asks, so its own successor answers when the model has left.
+// who: told which model the words come from (v0.23.10).
+async function callGroq(model,messages,slot,who){
+  if(who)who.model=model;
   // v0.2.8 — PER-MODEL DYNAMIC BUDGET. Replaces the old includes('qwen') branch
   // (Qwen got dynamic budgeting, Llama got a static 3000) with a single path that
   // reads the vendor budget row and budgets EVERY slot dynamically. The old split
@@ -7418,6 +7759,7 @@ async function callGroq(model,messages){
     // rides none (non-thinking, keeps latency and reasoning-token burn off the
     // TPM budget). Bump a row's value if a COUNCIL smoke test reads too dull.
     if(cfg.reasoningEffort)payload.reasoning_effort=cfg.reasoningEffort;
+    _keysUsed.add(state.groqKey);
     const resp=await fetch('https://api.groq.com/openai/v1/chat/completions',{
       method:'POST',
       headers:{'Content-Type':'application/json','Authorization':'Bearer '+state.groqKey},
@@ -7459,10 +7801,15 @@ async function callGroq(model,messages){
   // and retry once on whatever now holds the slot that was running this
   // model. No successor resolved, or the same id came back: fail named.
   if(!resp.ok&&resp.status===404){
-    const slots=['a','b'].filter(k=>state.models[k]===model);
+    const slots=slot?[slot]:['a','b'].filter(k=>state.models[k]===model);
     await refreshCatalog(model);
     const successor=slots.map(k=>state.models[k]).find(Boolean);
-    if(successor&&successor!==model)return callGroq(successor,messages);
+    if(successor&&successor!==model){
+      // The one that answers is told its own name, not the one that left.
+      const was='You are '+modelLabel(model)+'.',first=messages[0];
+      const told=first&&String(first.content||'').startsWith(was)?[Object.assign({},first,{content:'You are '+modelLabel(successor)+'.'+first.content.slice(was.length)})].concat(messages.slice(1)):messages;
+      return callGroq(successor,told,slot,who);
+    }
     throw new Error('Groq retired '+modelLabel(model)+' and the live catalog offers no replacement for that slot. Pick another model in the crew block, or fire the other slot.');
   }
   if(!resp.ok){
@@ -7477,7 +7824,7 @@ async function callGroq(model,messages){
     // org id masked (groqRateLimitReason), because the guess it replaced was
     // wrong; every other branch keeps the scrub as written.
     const txt=await resp.text();
-    console.error('[callGroq] HTTP '+resp.status+' raw body (not shown in UI):',txt);
+    console.error('[callGroq] HTTP '+resp.status+' body (not shown in UI):',withoutKey(txt));
     if(resp.status===413){
       throw new Error('Groq 413 (TPM cap): payload too large even after retry. WIPE MEMORY or shorten the comm body, then re-fire.');
     }
@@ -7521,9 +7868,10 @@ async function fireSlot(slot){
   const fireA=g('btn-fire-main-a'),fireB=g('btn-fire-main-b');
   fireA.disabled=true;fireB.disabled=true;
   saveState();renderCouncilStream();
+  const who={model:modelKey};
   try{
     const messages=buildCouncilContext(prompt,slot,modelKey);
-    let text=await callGroq(modelKey,messages);
+    let text=await callGroq(modelKey,messages,slot,who);
     // Strip Qwen3 <think>...</think> reasoning blocks. v3.8.1 — locked regex
     // from CW v34.7: matches </think> OR end-of-string. Unclosed think blocks
     // (truncated response, or model never closed the tag) get stripped to EOS;
@@ -7544,10 +7892,12 @@ async function fireSlot(slot){
     exchange.responses[0].text=text;
     exchange.responses[0].thinking=false;
   }catch(err){
-    exchange.responses[0].text=String(err.message||err);
+    exchange.responses[0].text=withoutKey(err.message||err);
     exchange.responses[0].thinking=false;
     exchange.responses[0].error=true;
   }
+  // v0.23.10: the reply carries the name of the model that gave it.
+  exchange.responses[0].model=who.model;exchange.responses[0].modelLabel=modelLabel(who.model);
   saveState();renderCouncilStream();
   // Re-enable per slot toggle state
   fireA.disabled=!state.crew.a;
@@ -8031,7 +8381,7 @@ ${c.notes||'(none recorded)'}
 
   if(evicted>0){
     html+=`<div class="mem-section-h">// EVICTED · ${evicted} OLDER TURN${evicted===1?'':'S'} (NOT SENT TO MODEL)</div>`;
-    html+=`<div class="mem-evicted-note">These turns happened in this context but are no longer being sent to ${label} on each fire. They still appear in the response box scrollback because the UI keeps the full thread — but the model itself has forgotten them. This is the auto-eviction working as designed. (Note: if your prompt or body referenced one of these turns, the model may still infer some context from PRIOR DRAFT VERSIONS or the current body — those are sent regardless.)</div>`;
+    html+=`<div class="mem-evicted-note">These turns happened in this context but are no longer being sent to ${esc(label)} on each fire. They still appear in the response box scrollback because the UI keeps the full thread — but the model itself has forgotten them. This is the auto-eviction working as designed. (Note: if your prompt or body referenced one of these turns, the model may still infer some context from PRIOR DRAFT VERSIONS or the current body — those are sent regardless.)</div>`;
     const evictedTurns=slotHistory.slice(0,evicted);
     evictedTurns.forEach((ex,i)=>{
       html+=`<div class="mem-turn evicted">
@@ -8426,6 +8776,7 @@ async function saveGroqKey(){
   const k=inp.value.trim();
   if(!k){status.className='crew-status err';status.textContent='Enter a key.';return;}
   status.className='crew-status';status.textContent='Validating…';
+  _keysUsed.add(k);
   try{
     const r=await fetch('https://api.groq.com/openai/v1/chat/completions',{
       method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+k},
@@ -8438,7 +8789,7 @@ async function saveGroqKey(){
     }else{
       status.className='crew-status err';status.textContent='Invalid key (HTTP '+r.status+')';
     }
-  }catch(e){status.className='crew-status err';status.textContent='Network error: '+e.message;}
+  }catch(e){status.className='crew-status err';status.textContent='Network error: '+withoutKey(e.message);}
 }
 
 function clearGroqKey(){
@@ -8541,22 +8892,42 @@ function exportState(){
 // verbatim, NOT reseeded like the dossier sink. That is what makes export -> import ->
 // export byte-identical and a same-state re-import a pure no-op. Runs the went-quiet
 // sweep after (same as additiveImportComms) so a restored state self-organizes on merge.
+// v0.23.12: whether an ID is one uid() made: its time falls between 2024 and
+// now (a day's grace for another machine's clock), then its random tail. Such an
+// ID is one record's for good; a "7" may be anybody's.
+function madeHere(id){
+  const m=/^id_([0-9a-z]{8})_[0-9a-z]{4,6}$/.exec(String(id)),t=m?parseInt(m[1],36):0;
+  return t>=Date.UTC(2024,0,1)&&t<=Date.now()+864e5;
+}
+// What an incoming card or person is to the book. held: the IDs the book had
+// before the import. taken: every ID in use, the import's own added as it goes.
+// ids: from the ID in the file to the one it has here, for the links.
+function importIds(list){
+  const held=new Set(list.map(r=>r.id)),taken=new Set(held),ids={};
+  const note=(id,now)=>{if(id&&!Object.prototype.hasOwnProperty.call(ids,id))ids[id]=now;};
+  return {ids,
+    here:r=>{if(!madeHere(r.id)||!held.has(r.id))return false;note(r.id,r.id);return true;},
+    same:(r,id)=>note(r.id,id),
+    add:rec=>{const was=rec.id;if(!was||taken.has(was))rec.id=uid();taken.add(rec.id);note(was,rec.id);}};
+}
 function additiveImportState(payload){
   var comms=Array.isArray(payload.comms)?payload.comms:[];
   var contacts=Array.isArray(payload.network)?payload.network:[];
   var existing={};
   state.comms.forEach(function(c){
     var t=(c.target||'').toLowerCase().trim();
-    if(t)existing[t]=true;
-    else if(c.title)existing['title:'+c.title.toLowerCase()]=true;
+    if(t)existing[t]=c.id;
+    else if(c.title)existing['title:'+c.title.toLowerCase()]=c.id;
   });
+  var cardIds=importIds(state.comms),personIds=importIds(state.network);
   var addedC=0,skippedC=0;
   comms.forEach(function(fc){
     var k=(fc.target||'').toLowerCase().trim();
     if(!k)k='title:'+String(fc.title||'').toLowerCase();
-    if(existing[k]){skippedC++;return;}
-    existing[k]=true;
+    if(cardIds.here(fc)){skippedC++;return;}
+    if(existing[k]){cardIds.same(fc,existing[k]);skippedC++;return;}
     var rec=Object.assign({},fc);
+    cardIds.add(rec);existing[k]=rec.id;
     delete rec.section;
     if(!Array.isArray(rec.history))rec.history=[];
     if(!Array.isArray(rec.statusHistory))rec.statusHistory=[{status:rec.status||'draft',timestamp:rec.createdAt||new Date().toISOString()}];
@@ -8567,28 +8938,29 @@ function additiveImportState(payload){
   var existingN={};
   state.network.forEach(function(c){
     var em=(c.email||'').toLowerCase().trim();
-    if(em)existingN[em]=true;
-    else if(c.name)existingN['name:'+c.name.toLowerCase()]=true;
+    if(em)existingN[em]=c.id;
+    else if(c.name)existingN['name:'+c.name.toLowerCase()]=c.id;
   });
   var addedN=0,skippedN=0;
   var contactKey=function(c){var k=(c.email||'').toLowerCase().trim();return k?k:'name:'+String(c.name||'').toLowerCase();};
   contacts.forEach(function(fc){
     var k=contactKey(fc);
-    if(existingN[k]){skippedN++;return;}
-    existingN[k]=true;
+    if(personIds.here(fc)){skippedN++;return;}
+    if(existingN[k]){personIds.same(fc,existingN[k]);skippedN++;return;}
     var rec=Object.assign({},fc);
+    personIds.add(rec);existingN[k]=rec.id;
     if(!Array.isArray(rec.touches))rec.touches=[];
     normalizePerson(rec); // v0.13.0: a book with no tier field reads as CONTACT
     state.network.push(rec);
     addedN++;
   });
   // v0.11.0 THE MET LINKS: every incoming contact id points at the book's
-  // own card for that person (the same id when it was added, the local id
-  // when it was skipped as already held), and the events' met lists are
+  // own card for that person (the id it was added under, the local id when
+  // it was skipped as already held), and the events' met lists are
   // re-pointed through that map before the import reads them.
-  var metIdMap={};var localByKey={};
-  state.network.forEach(function(c){metIdMap[c.id]=c.id;localByKey[contactKey(c)]=c.id;});
-  contacts.forEach(function(fc){if(fc&&fc.id&&localByKey[contactKey(fc)])metIdMap[fc.id]=localByKey[contactKey(fc)];});
+  var metIdMap={};
+  state.network.forEach(function(c){metIdMap[c.id]=c.id;});
+  Object.assign(metIdMap,personIds.ids);
   // v0.21.0 THE BLOCK LIST: the file's blocks join this book's before its
   // rooms are read, so a host blocked in either copy is refused below and
   // every open room of a newly blocked host is skipped.
@@ -8597,7 +8969,10 @@ function additiveImportState(payload){
   var blocksAdded=blockedHostsList().length-blocksBefore;
   var blockMoved=blocksAdded>0?applyBlockToEvents(new Date().toISOString()):0;
   var ev=importEvents(remapImportedMet(Array.isArray(payload.events)?payload.events:[],metIdMap));
-  var ar=importArtifacts(Array.isArray(payload.artifacts)?payload.artifacts:[]);
+  // v0.23.12: and an artifact's card follows the cards'.
+  var ar=importArtifacts((Array.isArray(payload.artifacts)?payload.artifacts:[]).map(function(a){return a&&a.openedCardId&&Object.prototype.hasOwnProperty.call(cardIds.ids,a.openedCardId)?Object.assign({},a,{openedCardId:cardIds.ids[a.openedCardId]}):a;}));
+  // v0.23.5: a call's person follows the same map as a room's MET list.
+  if(Array.isArray(payload.calls))payload.calls=payload.calls.map(function(c){return c&&c.contactId&&Object.prototype.hasOwnProperty.call(metIdMap,c.contactId)?Object.assign({},c,{contactId:metIdMap[c.contactId]}):c;});
   var cl=importCalls(Array.isArray(payload.calls)?payload.calls:[]);
   var linksMoved=syncMetLinks(new Date().toISOString());
   if(addedC>0||addedN>0||ev.added>0||ev.updated>0||ar.added>0||ar.updated>0||cl.added>0||cl.updated>0||linksMoved||blocksAdded>0||blockMoved>0){saveState();renderComms();renderNetwork();renderVault();renderOverview();renderMapPins();renderBlockedHosts();}
@@ -8612,17 +8987,24 @@ function importStateFile(file){
     try{payload=JSON.parse(e.target.result);}
     catch(err){toast('INVALID STATE FILE','err');return;}
     if(!payload||typeof payload!=='object'||!Array.isArray(payload.comms)){toast('NOT AN INFRABOT STATE EXPORT','err');return;}
+    payload=mendBackup(payload,state);
+    var came=Array.isArray(payload.calls)?payload.calls:[];
+    var problem=stateFileProblem(payload);
+    var unread=came.filter(function(c,i){return isRecord(c)&&payload.calls[i]===null;}).length;
+    if(problem){toast('NOT IMPORTED · '+problem,'err');return;}
     var r=additiveImportState(payload);
     var msg='STATE MERGED · '+r.addedComms+' COMM'+(r.addedComms===1?'':'S')+' + '+r.addedContacts+' CONTACT'+(r.addedContacts===1?'':'S');
     if(r.addedEvents||r.updatedEvents)msg+=' · '+r.addedEvents+' EVENT'+(r.addedEvents===1?'':'S')+(r.updatedEvents?' + '+r.updatedEvents+' UPDATED':'');
-    if(r.skippedComms||r.skippedContacts||r.skippedEvents)msg+=' · '+(r.skippedComms+r.skippedContacts+r.skippedEvents)+' ALREADY PRESENT';
+    var present=r.skippedComms+r.skippedContacts+r.skippedEvents+r.skippedArtifacts+r.skippedCalls;
+    if(present)msg+=' · '+present+' ALREADY PRESENT';
     if(r.refusedEvents)msg+=' · '+r.refusedEvents+' EVENT'+(r.refusedEvents===1?'':'S')+' REFUSED: NO REASON GIVEN';
     if(r.blockedEvents)msg+=' · '+r.blockedEvents+' EVENT'+(r.blockedEvents===1?'':'S')+' REFUSED: BLOCKED HOST';
     if(r.blockedHostsAdded)msg+=' · '+r.blockedHostsAdded+' HOST'+(r.blockedHostsAdded===1?'':'S')+' BLOCKED FROM THE FILE';
     if(r.addedArtifacts||r.updatedArtifacts)msg+=' · '+r.addedArtifacts+' ARTIFACT'+(r.addedArtifacts===1?'':'S')+(r.updatedArtifacts?' + '+r.updatedArtifacts+' UPDATED':'');
     if(r.refusedArtifacts)msg+=' · '+r.refusedArtifacts+' ARTIFACT'+(r.refusedArtifacts===1?'':'S')+' REFUSED: NO TITLE OR NO REASON';
     if(r.addedCalls||r.updatedCalls)msg+=' · '+r.addedCalls+' CALL'+(r.addedCalls===1?'':'S')+(r.updatedCalls?' + '+r.updatedCalls+' UPDATED':'');
-    if(r.refusedCalls)msg+=' · '+r.refusedCalls+' CALL'+(r.refusedCalls===1?'':'S')+' REFUSED: NO COMPANY OR NO HOOK';
+    if(r.refusedCalls-unread)msg+=' · '+(r.refusedCalls-unread)+' CALL'+(r.refusedCalls-unread===1?'':'S')+' REFUSED: NO COMPANY OR NO HOOK';
+    if(unread)msg+=' · '+unread+' CALL'+(unread===1?'':'S')+' REFUSED: A FIELD THIS PAGE CANNOT READ';
     if(r.wentQuiet&&r.wentQuiet.length)msg+=' · WENT QUIET: '+r.wentQuiet.join(', ');
     toast(msg,(r.addedComms+r.addedContacts+r.addedEvents+r.updatedEvents+r.addedArtifacts+r.updatedArtifacts+r.addedCalls+r.updatedCalls)>0&&!r.refusedEvents&&!r.refusedArtifacts&&!r.refusedCalls?'green':'amber');
   };
@@ -8802,7 +9184,13 @@ function saveSyncedIds(ids){
   _syncedIds=ids;
   try{localStorage.setItem(SYNCED_IDS_KEY,JSON.stringify(Object.keys(ids)));}catch(_){}
 }
-var _stateEndpointAlive=null;  // null=unprobed; false=dead this boot; true=live
+var _stateEndpointAlive=null;  // null=no answer yet; false=no state file is served here; true=live
+// v0.23.7: after a failed answer the saves to the file go on. _fileBehind: the
+// file missed a save. _fileDamaged: the server says the file cannot be used.
+// Either way the next save tries again, and so does one slow timer.
+const STATE_RETRY_MS=30000;
+var _usedFile=false; // this browser's ledger was here before this page wrote one
+var _stateReached=false,_fileBehind=false,_fileDamaged=null,_stateRetryTimer=null;
 var _stateSyncTimer=null;
 var _isMergingServerState=false; // suppresses the POST echo while a merge persists locally
 var _heartbeatTimer=null;
@@ -8819,41 +9207,79 @@ function scheduleStateSync(){
   if(_stateSyncTimer)clearTimeout(_stateSyncTimer);
   _stateSyncTimer=setTimeout(function(){_stateSyncTimer=null;syncStateToServer(false);},STATE_SYNC_DEBOUNCE_MS);
 }
+function fileAnswered(caughtUp){
+  _stateEndpointAlive=true;_stateReached=true;_fileDamaged=null;
+  if(caughtUp){_fileBehind=false;if(_stateRetryTimer){clearTimeout(_stateRetryTimer);_stateRetryTimer=null;}}
+  renderSaveLine();
+}
+// An answer that is not the state file's, or none at all. A page that has never
+// used a state file here is told nothing: none is served (a plain file server, a
+// page opened from disk).
+function fileMissed(res){
+  return (res&&res.json?res.json().catch(function(){return null;}):Promise.resolve(null)).then(function(j){
+    var damaged=!!(j&&j.damaged),known=damaged||_stateReached||_usedFile||Object.keys(syncBase().seen).length>0;
+    if(damaged){_fileDamaged={why:String(j.why||''),kept:String(j.kept||'')};_fileBehind=false;}
+    else if(known&&!_fileDamaged)_fileBehind=true;
+    if(!known&&(res||!/^https?:$/.test(location.protocol))){_stateEndpointAlive=false;return false;}
+    _stateEndpointAlive=_stateReached?true:null;
+    if(!_stateRetryTimer)_stateRetryTimer=setTimeout(function(){_stateRetryTimer=null;if(_stateReached)syncStateToServer(false);else initStateSync();},STATE_RETRY_MS);
+    renderSaveLine();
+    return false;
+  });
+}
+function takenByFile(carried){
+  var ids={},marks=listsMarks(carried),b=syncBase(),book='';
+  Object.keys(marks).forEach(function(k){ids[k.slice(k.indexOf(':')+1)]=true;});
+  saveSyncedIds(ids);
+  b.seen=marks;
+  Object.keys(b.gone).forEach(function(k){if(!marks[k])delete b.gone[k];});
+  // Kept beside the stored book only while that is still this page's own.
+  try{book=localStorage.getItem(STATE_KEY)||'';if(textMark(book)===_syncBook)keepSyncBase(book);}catch(_){}
+}
+// Answers true when the file took this page's state.
 function syncStateToServer(isRetry){
-  if(_stateEndpointAlive===false||typeof fetch!=='function')return;
+  if(_stateEndpointAlive===false||typeof fetch!=='function')return Promise.resolve(false);
   // v0.7.0: a POST going out carries the whole current state, so a sync
   // still pending on the timer has nothing left to say; clearing it keeps
   // the 409 retry and a merge's owed sync from writing the same bytes twice.
   if(_stateSyncTimer){clearTimeout(_stateSyncTimer);_stateSyncTimer=null;}
   try{
-    fetch(STATE_ENDPOINT_PATH,{method:'POST',headers:{'Content-Type':'application/json'},body:buildStateSyncPayload()})
+    // v0.23.6: what this request carries is what the file has once it is
+    // accepted; a record made while it is out is not in it.
+    var body=buildStateSyncPayload(),carried=JSON.parse(body).state;
+    return fetch(STATE_ENDPOINT_PATH,{method:'POST',headers:{'Content-Type':'application/json'},body:body})
       .then(function(res){
         if(res&&res.ok){
-          _stateEndpointAlive=true;
-          return res.json().then(function(j){if(j&&typeof j.rev==='number'){_stateRev=j.rev;saveSyncedIds(allStateIds());}}).catch(function(){});
+          return res.json().then(function(j){if(j&&typeof j.rev==='number'){_stateRev=j.rev;takenByFile(carried);}},function(){}).then(function(){fileAnswered(true);return true;});
         }
         if(res&&res.status===409){
-          _stateEndpointAlive=true;
+          fileAnswered(false);
           // Fence A fired: someone wrote on a base this tab does not have.
           // Refetch, merge (authorship constraint above), re-POST ONCE on
           // the fresh base; a second 409 names itself and waits for the
-          // next local save instead of looping.
-          if(isRetry){toast('STATE SYNC CONFLICT · RETRIES ON NEXT SAVE','amber');return;}
-          return refetchServerState().then(function(){syncStateToServer(true);});
+          // next local save, or the slow try, instead of looping.
+          if(isRetry){toast('STATE SYNC CONFLICT · RETRIES ON NEXT SAVE','amber');return fileMissed(null);}
+          return refetchServerState().then(function(){return syncStateToServer(true);});
         }
-        _stateEndpointAlive=false;
+        return fileMissed(res);
       })
-      .catch(function(){_stateEndpointAlive=false;});
-  }catch(_){_stateEndpointAlive=false;}
+      .catch(function(){return fileMissed(null);});
+  }catch(_){return fileMissed(null);}
 }
-function refetchServerState(){
+// v0.23.8: an answer older than what this page has learned since it asked (its
+// own save, or another tab's) says nothing new, and the file is read again. A
+// file put back by hand at an earlier revision is a true answer: nothing was
+// learned in between. Late answers in a row are let go after the third.
+function overtaken(file,asked){joinStoredBook();return !!file&&typeof file.rev==='number'&&file.rev<_stateRev&&_stateRev!==asked;}
+function refetchServerState(again){
   if(typeof fetch!=='function')return Promise.resolve(null);
+  var asked=_stateRev,tries=again||0;
   return fetch(STATE_ENDPOINT_PATH,{cache:'no-store'})
     .then(function(res){
-      if(res&&res.ok){_stateEndpointAlive=true;return res.json().then(function(f){mergeServerState(f);return f;});}
-      return null;
+      if(res&&res.ok)return res.json().then(function(f){if(overtaken(f,asked))return tries<2?refetchServerState(tries+1):null;mergeServerState(f);fileAnswered(!_stateSyncTimer);return f;});
+      return fileMissed(res).then(function(){return null;});
     })
-    .catch(function(){_stateEndpointAlive=false;return null;});
+    .catch(function(){return fileMissed(null).then(function(){return null;});});
 }
 function recordTouch(r){
   // v0.7.0: the newest instant a record asserts about itself: its own
@@ -8866,7 +9292,316 @@ function recordTouch(r){
   if(Array.isArray(r.statusHistory))r.statusHistory.forEach(function(h){var t=h&&h.timestamp?Date.parse(h.timestamp):NaN;if(t>best)best=t;});
   return best;
 }
-function mergeRecordSlice(local,incoming,editingId,synced){
+// v0.23.6 THE MERGE KEEPS RECORDS. The page keeps, for every record, a short
+// fingerprint of each field as the file last had it: what the file carried at
+// the last merge, or what this page's last accepted save carried. Against it a
+// merge reads, field by field, which side changed. One side did: its value
+// stands. Both did: every row of a list inside the record stands; any other
+// field keeps this page's value, the other text is kept in the browser, and one line asks the person.
+// Fields that tell one story (MERGE_STORY: a card's status, its history and its
+// send date) move as one: from the side that changed any of them, or, when both
+// did, the rows joined, the newest row the status, and the line asks.
+// Beside the fingerprints stand the deletions the file has not taken yet, each
+// with its instant. Both live in this browser and never in the file, so other
+// programs write the file as they always have. Without fingerprints (a first
+// launch, storage another version wrote) the newer record wins, as before.
+var _syncBase=null,_syncBook=''; // _syncBook: the mark of the stored book this page last read or wrote
+const MERGE_ROWS=['history','touches','sources','support','met','metAt','coHosts'];
+const MERGE_STORY={ // state: the field the newest row sets; rows: its history; date: the day that goes with it
+  comms:{state:'status',rows:'statusHistory',date:'sentDate',also:[]},
+  network:{state:'tier',rows:'tierHistory',date:'',also:[]},
+  events:{state:'status',rows:'statusHistory',date:'',also:[]},
+  artifacts:{state:'status',rows:'statusHistory',date:'delivered',also:[]},
+  calls:{state:'status',rows:'statusHistory',date:'',also:['attempts','closedAt']}
+};
+function openSyncBase(){
+  // Read before the book is: the fingerprints speak only for the book they were stored with.
+  _syncBase={seen:{},gone:{}};
+  try{
+    _bookText=localStorage.getItem(STATE_KEY)||'';
+    _syncBook=textMark(_bookText);
+    const b=JSON.parse(localStorage.getItem(SYNC_BASE_KEY));
+    if(isRecord(b)&&isRecord(b.gone))_syncBase.gone=b.gone;
+    if(isRecord(b)&&isRecord(b.seen)&&b.book===_syncBook)_syncBase.seen=b.seen;
+  }catch(_){}
+}
+function syncBase(){if(!_syncBase)openSyncBase();return _syncBase;}
+function keepSyncBase(book){
+  const b=syncBase();_syncBook=textMark(book);
+  try{localStorage.setItem(SYNC_BASE_KEY,JSON.stringify({book:_syncBook,seen:b.seen,gone:b.gone,rev:_stateRev}));}
+  catch(_){try{localStorage.removeItem(SYNC_BASE_KEY);}catch(__){}}
+}
+function textMark(t){let h=5381,k=52711;for(let i=0;i<t.length;i++){const c=t.charCodeAt(i);h=Math.imul(h,33)^c;k=Math.imul(k,31)+c|0;}return (h>>>0).toString(36)+(k>>>0).toString(36);}
+// A field's fingerprint. Absent, null, empty text and an empty list are one
+// thing: nothing there.
+function fieldMark(v){return v===undefined||v===null||v===''||(Array.isArray(v)&&!v.length)?'':textMark(JSON.stringify(_canonicalJson(v)));}
+function recordMarks(r){
+  const out={};
+  Object.keys(r).forEach(k=>{if(k==='id'||k==='section')return;const m=fieldMark(r[k]);if(m)out[k]=m;});
+  return out;
+}
+const FILE_LISTS=['comms','network','events','artifacts','calls','blockedHosts'];
+function listsMarks(o,lists){
+  const seen={};
+  (lists||FILE_LISTS).forEach(list=>{if(Array.isArray(o[list]))o[list].forEach(r=>{if(isRecord(r)&&r.id)seen[list+':'+r.id]=recordMarks(r);});});
+  return seen;
+}
+// v0.23.8 TWO TABS, ONE BOOK. The tabs of one browser keep one stored book, and
+// each save writes the whole of it. _bookText is the book as this tab last read
+// or wrote it. When the store holds another, another tab saved since: the two
+// are joined the way the file is, against _bookText, before this tab writes.
+// One side changed a part: that side's stands. The lists inside the book go
+// record by record; the profile, the slots and the like go field by field, and
+// where both changed one, this tab's later pick stands.
+let _bookText='';
+// An ID made from who or what a row is about, the same in every tab and page
+// that reads the row; a second row about the same takes the next number.
+function aboutId(r,held){
+  const key='id_'+textMark(JSON.stringify([r.title,r.name,r.company,r.label,r.target,r.email,r.url,r.website,r.start]));
+  let id=key;for(let n=2;held.has(id);n++)id=key+'_'+n;
+  return id;
+}
+const BOOK_LISTS=FILE_LISTS.concat(['insights','worldClocks','posts']);
+function bookAsRead(){try{_bookText=localStorage.getItem(STATE_KEY)||'';}catch(_){}} // this tab's book takes its place on purpose
+function joinStoredBook(){
+  let raw='';try{raw=localStorage.getItem(STATE_KEY)||'';}catch(_){return;}
+  if(!raw||raw===_bookText)return;
+  let theirs,was;
+  try{theirs=JSON.parse(raw);was=JSON.parse(_bookText||'{}');}catch(_){return;}
+  if(!isRecord(theirs)||!isRecord(was)||!Array.isArray(theirs.comms)||!Array.isArray(theirs.network))return;
+  _bookText=raw;
+  theirs=filledFile(theirs,state);was=filledFile(was,theirs); // a book from before may hold records of fewer fields
+  const before=openFormRecords(),asked=[],sameAs=(a,b)=>fieldMark(a)===fieldMark(b);
+  // A row with no ID is known by who or what it is about, for the length of the joining.
+  const named=(rows,on)=>{
+    const held=new Set();
+    rows.forEach(r=>{
+      if(!isRecord(r))return;
+      if(!on){if(/^~/.test(String(r.id)))delete r.id;return;}
+      if(!r.id){r.id='~'+aboutId(r,held);held.add(r.id.slice(1));}
+    });
+  };
+  BOOK_LISTS.forEach(list=>{
+    const mine=Array.isArray(state[list])?state[list]:[],other=Array.isArray(theirs[list])?theirs[list]:[],old=Array.isArray(was[list])?was[list]:[];
+    [mine,other,old].forEach(rows=>named(rows,true));
+    const o={};o[list]=old.filter(isRecord);
+    const seen=listsMarks(o,[list]),had={},gone={},own={};
+    old.forEach(r=>{if(isRecord(r))had[r.id]=true;});
+    mine.forEach(r=>{if(isRecord(r))own[r.id]=r;});
+    other.forEach(r=>{if(isRecord(r)&&had[r.id]&&!own[r.id])gone[list+':'+r.id]={at:''};});
+    const res=mergeRecordSlice(mine.filter(isRecord),other.filter(isRecord),null,had,{list:list,seen:seen,gone:gone,tell:tellMerge,ask:(f,k,a,b)=>asked.push([list,f.id,k,a,b])});
+    // A record the joining left as it was stays the very object the page holds.
+    state[list]=res.records.map(r=>own[r.id]&&!changedSince(r,recordMarks(own[r.id]))&&sameAs(r.updatedAt,own[r.id].updatedAt)&&sameAs(r.updated,own[r.id].updated)?own[r.id]:r);
+    named(state[list],false);
+  });
+  ['profile','models','crew','customCities'].forEach(part=>{
+    const m=state[part],t=theirs[part],w=isRecord(was[part])?was[part]:{};
+    if(!isRecord(m)||!isRecord(t))return;
+    Object.keys(Object.assign({},w,t)).forEach(k=>{if(JSON.stringify(m[k])===JSON.stringify(w[k])&&JSON.stringify(t[k])!==JSON.stringify(w[k])){if(t[k]===undefined)delete m[k];else m[k]=t[k];}});
+  });
+  ['groqKey','commsView'].forEach(k=>{if(state[k]===was[k]&&theirs[k]!==undefined)state[k]=theirs[k];});
+  joinThreads(theirs.councilHistory,was.councilHistory);
+  adoptSyncBase(raw);
+  asked.forEach(q=>{const r=state[q[0]].find(x=>x.id===q[1]);if(r)askField(q[0],r,q[2],q[3],q[4]);});
+  refreshOpenForms(before);
+  setTimeout(()=>{renderAll();renderMapPins();},0);
+}
+// The council threads. A turn on its way holds on to its own row, so this tab's
+// rows stay the objects they are and the other tab's are added beside them.
+function joinThreads(theirs,was){
+  const mine=isRecord(state.councilHistory)?state.councilHistory:(state.councilHistory={});
+  const t=isRecord(theirs)?theirs:{},w=isRecord(was)?was:{},row=x=>JSON.stringify([x&&x.timestamp,x&&x.prompt,x&&x.responses&&x.responses[0]&&x.responses[0].slot]);
+  Object.keys(Object.assign({},t,mine)).forEach(k=>{
+    const m=mine[k],o=t[k],old=w[k],moved=fieldMark(m)!==fieldMark(old);
+    if(!Array.isArray(o)){if(m&&old&&!moved)delete mine[k];return;}    // cleared in the other tab
+    if(!Array.isArray(m)){if(!old||fieldMark(o)!==fieldMark(old))mine[k]=o;return;} // new there, or cleared here
+    if(fieldMark(o)===fieldMark(old)||fieldMark(o)===fieldMark(m))return;
+    const have=m.map(row),had=(Array.isArray(old)?old:[]).map(row);
+    o.forEach(x=>{
+      const i=have.indexOf(row(x));
+      if(i<0){if(!had.includes(row(x)))m.push(x);}
+      else if(!moved)Object.assign(m[i],x);
+    });
+  });
+}
+// What the other tab knew of the state file: the later revision with its
+// fingerprints, and every deletion the file has not taken.
+function adoptSyncBase(raw){
+  try{
+    const b=JSON.parse(localStorage.getItem(SYNC_BASE_KEY));
+    if(!isRecord(b)||b.book!==textMark(raw))return;
+    if(isRecord(b.gone))Object.keys(b.gone).forEach(k=>{if(!syncBase().gone[k])syncBase().gone[k]=b.gone[k];});
+    if(isRecord(b.seen)&&typeof b.rev==='number'&&b.rev>_stateRev){syncBase().seen=b.seen;_stateRev=b.rev;const ids=loadSyncedIds();if(ids)_syncedIds=ids;}
+  }catch(_){}
+  Object.keys(syncBase().gone).forEach(k=>{const at=k.indexOf(':'),rows=state[k.slice(0,at)];if(Array.isArray(rows)&&rows.some(r=>r.id===k.slice(at+1)))delete syncBase().gone[k];});
+}
+// Whether a record differs from its fingerprints in anything but its stamp and
+// the rooms list the page derives.
+function changedSince(r,marks){
+  const now=recordMarks(r);
+  return Object.keys(Object.assign({},now,marks)).some(k=>k!=='updatedAt'&&k!=='updated'&&k!=='metAt'&&(now[k]||'')!==(marks[k]||''));
+}
+// Whether a person changed it since: its words differ and so does its stamp. What
+// the page itself fills in on a record that lacks it leaves the stamp alone.
+function editedSince(r,marks){
+  return changedSince(r,marks)&&(fieldMark(r.updatedAt)!==(marks.updatedAt||'')||fieldMark(r.updated)!==(marks.updated||''));
+}
+// Two lists of rows as one: every row of either once, in the order of their instants.
+function unionRows(theirs,mine){
+  const has={};theirs.forEach(x=>{has[JSON.stringify(_canonicalJson(x))]=true;});
+  const at=x=>Date.parse((x&&(x.timestamp||x.at))||'');
+  return theirs.concat(mine.filter(x=>!has[JSON.stringify(_canonicalJson(x))])).map((x,i)=>({x:x,i:i,t:at(x)}))
+    .sort((a,b)=>isNaN(a.t)||isNaN(b.t)||a.t===b.t?a.i-b.i:a.t-b.t).map(o=>o.x);
+}
+// Both sides moved a record's story: the rows joined, the newest one the state.
+// Returns the side the result leaves out, or null when neither says otherwise.
+function joinStory(list,mine,theirs,marks,out,later){
+  const st=MERGE_STORY[list],arr=v=>Array.isArray(v)?v:[],changed=(r,k)=>fieldMark(r[k])!==(marks[k]||'');
+  out[st.rows]=unionRows(arr(theirs[st.rows]),arr(mine[st.rows]));
+  const last=out[st.rows][out[st.rows].length-1];
+  // Both say the same: that. Else the newest row says it.
+  out[st.state]=fieldMark(mine[st.state])===fieldMark(theirs[st.state])?mine[st.state]:(last&&last[st.state])||(later?mine:theirs)[st.state];
+  if(st.date){
+    const lastIsMine=!!last&&!arr(theirs[st.rows]).some(x=>fieldMark(x)===fieldMark(last));
+    out[st.date]=(changed(mine,st.date)&&(lastIsMine||!changed(theirs,st.date))?mine:theirs)[st.date]||'';
+  }
+  if(list==='calls'){
+    out.attempts=unionRows(arr(theirs.attempts),arr(mine.attempts));
+    out.closedAt=out.status==='closed'?[mine.closedAt||'',theirs.closedAt||''].sort().pop():'';
+  }
+  const says=r=>(changed(r,st.state)&&r[st.state]!==out[st.state]&&(list!=='calls'||(r.status==='closed')!==(out.status==='closed')))||(st.date&&changed(r,st.date)&&fieldMark(r[st.date])!==fieldMark(out[st.date]));
+  return says(theirs)?theirs:says(mine)?mine:null;
+}
+function storyOf(list,r){const st=MERGE_STORY[list];return {state:r[st.state]||'',date:st.date?r[st.date]||'':''};}
+function mergeRecord(list,mine,theirs,marks,ask){
+  const out=Object.assign({},theirs),later=recordTouch(mine)>recordTouch(theirs);
+  const take=k=>{if(mine[k]===undefined)delete out[k];else out[k]=mine[k];};
+  delete out.section;
+  const st=MERGE_STORY[list],story=st?[st.state,st.rows,st.date].concat(st.also).filter(Boolean):[];
+  const moved=r=>story.some(k=>fieldMark(r[k])!==(marks[k]||''));
+  if(moved(mine)){
+    if(!moved(theirs))story.forEach(take);
+    else{const other=joinStory(list,mine,theirs,marks,out,later);if(other)ask(st.state,storyOf(list,out),storyOf(list,other));}
+  }
+  Object.keys(Object.assign({},mine,theirs)).forEach(k=>{
+    if(k==='id'||k==='section'||story.includes(k))return;
+    const a=fieldMark(mine[k]),b=fieldMark(theirs[k]),was=marks[k]||'';
+    if(a===b||a===was)return;
+    if(b===was){take(k);return;}
+    if(MERGE_ROWS.includes(k)&&Array.isArray(mine[k])&&Array.isArray(theirs[k])){out[k]=unionRows(theirs[k],mine[k]);return;}
+    if(k==='updatedAt'||k==='updated'){if(later)take(k);return;}
+    take(k);ask(k,mine[k],theirs[k]);
+  });
+  return out;
+}
+// The lines a merge puts to the person, newest last, kept in the browser until
+// answered. A question holds both texts; a notice only says what happened.
+function mergeAsks(){try{const a=JSON.parse(localStorage.getItem(MERGE_ASKS_KEY));return Array.isArray(a)?a.filter(isRecord):[];}catch(_){return [];}}
+function setMergeAsks(list){try{localStorage.setItem(MERGE_ASKS_KEY,JSON.stringify(list));}catch(e){console.warn('merge lines not kept',e);}renderMergeAsks();}
+function mergeName(list,r){
+  const what={comms:'Card',network:'Person',events:'Room',artifacts:'Artifact',calls:'Call',blockedHosts:'Blocked host',insights:'Insight',worldClocks:'Clock',posts:'Post'}[list];
+  return what+' "'+String(r.title||r.name||r.company||r.label||'(untitled)')+'"';
+}
+function askField(list,rec,field,mine,theirs){
+  const same=x=>x.list===list&&x.id===rec.id&&x.field===field;
+  setMergeAsks(mergeAsks().filter(x=>!same(x)).concat([{key:uid(),list:list,id:rec.id,field:field,name:mergeName(list,rec),mine:mine===undefined?'':mine,theirs:theirs===undefined?'':theirs}]));
+}
+function tellMerge(text){setMergeAsks(mergeAsks().concat([{key:uid(),text:text}]));}
+function mergeText(field,v,list){
+  if(isRecord(v)&&'state' in v)return (list==='comms'?statusDisplay(v.state):list==='calls'?CALL_STAGE_LABELS[v.state]||'':String(v.state).toUpperCase())+(v.date?' · '+v.date:'');
+  const by=(l,k)=>{const r=(state[l]||[]).find(x=>x.id===v);return r?r[k]:v;};
+  const t=field==='contactId'?by('network','name'):field==='openedCardId'?by('comms','title'):v;
+  return t===''||t===null||t===undefined?'(empty)':typeof t==='string'?t:JSON.stringify(t);
+}
+function renderMergeAsks(){
+  const box=g('merge-asks');if(!box)return;
+  box.innerHTML=mergeAsks().map(x=>x.text
+    ?`<div class="merge-ask"><div>${esc(x.text)}</div><button class="btn muted sm" data-act="ask-seen" data-key="${esc(x.key)}">OK</button></div>`
+    :`<div class="merge-ask"><div>${esc(x.name)}: ${esc(x.list==='calls'&&x.field==='status'?'STAGE':String(x.field).toUpperCase())} was changed here and elsewhere. Which one stays?<div>In place now:</div><div class="merge-text">${esc(mergeText(x.field,x.mine,x.list))}</div><div>The other:</div><div class="merge-text">${esc(mergeText(x.field,x.theirs,x.list))}</div></div><button class="btn muted sm" data-act="ask-mine" data-key="${esc(x.key)}">KEEP THIS</button><button class="btn muted sm" data-act="ask-other" data-key="${esc(x.key)}">USE THE OTHER</button></div>`).join('');
+}
+// The other story put in place: a new act, by the one road each record has.
+function tellStory(list,rec,to){
+  if(list==='comms'){rec.sentDate=to.date;setCommStatus(rec,to.state);}
+  if(list==='network')setPersonTier(rec,to.state);
+  if(list==='events')setEventStatus(rec,to.state);
+  if(list==='artifacts'){setArtifactStatus(rec,to.state);if(to.date)rec.delivered=to.date;}
+  if(list==='calls'){if(to.state==='closed')closeCall(rec);else reopenCall(rec);}
+}
+function answerMergeAsk(act,key){
+  const x=mergeAsks().find(a=>a.key===key);if(!x)return;
+  if(act==='ask-other'){
+    flushAutosaveNow();
+    const rec=(state[x.list]||[]).find(r=>r.id===x.id);
+    if(rec){
+      const before=openFormRecords();
+      if(isRecord(x.theirs)&&'state' in x.theirs)tellStory(x.list,rec,x.theirs);
+      else rec[x.field]=x.theirs;
+      rec[x.list==='artifacts'?'updated':'updatedAt']=new Date().toISOString();
+      refreshOpenForms(before);saveState();renderAll();renderMapPins();
+    }
+  }
+  setMergeAsks(mergeAsks().filter(a=>a.key!==key));
+}
+// A deletion's mark: kept with its instant until the file no longer has the record.
+function markGone(list,id){syncBase().gone[list+':'+id]={at:new Date().toISOString()};}
+// THE OPEN FORM FOLLOWS THE MERGE. The card and the person forms write into
+// their record as one types, so a merged record goes back into the fields that
+// changed; the letters under the cursor are already in the record (the merge
+// flushes them first).
+const MERGE_FORMS={
+  comm:{modal:'modal-comm',find:()=>editingCommId&&state.comms.find(x=>x.id===editingCommId),
+    show:k=>({'k-title':k.title||'','k-person':k.person||'','k-company':k.company||'','k-direction':k.direction||'outbound','k-channel':k.channel||'email','k-target':k.target||'','k-city':k.city||'','k-hook':k.hook||'','k-sources':sourceLinesText(k.sources),'k-subject':k.subject||'','k-body':expandAppLink(k.body||''),'k-status':k.status||'draft','k-sentdate':k.sentDate||''})},
+  contact:{modal:'modal-contact',find:()=>editingContactId&&state.network.find(x=>x.id===editingContactId),
+    show:c=>({'c-name':c.name||'','c-company':c.company||'','c-website':c.website||'','c-email':c.email||'','c-channel':c.channel||'','c-city':c.city||'','c-tz':c.tz||'','c-notes':c.notes||'','c-tier':personTier(c)})},
+  insight:{modal:'modal-insight',find:()=>editingInsightId&&state.insights.find(x=>x.id===editingInsightId),
+    show:i=>({'i-title':i.title||'','i-note':i.note||'','i-tags':Array.isArray(i.tags)?i.tags.join(', '):''})},
+  profile:{modal:'modal-profile',find:()=>g('modal-profile').classList.contains('show')&&state.profile,
+    show:p=>({'prof-name':p.name||'','prof-company':p.company||'','prof-website':p.website||'','prof-city':p.homeCity||'Chicago','prof-tz':p.homeTz||'America/Chicago','prof-offering':p.offering||'','prof-needing':p.needing||''})}
+};
+function openFormRecords(){
+  const out={};
+  Object.keys(MERGE_FORMS).forEach(f=>{const r=MERGE_FORMS[f].find();if(r)out[f]=JSON.parse(JSON.stringify(r));});
+  return out;
+}
+function refreshOpenForms(before){
+  Object.keys(before).forEach(f=>{
+    const form=MERGE_FORMS[f],rec=form.find();if(!rec)return;
+    const was=form.show(before[f]),now=form.show(rec);
+    Object.keys(now).forEach(id=>{
+      if(was[id]===now[id]||!g(id))return;
+      g(id).value=now[id];
+      if(fsKind==='comm-edit'&&fsEditTargetId===id&&g('fs-edit-textarea'))g('fs-edit-textarea').value=now[id];
+      refreshTextLinks(id);
+    });
+    // What the form opened on moves with the merge, so a close with nothing typed stays silent.
+    const snap=_restoreSnapshots[form.modal];
+    if(snap&&snap.clone)Object.keys(Object.assign({},before[f],rec)).forEach(k=>{if(fieldMark(before[f][k])!==fieldMark(rec[k]))snap.clone[k]=rec[k];});
+    _lastAutosaveSnapshot=autosaveSnapshot(f);
+  });
+}
+// The room, call and artifact forms write on SAVE. What the form opened on is
+// kept; at the save, a field that changed elsewhere since and was not touched
+// in the form is left alone, and one changed on both sides is asked about.
+let _openedForm=null;
+function openedOn(modal,rec){
+  const vals={};g(modal).querySelectorAll('input,select,textarea').forEach(el=>{vals[el.id]=el.type==='checkbox'?el.checked:el.value;});
+  _openedForm={rec:rec?JSON.parse(JSON.stringify(rec)):null,vals:vals};
+}
+function formTouched(id){const el=g(id);return !_openedForm||(el.type==='checkbox'?el.checked:el.value)!==_openedForm.vals[id];}
+function movedElsewhere(rec,key){return !!(_openedForm&&_openedForm.rec&&_openedForm.rec.id===rec.id)&&fieldMark(rec[key])!==fieldMark(_openedForm.rec[key]);}
+function keepElsewhere(list,rec,data,fields){
+  Object.keys(fields).forEach(k=>{
+    if(!(k in data)||!movedElsewhere(rec,k))return;
+    if(!formTouched(fields[k])){delete data[k];return;}
+    if(fieldMark(rec[k])===fieldMark(data[k]))return;
+    if(Array.isArray(data[k])&&Array.isArray(rec[k])){
+      const had=(_openedForm.rec[k]||[]).map(x=>JSON.stringify(_canonicalJson(x)));
+      data[k]=unionRows(data[k],rec[k].filter(x=>!had.includes(JSON.stringify(_canonicalJson(x)))));return;
+    }
+    askField(list,rec,k,data[k],rec[k]);
+  });
+}
+function mergeRecordSlice(local,incoming,editingId,synced,base){
   // v0.7.0 THE NEWER RECORD WINS, per record, never the whole file.
   // Returns an object: records, the merged slice in the file's order with
   // tab-only records appended; localWon, true when any record
@@ -8884,12 +9619,25 @@ function mergeRecordSlice(local,incoming,editingId,synced){
   var out=incoming.map(function(f){
     incomingIds[f.id]=true;
     var mine=localById[f.id];
+    // v0.23.6: with the file's last fingerprints the two copies merge field by field.
+    var marks=base&&base.seen[base.list+':'+f.id];
+    var gone=base&&!mine&&base.gone[base.list+':'+f.id];
+    if(gone){
+      if(!(marks?changedSince(f,marks):recordTouch(f)>Date.parse(gone.at))){localWon=true;return null;}
+      delete base.gone[base.list+':'+f.id];
+      base.tell(mergeName(base.list,f)+' came back: you deleted it here, and it was changed elsewhere.');
+    }
+    if(mine&&marks){
+      var merged=mergeRecord(base.list,mine,f,marks,function(k,a,b){base.ask(f,k,a,b);});
+      if(changedSince(merged,recordMarks(f)))localWon=true;
+      return merged;
+    }
     if(editingId&&f.id===editingId&&mine)return mine;
     if(mine&&recordTouch(mine)>recordTouch(f)){localWon=true;return mine;}
     var rec=Object.assign({},f);
     delete rec.section; // computed on export, never stored (import contract)
     return rec;
-  });
+  }).filter(Boolean);
   // v0.10.0 THE DROP RULE: a record the file does not carry is dropped when
   // its id is on the sync ledger (the file had it and let it go), unless it
   // is the one open under edit; a record this tab created since its last
@@ -8897,36 +9645,102 @@ function mergeRecordSlice(local,incoming,editingId,synced){
   var dropped=[];
   local.forEach(function(r){
     if(incomingIds[r.id])return;
-    if(synced&&synced[r.id]&&!(editingId&&r.id===editingId)){dropped.push(r.id);return;}
+    var was=base&&base.seen[base.list+':'+r.id];
+    if(synced&&synced[r.id]&&!(editingId&&r.id===editingId)){
+      if(!was||!editedSince(r,was)){dropped.push(r.id);return;}
+      base.tell(mergeName(base.list,r)+' stays: it was deleted elsewhere, and you changed it here.');
+    }
     localWon=true;out.push(r);
   });
   return {records:out,localWon:localWon,dropped:dropped};
 }
+// The file as the page keeps it. Another program may write a record with fewer
+// fields than the page does, or a source row of three; the page fills them out
+// as it reads. Filled on a copy first, a merge compares like with like, and what
+// the page fills in is never taken for a change made here. An instant the page
+// has to make up is the one it made up the first time.
+// from: the records whose made-up instants are used again (this page's own, unless
+// told otherwise). seen: what the file last had; without it only a first row is.
+function filledFile(file,from,seen){
+  if(!from){from=state;seen=syncBase().seen;}
+  const out=Object.assign({},file),fill={
+    comms:c=>{if(!Array.isArray(c.history))c.history=[];if(!Array.isArray(c.statusHistory)||!c.statusHistory.length)c.statusHistory=[{status:c.status||'draft',timestamp:c.createdAt||new Date().toISOString()}];normalizeComm(c);},
+    network:normalizePerson,events:normalizeEvent,artifacts:normalizeArtifact,calls:normalizeCall
+  };
+  Object.keys(fill).forEach(list=>{
+    if(!Array.isArray(file[list]))return;
+    const held={},st=MERGE_STORY[list],born=list==='artifacts'?'created':list==='events'||list==='calls'?'createdAt':'';
+    (Array.isArray(from[list])?from[list]:[]).forEach(r=>{if(r&&r.id)held[r.id]=r;});
+    out[list]=file[list].map(raw=>{
+      if(!isRecord(raw))return raw;
+      const r=JSON.parse(JSON.stringify(raw)),h=held[r.id],bare=!Array.isArray(r[st.rows])||!r[st.rows].length,unborn=born&&!r[born];
+      fill[list](r);
+      // A call that says skipped or called and carries no time for it: normalizeCall takes the instant of
+      // the read, which would be another one each time. Its last row's own time closes it when it has one.
+      const untimed=list==='calls'&&!Array.isArray(raw.attempts)&&!raw.updatedAt&&!raw.createdAt;
+      const shut=untimed&&raw.closedAt==null&&!!r.closedAt&&!(!bare&&raw[st.rows].some(e=>e&&e.status==='skipped'&&e.timestamp));
+      const timed=shut&&!bare?raw[st.rows].filter(e=>e&&!isNaN(Date.parse(e.timestamp))).pop():null;
+      if(timed)r.closedAt=timed.timestamp;
+      if(!h)return r;
+      const was=(seen&&seen[list+':'+r.id])||{};
+      if(unborn&&h[born])r[born]=h[born];
+      if(untimed&&r.status!==raw.status&&!bare&&r[st.rows].length>raw[st.rows].length){ // the called row, made up at the first read
+        const row=(h[st.rows]||[]).find(e=>e&&e.status==='called');if(row)r[st.rows][r[st.rows].length-1]=Object.assign({},row);
+      }
+      if(bare&&Array.isArray(h[st.rows])&&h[st.rows].length){
+        // No history in the file: the rows held here as of the last read, and one more when the file moved on since.
+        let rows=seen?h[st.rows]:h[st.rows].slice(0,1);
+        for(let n=rows.length;n>0;n--)if(fieldMark(rows.slice(0,n))===was[st.rows]){rows=rows.slice(0,n);break;}
+        const row={timestamp:r.updatedAt||r.updated||new Date().toISOString()};row[st.state]=r[st.state];
+        const last=rows[rows.length-1],word=String(raw[st.state]).toLowerCase(); // a call may say its state in an older word: called, skipped
+        const same=!!last&&(last[st.state]===r[st.state]||last[st.state]===word||(shut&&last[st.state]==='closed'));
+        // Closed at an earlier read already: the instant held here stands, and so does a reopening here.
+        if(shut&&(h.closedAt||same)){r.closedAt=h.closedAt||'';r.status=callStage(r);}
+        r[st.rows]=same?rows.slice():rows.concat([row]);
+      }
+      return r;
+    });
+  });
+  return out;
+}
 function mergeServerState(file){
   if(!file||!Array.isArray(file.comms)||!Array.isArray(file.network))return;
   if(!state)return;
+  if(_autosaveTimer&&_autosaveSurface)flushAutosaveNow(); // v0.23.6: the letters just typed are part of this page's copy
   _isMergingServerState=true;
   var owed=false;
   try{
-    var dropped=[];
+    // v0.23.8: a row another program wrote with no ID, or a number for one, gets
+    // one here, the same in every page that reads it, and the sync writes it back.
+    var asRead=JSON.stringify(FILE_LISTS.map(function(l){return file[l];}));
+    file=mendBackup(file,null,aboutId);
+    FILE_LISTS.forEach(function(l){if(Array.isArray(file[l]))file[l]=file[l].filter(isRecord);});
+    if(JSON.stringify(FILE_LISTS.map(function(l){return file[l];}))!==asRead)owed=true;
+    file.comms.forEach(function(c){if(c&&!Array.isArray(c.sources))owed=true;}); // v0.16.0: a file copy with no sources field gets them here and the sync below writes them back
+    file=filledFile(file);
+    if(backfillSentDates(file.comms,state.profile&&state.profile.homeTz))owed=true;
+    var dropped=[],asked=[],before=openFormRecords(),marksNow=listsMarks(file);
+    var on=function(list){return {list:list,seen:syncBase().seen,gone:syncBase().gone,tell:tellMerge,ask:function(f,k,a,b){asked.push([list,f.id,k,a,b]);}};};
+    // v0.23.6: a list the file does not carry says nothing about the records in
+    // it: the page keeps its own, and the sync it owes sends them back.
+    var sent=function(list,held){if(Array.isArray(file[list]))return file[list];if(held.length)owed=true;return held.slice();};
     var take=function(res){if(res.localWon)owed=true;dropped=dropped.concat(res.dropped||[]);return res.records;};
-    state.comms=take(mergeRecordSlice(state.comms,file.comms,editingCommId,_syncedIds));
-    state.network=take(mergeRecordSlice(state.network,file.network,editingContactId,_syncedIds));
+    state.comms=take(mergeRecordSlice(state.comms,file.comms,editingCommId,_syncedIds,on('comms')));
+    state.network=take(mergeRecordSlice(state.network,file.network,editingContactId,_syncedIds,on('network')));
     state.network.forEach(function(c){normalizePerson(c);});
-    state.events=take(mergeRecordSlice(eventsList(),Array.isArray(file.events)?file.events:[],editingEventId,_syncedIds));
+    state.events=take(mergeRecordSlice(eventsList(),sent('events',eventsList()),editingEventId,_syncedIds,on('events')));
     state.events.forEach(function(e){normalizeEvent(e);});
-    state.artifacts=take(mergeRecordSlice(artifactsList(),Array.isArray(file.artifacts)?file.artifacts:[],editingArtifactId,_syncedIds));
+    state.artifacts=take(mergeRecordSlice(artifactsList(),sent('artifacts',artifactsList()),editingArtifactId,_syncedIds,on('artifacts')));
     state.artifacts.forEach(function(a){normalizeArtifact(a);});
-    state.calls=take(mergeRecordSlice(callsList(),Array.isArray(file.calls)?file.calls:[],editingCallId,_syncedIds));
+    state.calls=take(mergeRecordSlice(callsList(),sent('calls',callsList()),editingCallId,_syncedIds,on('calls')));
     state.calls.forEach(function(c){normalizeCall(c);});
     // v0.21.0: the block list merges per row like every record; a row the
     // file let go (the founder's hand in another tab) leaves by the drop rule.
-    state.blockedHosts=take(mergeRecordSlice(blockedHostsList(),Array.isArray(file.blockedHosts)?file.blockedHosts:[],null,_syncedIds));
+    state.blockedHosts=take(mergeRecordSlice(blockedHostsList(),sent('blockedHosts',blockedHostsList()),null,_syncedIds,on('blockedHosts')));
     if(syncMetLinks(new Date().toISOString()))owed=true; // v0.11.0: metAt follows the merged events; a change owes the file a sync
     state.comms.forEach(function(c){
       if(!Array.isArray(c.history))c.history=[];
       if(!Array.isArray(c.statusHistory))c.statusHistory=[{status:c.status||'draft',timestamp:c.createdAt||new Date().toISOString()}];
-      if(!Array.isArray(c.sources))owed=true; // v0.16.0: a file copy with no sources field gets them here and the sync below writes them back
       normalizeComm(c); // v0.16.0: the file's copy reads its sources too, so the merge never drops them
     });
     // v0.23.2 (#59): the file's copy of an old sent card carries no sent date, and a tie goes to the
@@ -8937,6 +9751,11 @@ function mergeServerState(file){
     // v0.10.0: the ledger is the file's ids as of this merge.
     var fileIds={};[file.comms,file.network,Array.isArray(file.events)?file.events:[],Array.isArray(file.artifacts)?file.artifacts:[],Array.isArray(file.calls)?file.calls:[],Array.isArray(file.blockedHosts)?file.blockedHosts:[]].forEach(function(list){list.forEach(function(r){if(r&&r.id)fileIds[r.id]=true;});});
     saveSyncedIds(fileIds);
+    // v0.23.6: the fingerprints are the file's as of this merge; a deletion the file no longer shows is taken.
+    syncBase().seen=marksNow;
+    Object.keys(syncBase().gone).forEach(function(k){if(!marksNow[k]&&Array.isArray(file[k.split(':')[0]]))delete syncBase().gone[k];});
+    asked.forEach(function(q){var r=(state[q[0]]||[]).find(function(x){return x.id===q[1];});if(r)askField(q[0],r,q[2],q[3],q[4]);});
+    refreshOpenForms(before);
     saveState(); // the ONE canonical writer persists the merge locally; the
                  // _isMergingServerState guard keeps it from echoing a POST
     renderComms();renderNetwork();renderVault();renderOverview();renderMapPins();renderBlockedHosts();
@@ -8956,20 +9775,26 @@ function initStateSync(){
   if(typeof fetch!=='function')return;
   // v0.10.0: the ledger loads before the first merge; a tab with none (from
   // before this version) is taken as synced and seeds from what it holds.
+  // v0.23.7: a ledger from before says this browser has used the file.
+  if(_syncedIds===null&&loadSyncedIds()!==null&&/^https?:$/.test(location.protocol))_usedFile=true;
   if(_syncedIds===null){_syncedIds=loadSyncedIds();if(_syncedIds===null)saveSyncedIds(allStateIds());}
+  var asked=_stateRev;
   fetch(STATE_ENDPOINT_PATH,{cache:'no-store'})
     .then(function(res){
-      if(res&&res.ok){_stateEndpointAlive=true;return res.json().then(function(f){mergeServerState(f);scheduleAutoExport();});} // v0.10.0: the boot export re-arms after the first merge, so the file carries post-merge truth
+      if(res&&res.ok)return res.json().then(function(f){if(overtaken(f,asked))return refetchServerState(1).then(scheduleAutoExport);mergeServerState(f);scheduleAutoExport();fileAnswered(!_stateSyncTimer);}); // v0.10.0: the boot export re-arms after the first merge, so the file carries post-merge truth
       if(res&&res.status===404){
-        // Server alive, no file yet: this tab's truth bootstraps rev 1.
-        _stateEndpointAlive=true;_stateRev=0;syncStateToServer(false);
-        return;
+        // Server alive, no file yet: this tab's truth bootstraps rev 1. A plain
+        // file server's 404 carries no rev, and no state file is served there.
+        return res.json().then(function(j){return !!j&&typeof j.rev==='number';},function(){return false;}).then(function(ours){
+          if(!ours){_stateEndpointAlive=false;return;}
+          _stateRev=0;fileAnswered(false);return syncStateToServer(false);
+        });
       }
-      _stateEndpointAlive=false;
+      return fileMissed(res);
     })
-    .catch(function(){_stateEndpointAlive=false;})
+    .catch(function(){return fileMissed(null);})
     .then(function(){
-      if(_stateEndpointAlive!==true)return; // serverless: localStorage-only, unchanged
+      if(_stateEndpointAlive!==true||_heartbeatTimer)return; // no answer yet, or already beating
       sendHeartbeat();
       _heartbeatTimer=setInterval(sendHeartbeat,HEARTBEAT_INTERVAL_MS);
       document.addEventListener('visibilitychange',function(){
@@ -9203,25 +10028,158 @@ function snapshotLoad(file){
   reader.readAsText(file);
 }
 
+// v0.23.4 THE IMPORT CHECK. IMPORT JSON reads the whole file before it asks.
+// Whatever this app exports and can open, it imports. mendBackup puts right
+// what the page can live with: a row an agent wrote with no ID, or a number for
+// one, gets an ID its button can find, and every link to it follows; a number
+// where the page reads text becomes text. backupProblem then refuses what the
+// page cannot open: a file with no cards or people, a list that is not one, an empty
+// row, a field it cannot read. Per list below:
+//   id     each record needs one of its own
+//   text   a number becomes text; any other form is refused
+//   loose  any form becomes text
+//   rows   lists inside a record that may not hold an empty row
+//   lists  lists inside a record that lose their empty rows
+//   whole  a row that is a word or a number is refused
+// A list an older version did not have may be absent; loadState's migrations
+// fill what an older record lacks.
+const BACKUP_LISTS={
+  comms:{id:true,whole:true,text:['status','channel','target','city','updatedAt'],loose:['title','body','sentDate','createdAt'],rows:['statusHistory'],lists:['history']},
+  network:{id:true,text:['email'],loose:['name','city','addedAt'],rows:[],lists:['metAt']},
+  events:{id:true,text:[],loose:[],rows:[],lists:['statusHistory']},
+  artifacts:{id:true,text:[],loose:['created','updated'],rows:[],lists:['statusHistory']},
+  calls:{id:true,whole:true,text:['updatedAt'],loose:['createdAt'],rows:[],lists:['statusHistory']},
+  insights:{id:true,text:[],loose:[],rows:[],lists:[]},
+  worldClocks:{id:true,whole:true,text:['label'],loose:[],rows:[],lists:[]},
+  blockedHosts:{id:true,text:[],loose:['name','organizerId'],rows:[],lists:[]},
+  posts:{text:[],loose:[],rows:[],lists:[]}
+};
+const BACKUP_DATES=['createdAt','updatedAt','addedAt','created','updated','sentDate'];
+const isRecord=v=>!!v&&typeof v==='object'&&!Array.isArray(v);
+const isTextOrNone=v=>v===undefined||v===null||typeof v==='string';
+// A date written as milliseconds reads as its instant, a send date as its day at
+// home (the date box takes only a day), any other value as itself.
+function backupText(key,v){
+  const at=BACKUP_DATES.includes(key)&&typeof v==='number'&&v>=1e11?new Date(v):null;
+  return at&&!isNaN(at.getTime())?(key==='sentDate'?homeDate(at):at.toISOString()):String(v);
+}
+// book: the records the file is added to, when it is added and not put in their
+// place (IMPORT STATE); no number becomes an ID the book already holds.
+// newId: how a row gets a new ID, when every reader must give it the same one.
+function mendBackup(b,book,newId){
+  if(!isRecord(b))return b;
+  const moved={}; // per list: the ID a record came with, as JSON so 7 and "7" stay two, and the ID it has now
+  for(const list of Object.keys(BACKUP_LISTS)){
+    moved[list]=new Map();
+    if(!Array.isArray(b[list]))continue;
+    const want=BACKUP_LISTS[list];
+    const held=new Set(b[list].concat((book&&book[list])||[]).filter(r=>r&&typeof r.id==='string').map(r=>r.id));
+    b[list]=b[list].map(row=>{
+      if(row===null||(want.whole&&typeof row!=='object'))return row;
+      const r=Object.assign({},row);
+      if(want.id&&!(typeof r.id==='string'&&r.id)){
+        const was=JSON.stringify(r.id);
+        const now=typeof r.id==='number'&&!held.has(String(r.id))?String(r.id):newId?newId(r,held):uid();
+        held.add(now);
+        if(was!==undefined&&!moved[list].has(was))moved[list].set(was,now);
+        r.id=now;
+      }
+      want.text.forEach(k=>{if(typeof r[k]==='number')r[k]=backupText(k,r[k]);});
+      want.loose.forEach(k=>{if(!isTextOrNone(r[k]))r[k]=backupText(k,r[k]);});
+      want.lists.forEach(k=>{if(Array.isArray(r[k]))r[k]=r[k].filter(x=>x!==null);else if(r[k])delete r[k];});
+      return r;
+    });
+  }
+  // The links: a room's MET people, a person's rooms, a call's person, an
+  // artifact's card, and the council thread kept under a card or a person.
+  const now=(list,id)=>moved[list].get(JSON.stringify(id))||id;
+  const each=(list,fn)=>{if(Array.isArray(b[list]))b[list].filter(isRecord).forEach(fn);};
+  each('events',e=>{if(Array.isArray(e.met))e.met=e.met.map(id=>now('network',id));});
+  each('network',c=>{if(Array.isArray(c.metAt))c.metAt=c.metAt.map(m=>isRecord(m)?Object.assign({},m,{eventId:now('events',m.eventId)}):m);});
+  each('calls',c=>{if(c.contactId)c.contactId=now('network',c.contactId);});
+  each('artifacts',a=>{if(a.openedCardId)a.openedCardId=now('comms',a.openedCardId);});
+  // The parts beside the lists: one the page can do without is left out, and
+  // the page's own first value stands.
+  ['models','customCities','councilHistory'].forEach(k=>{if(!isRecord(b[k]))delete b[k];});
+  if(b.crew===null||Array.isArray(b.crew))delete b.crew;
+  if(!Array.isArray(b.posts))delete b.posts;
+  if(b.profile&&!isRecord(b.profile))delete b.profile;
+  if(b.profile)['homeCity','homeTz'].forEach(k=>{if(typeof b.profile[k]==='number')b.profile[k]=String(b.profile[k]);});
+  if(typeof b.groqKey==='number')b.groqKey=String(b.groqKey);
+  if(b.customCities)Object.keys(b.customCities).forEach(k=>{const c=b.customCities[k];if(!isRecord(c)||typeof c.name!=='string'||!Number.isFinite(c.lat)||!Number.isFinite(c.lon))delete b.customCities[k];});
+  if(b.councilHistory){
+    const threads=b.councilHistory;
+    Object.keys(threads).forEach(k=>{
+      if(!Array.isArray(threads[k])){delete threads[k];return;}
+      threads[k]=threads[k].filter(isRecord);
+      threads[k].forEach(x=>{x.responses=Array.isArray(x.responses)?x.responses.filter(isRecord):[];});
+    });
+    [['comms','comm:'],['network','contact:']].forEach(([list,kind])=>{
+      const to=moved[list].get('""');
+      if(to&&threads[kind]){threads[kind+to]=threads[kind];delete threads[kind];}
+    });
+  }
+  return b;
+}
+// Whether the page can open a mended record.
+function recordOpens(list,r){
+  const want=BACKUP_LISTS[list];
+  return isRecord(r)&&want.text.every(k=>isTextOrNone(r[k]))&&!want.rows.some(k=>Array.isArray(r[k])&&r[k].includes(null))&&(list!=='worldClocks'||typeof r.label==='string');
+}
+// The first list or row of a mended file the page cannot open, in words, or ''.
+function recordsProblem(b,lists){
+  for(const list of lists){
+    if(b[list]===undefined)continue;
+    if(!Array.isArray(b[list]))return list.toUpperCase()+' IS NOT A LIST';
+    const at=b[list].findIndex(r=>!recordOpens(list,r));
+    if(at>=0)return list.toUpperCase()+' ROW '+(at+1)+' IS NOT A RECORD THIS APP CAN OPEN';
+  }
+  return '';
+}
+// v0.23.5: IMPORT STATE adds the records of six lists and reads nothing else in
+// the file. A card or a person it cannot open refuses the file; a room, an
+// artifact or a call that does is emptied, so its importer counts it as refused
+// and adds the rest.
+function stateFileProblem(b){
+  const single=['events','artifacts','calls'];
+  single.forEach(list=>{if(Array.isArray(b[list]))b[list]=b[list].map(r=>recordOpens(list,r)?r:null);});
+  const bad=single.concat('blockedHosts').find(list=>b[list]!==undefined&&!Array.isArray(b[list]));
+  return recordsProblem(b,['comms','network'])||(bad?bad.toUpperCase()+' IS NOT A LIST':'');
+}
+// Why a mended file cannot be imported, as the person reads it, or '' when it can.
+function backupProblem(b){
+  if(!isRecord(b)||!Array.isArray(b.comms)||!Array.isArray(b.network))return 'THIS FILE IS NOT AN INFRABOT BACKUP';
+  const records=recordsProblem(b,Object.keys(BACKUP_LISTS));
+  if(records)return records;
+  if(b.profile!==undefined&&!(isRecord(b.profile)&&isTextOrNone(b.profile.homeCity)))return 'PROFILE CANNOT BE READ';
+  if(b.crew!==undefined&&!isRecord(b.crew))return 'CREW CANNOT BE READ';
+  return isTextOrNone(b.groqKey)?'':'GROQKEY CANNOT BE READ';
+}
+function backupTally(b){
+  const n=(list,one,many)=>{const c=(b[list]||[]).length;return c+' '+(c===1?one:many);};
+  return n('comms','card','cards')+', '+n('network','person','people')+', '+n('calls','call','calls');
+}
 function importJson(file){
   const reader=new FileReader();
   reader.onload=e=>{
-    try{
-      const parsed=JSON.parse(e.target.result);
-      if(!confirm('Replace ALL current data with imported file?'))return;
-      const priorKey=state.groqKey;
-      const priorBlocks=blockedHostsList().slice(); // v0.21.0: a block survives a full replace
-      state=Object.assign(freshState(),parsed);
-      // v0.4.7: exports no longer carry groqKey, so a full replace must not
-      // silently log the user out of the council. An imported key wins when a
-      // pre-v0.4.7 backup carries one; else the pre-import session key survives.
-      state.groqKey=parsed.groqKey||priorKey;
-      // v0.21.0 THE BLOCK LIST survives a full replace: the file's rows and the
-      // rows this book held before, as one list; a blocked host's open rooms
-      // the file brings in are skipped, and none renders.
-      state.blockedHosts=unionBlockedHosts(priorBlocks,parsed.blockedHosts);applyBlockToEvents();
-      saveState();renderAll();toast('IMPORTED','green');
-    }catch(err){toast('INVALID JSON','err');}
+    let parsed;
+    try{parsed=JSON.parse(e.target.result);}catch(err){toast('INVALID JSON','err');return;}
+    parsed=mendBackup(parsed);
+    const problem=backupProblem(parsed);
+    if(problem){toast('NOT IMPORTED · '+problem,'err');return;}
+    if(!confirm('Replace ALL current data with imported file?\n\nNow: '+backupTally(state)+'\nIn the file: '+backupTally(parsed)))return;
+    const priorKey=state.groqKey;
+    const priorBlocks=blockedHostsList().slice(); // v0.21.0: a block survives a full replace
+    state=Object.assign(freshState(),parsed);
+    // v0.4.7: exports no longer carry groqKey, so a full replace must not
+    // silently log the user out of the council. An imported key wins when a
+    // pre-v0.4.7 backup carries one; else the pre-import session key survives.
+    state.groqKey=parsed.groqKey||priorKey;
+    // v0.21.0 THE BLOCK LIST survives a full replace: the file's rows and the
+    // rows this book held before, as one list; a blocked host's open rooms
+    // the file brings in are skipped, and none renders.
+    state.blockedHosts=unionBlockedHosts(priorBlocks,parsed.blockedHosts);applyBlockToEvents();
+    bookAsRead();saveState();renderAll();toast('IMPORTED','green');
   };
   reader.readAsText(file);
 }
@@ -9372,7 +10330,7 @@ function additiveImportComms(parseResult){
     existing[k]=true;
     var nowISO=new Date().toISOString();
     var rec=Object.assign(
-      {id:uid(),createdAt:nowISO,history:[],statusHistory:[{status:card.status,timestamp:nowISO}]},
+      {id:uid(),createdAt:nowISO,history:[],historyWhole:true,statusHistory:[{status:card.status,timestamp:nowISO}]},
       {title:card.title,direction:card.direction,channel:card.channel,target:card.target,city:card.city,trail:card.trail||'',hook:card.hook||'',sources:normalizeSources(card.sources),subject:card.subject,body:card.body,status:card.status,sentDate:card.sentDate},
       // v0.2.1 (Option A): mirror fields for the log-send prepare step. Additive;
       // empty when the dossier didn't carry them. Hand-logged cards omit them entirely.
@@ -9442,13 +10400,14 @@ function fetchDossierOnLoad(){
 function wipeAll(){
   if(!confirm('WIPE ALL DATA?'))return;
   if(!confirm('Final confirmation. Wipe everything?'))return;
-  localStorage.removeItem(STATE_KEY);localStorage.removeItem(BACKUP_KEY);localStorage.removeItem(LOCK_KEY);localStorage.removeItem(SYNCED_IDS_KEY);_syncedIds=null;
+  localStorage.removeItem(STATE_KEY);localStorage.removeItem(BACKUP_KEY);localStorage.removeItem(LOCK_KEY);localStorage.removeItem(SYNCED_IDS_KEY);_syncedIds=null;localStorage.removeItem(SYNC_BASE_KEY);localStorage.removeItem(MERGE_ASKS_KEY);_syncBase={seen:{},gone:{}};renderMergeAsks();
   state=freshState();saveState();closeDrawer();renderAll();
   toast('DATA WIPED','amber');
 }
 
 function wireEvents(){
   g('btn-drawer').addEventListener('click',openDrawer);
+  g('merge-asks').addEventListener('click',e=>{const btn=e.target.closest('[data-key]');if(btn)answerMergeAsk(btn.dataset.act,btn.dataset.key);});
   document.querySelectorAll('nav.tabs button').forEach(b=>b.addEventListener('click',()=>switchTab(b.dataset.tab)));
   g('add-clock-link').addEventListener('click',openClockModal);
   g('edit-profile-link').addEventListener('click',openProfileModal);
@@ -9490,7 +10449,7 @@ function wireEvents(){
     if(act==='skip-event')quickEventStatus(id,'skipped');
     if(act==='block-host')blockHost(id);
     if(act==='edit-call')openCallModal(id);
-    if(act==='log-call'){const sel=g('network-body').querySelector('select[data-log-for="'+id+'"]');quickLogAttempt(id,sel?sel.value:'');}
+    if(act==='log-call'){const sel=btn.closest('.call-log').querySelector('select');quickLogAttempt(id,sel.value);} // the menu beside the button, whatever the ID holds
     if(act==='close-call')quickCloseCall(id);
     if(act==='reopen-call')quickReopenCall(id);
   });
@@ -9524,6 +10483,25 @@ function wireEvents(){
   // v4.0.1 — expand body to fullscreen edit
   g('btn-expand-body').addEventListener('click',openCommBodyEdit);
   g('k-city').addEventListener('input',updateCityHint);
+  // v0.23.9: WENT QUIET takes a sent card. An outreach being logged for the first
+  // time may be logged as quiet, with its day.
+  g('k-status').addEventListener('change',()=>{
+    const el=g('k-status'),snap=_restoreSnapshots['modal-comm'],k=editingCommId&&state.comms.find(x=>x.id===editingCommId);
+    if(el.value!=='ghosted'||!k||(snap&&snap.wasNew)||k.status==='ghosted'||sentRecord(k))return;
+    el.value=k.status||'draft';toast('NEVER SENT · MARK IT SENT FIRST','err');
+  });
+  // v0.23.14: a new card marked replied counts by its sent row, or by a day typed that is not ahead. With
+  // neither, the form says so, when the status is picked and when the day is changed. So it does for one
+  // that carries a day and is closed with no send and no reply.
+  ['k-status','k-sentdate'].forEach(id=>g(id).addEventListener('change',()=>{
+    const to=g('k-status').value,day=g('k-sentdate').value;
+    if((to!=='replied'&&!(to==='dead'&&day))||g('k-direction').value==='inbound')return;
+    const k=state.comms.find(x=>x.id===editingCommId)||{status:to,historyWhole:true,statusHistory:[{status:to,timestamp:new Date().toISOString()}]};
+    if(!k.historyWhole)return;
+    const as=Object.assign(JSON.parse(JSON.stringify(k)),{sentDate:day});setCommStatus(as,to);
+    if(sentRecord(as)||(to==='dead'&&as.statusHistory.some(e=>e&&e.status==='replied')))return;
+    toast((to==='dead'?'NEVER SENT':'NO SEND DAY')+' · MARK IT SENT TO COUNT IT','amber');
+  }));
   // v0.5.2 COMM SEARCH: the box and its results live outside comms-body (static
   // HTML), so they get their own wiring; a result row carries the card id.
   g('comm-search').addEventListener('input',renderCommSearch);
@@ -9600,6 +10578,7 @@ function wireEvents(){
     if(id==='modal-comm'){closeCommModal();return;}
     flushAutosaveNow();
     hideModal(id);
+    standByForm(id);
   }));
   // v3.6: backdrop close requires mousedown to ALSO originate on the backdrop.
   // Prevents drag-select inside modal content (mousedown on input, mouseup on
@@ -9614,7 +10593,7 @@ function wireEvents(){
         // closeCommModal); v0.3.5: with DONE removed, this and the x are the only exits.
         // Others just close.
         if(bg.id==='modal-comm'){closeCommModal();}
-        else{flushAutosaveNow();hideModal(bg.id);}
+        else{flushAutosaveNow();hideModal(bg.id);standByForm(bg.id);}
       }
       mousedownOnBg=false;
     });
@@ -9757,7 +10736,7 @@ function wireEvents(){
     if(_snapshotDirty){e.preventDefault();e.returnValue='';return '';}
   });
   g('btn-import').addEventListener('click',()=>g('import-file').click());
-  g('import-file').addEventListener('change',e=>{if(e.target.files&&e.target.files[0])importJson(e.target.files[0]);});
+  g('import-file').addEventListener('change',e=>{if(e.target.files&&e.target.files[0]){importJson(e.target.files[0]);e.target.value='';}}); // the same file can be picked again
   // v4.7.0 (infrabot v0.1): IMPORT DRAFTS — parse a .txt dossier into ADDITIVE cards.
   g('btn-import-drafts').addEventListener('click',()=>g('import-drafts-file').click());
   g('import-drafts-file').addEventListener('change',e=>{if(e.target.files&&e.target.files[0]){importDraftsFile(e.target.files[0]);e.target.value='';}});

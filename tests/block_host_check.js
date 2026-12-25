@@ -64,6 +64,7 @@ var SCRIPT_ARGS=IS_NODE?process.argv.slice(2):(typeof arguments!=='undefined'?Ar
   g.renderNetwork=function(){rendered.network++;};
   g.renderOverview=function(){rendered.overview++;};
   g.saveState=function(){saves++;return true;};
+  var marked=[];g.markGone=function(list,id){marked.push(list+':'+id);}; // v0.23.6: a deletion leaves its mark for the merge
   g.esc=function(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');};
   g.linkHtml=function(u){return '<a>'+g.esc(u)+'</a>';};
   g.fmtEventWhen=function(){return 'WHEN';}; // the clock line is the clocks' own, pinned elsewhere
@@ -193,7 +194,7 @@ var SCRIPT_ARGS=IS_NODE?process.argv.slice(2):(typeof arguments!=='undefined'?Ar
   check('S3 a block the file carries lands in the tab',m3.records.length===2&&m3.records[1].id==='id_b2');
   fresh();state.blockedHosts=[rowA];
   check('S4 the ledger covers the block list',allStateIds().id_b1===true);
-  check('S5 the server merge takes the block slice and ledgers its ids (source)',(function(){var msv=extractFn(html,'mergeServerState');return msv.indexOf("state.blockedHosts=take(mergeRecordSlice(blockedHostsList(),Array.isArray(file.blockedHosts)?file.blockedHosts:[],null,_syncedIds));")>0&&msv.indexOf('Array.isArray(file.blockedHosts)?file.blockedHosts:[]].forEach(')>0&&msv.indexOf('renderBlockedHosts();')>0;})());
+  check('S5 the server merge takes the block slice and ledgers its ids (source)',(function(){var msv=extractFn(html,'mergeServerState');return msv.indexOf("state.blockedHosts=take(mergeRecordSlice(blockedHostsList(),sent('blockedHosts',blockedHostsList()),null,_syncedIds,on('blockedHosts')));")>0&&msv.indexOf('Array.isArray(file.blockedHosts)?file.blockedHosts:[]].forEach(')>0&&msv.indexOf('renderBlockedHosts();')>0;})());
 
   // --- U: the one way off ------------------------------------------------------
   fresh();
@@ -201,7 +202,7 @@ var SCRIPT_ARGS=IS_NODE?process.argv.slice(2):(typeof arguments!=='undefined'?Ar
   var un=unblockHost(bid);
   check('U1 UNBLOCK asks once, removes the row and the rooms show again',un===true&&confirms.length===2&&blockedHostsList().length===0&&eventsVisible().length===7&&/UNBLOCKED · FIXTURE GUILD/.test(toasts[0]),toasts.join('|'));
   check('U2 the rooms the block skipped stay skipped (the fold holds them)',state.events[0].status==='skipped');
-  check('U3 an unknown id does nothing',unblockHost('id_nope')===false&&confirms.length===2);
+  check('U3 an unknown id does nothing',unblockHost('id_nope')===false&&confirms.length===2&&marked.join()==='blockedHosts:'+bid);
   fresh();state.blockedHosts=[rowB,rowA];
   renderBlockedHosts();
   var box=dom['blocked-hosts'].innerHTML;
@@ -221,7 +222,7 @@ var SCRIPT_ARGS=IS_NODE?process.argv.slice(2):(typeof arguments!=='undefined'?Ar
   check('C5 the events grid is the one-across grid and the dispatcher routes the press (source)',extractFn(html,'renderEventsView').indexOf('<div class="card-grid calls-grid">${list.map(renderEventCard)')>0&&html.indexOf("if(act==='block-host')blockHost(id);")>0);
   check('C6 the record normalizes organizerId and coHosts',(function(){var e=normalizeEvent({title:'x',coHosts:['Dup Co',{name:' Dup Co '},{name:'',organizerId:'eventbrite:o:9'}]});return e.organizerId===''&&e.coHosts.length===2&&e.coHosts[0].name==='Dup Co'&&e.coHosts[1].organizerId==='eventbrite:o:9';})());
   check('C7 every room surface reads eventsVisible, and the two met-at readers hide a blocked room\'s title (source)',['roomsInMonth','eventCities','eventsShown','eventMonthCounts','activityMonths','scoreboardCounts','renderReportsPanel','acquaintanceMonth','latestMetRoom'].every(function(n){return extractFn(html,n).indexOf('eventsVisible()')>0;})&&['metAtHtml','applyTierLayout'].every(function(n){return extractFn(html,n).indexOf('eventsList().filter(hostBlocked)')>0;}));
-  check('C8 the four version sites read v0.23.2',(html.match(/v0\.23\.2/g)||[]).length>=4&&html.indexOf("const APP_VERSION='infrabot-v0.23.2';")>0&&html.indexOf('INFRABOT v0.23.2 · LPI')>0&&html.indexOf('title="INFRABOT build">v0.23.2<')>0);
+  check('C8 the four version sites read v0.23.14',(html.match(/v0\.23\.14/g)||[]).length>=4&&html.indexOf("const APP_VERSION='infrabot-v0.23.14';")>0&&html.indexOf('INFRABOT v0.23.14 · LPI')>0&&html.indexOf('title="INFRABOT build">v0.23.14<')>0);
 
   out(checks+' checks, '+failures+' failure(s)');
   if(failures){if(isNode)process.exit(1);throw new Error('block_host_check: '+failures+' failure(s)');}

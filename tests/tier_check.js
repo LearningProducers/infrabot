@@ -128,7 +128,7 @@ var SCRIPT_ARGS=IS_NODE?process.argv.slice(2):(typeof arguments!=='undefined'?Ar
   check('A3 a no-change call appends nothing',setPersonTier(p,'acquaintance',T)===false&&p.tierHistory.length===2);
   check('A4 customer and an unknown tier are refused',setPersonTier(p,'customer',T)===false&&setPersonTier(p,'vip',T)===false&&p.tier==='acquaintance'&&p.tierHistory.length===2);
   check('A5 an upgrade appends one more transition',setPersonTier(p,'contact','2026-09-24T12:00:00.000Z')===true&&p.tier==='contact'&&p.tierHistory.length===3);
-  check('A6 the act is called by the card buttons and the form select alone (source)',(html.match(/setPersonTier\(/g)||[]).length===3&&html.indexOf("if(act==='upgrade-person')changePersonTier(id,'contact');")>0&&html.indexOf("if(act==='downgrade-person')changePersonTier(id,'acquaintance');")>0);
+  check('A6 the act is called by the card buttons, the form select and the answer to a merge line (v0.23.6 tellStory) alone (source)',(html.match(/setPersonTier\(/g)||[]).length===4&&html.indexOf("if(list==='network')setPersonTier(rec,to.state);")>0&&html.indexOf("if(act==='upgrade-person')changePersonTier(id,'contact');")>0&&html.indexOf("if(act==='downgrade-person')changePersonTier(id,'acquaintance');")>0);
 
   // --- M: an acquaintance's month ----------------------------------------
   state.events=[room('e_old','Placeholder Pier Demo Day',EARLIER),room('e_now','Fixture Hall Makers Night',NOW),room('e_undated','Fixture Loft Undated',NOW,'')];

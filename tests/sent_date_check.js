@@ -74,7 +74,7 @@ function extractConstLine(src,name){
 var G=globalThis,ge=eval;
 var missing=[];
 ge(extractConstLine(html,'AUTO_ARCHIVE_DAYS'));
-['homeTzNow','homeDate','parseSourceLines','setCommStatus','commSendClockMs','commsSentUndated',
+['homeTzNow','homeDate','localYearMonth','sendWalk','historyIsWhole','beforeMove','sentRecord','parseSourceLines','setCommStatus','commSendClockMs','commsSentUndated',
  'autosaveApplyFields','autoArchiveStaleComms','archiveComm','reviveComm','wireAutosave','backfillSentDates'].forEach(function(n){
   var f=extractFn(html,n);if(f)ge(f);else missing.push(n);
 });
