@@ -207,7 +207,7 @@ function book(tail,text){
   tail=tail||'';text=text===undefined?tail:text;
   var now=new Date().toISOString(),day=now.slice(0,10);
   var I=function(s){return s+tail;},T=function(s){return s+text;};
-  var comm=function(id,status,extra){return Object.assign({id:I(id),title:T('Card '+id),direction:'outbound',channel:'email',target:id+'@example.com'+text,city:'Denver',person:T('Pat Sample'),company:T('Sample Co '+id),
+  var comm=function(id,status,extra){return Object.assign({id:I(id),title:T('Card '+id),direction:'outbound',channel:'email',target:id+'@example.com'+text,city:'Denver',person:T('Fixture Sample'),company:T('Sample Co '+id),
     hook:T('A hook'),sources:[{claim:T('A claim'),url:'https://example.com/'+id,section:T('para 2'),sentence:''},{claim:T('B claim'),url:'https://example.com/b',section:'',sentence:T('Not in the body')}],
     subject:T('A subject'),body:T('A body.'),trail:'',status:status,sentDate:status==='draft'?'':day,createdAt:now,updatedAt:now,
     history:[{body:T('Before'),timestamp:T('2026-01-01')}],statusHistory:[{status:'draft',timestamp:now},{status:status,timestamp:now}]},extra||{});};

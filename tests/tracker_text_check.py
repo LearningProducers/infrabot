@@ -91,7 +91,7 @@ try:
                   ok and same, "%r %s" % (rows, d.said.strip()[-120:]))
 
     d = desk()
-    names = ["Ana Example", "O'Neil, Bo", "'t Hooft", "Jos\u00e9 \"Pep\" L\u00f3pez", "A - B = C", "bo+tag@example.com", "'Quoted'", "", " Ana"]
+    names = ["Ana Example", "D'Sample, Bo", "'t Hooft", "Jos\u00e9 \"Pep\" L\u00f3pez", "A - B = C", "bo+tag@example.com", "'Quoted'", "", " Ana"]
     code = d.run([card(i, person=n) for i, n in enumerate(names)])
     check("N1 an ordinary name is written letter for letter", code == 0 and [r["Person"] for r in d.rows()] == names, d.rows())
     want = HEADER + "c1,Ana Example,Example Co,ana@example.com,DENVER,draft,queue,,,\n"

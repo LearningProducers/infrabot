@@ -135,7 +135,7 @@ attempt('I1 today\'s own export imports and opens again after a reload',function
 // on a person, no hook or sources on a card; and a card from before histories.
 function older(){
   return {appVersion:'infrabot-v0.4.7',profile:{name:'Sam Fixture',company:'',website:'',offering:'',needing:'',homeCity:'Chicago',homeTz:'America/Chicago'},
-    worldClocks:[{id:'w1',label:'London',tz:'Europe/London'}],network:[{id:'p1',name:'Pat Sample',company:'Sample Co',website:'',channel:'',city:'Denver',tz:'America/Denver',notes:'',addedAt:'2026-01-02T00:00:00.000Z',lastTouchAt:null,touches:[]}],posts:[],
+    worldClocks:[{id:'w1',label:'London',tz:'Europe/London'}],network:[{id:'p1',name:'Fixture Sample',company:'Sample Co',website:'',channel:'',city:'Denver',tz:'America/Denver',notes:'',addedAt:'2026-01-02T00:00:00.000Z',lastTouchAt:null,touches:[]}],posts:[],
     comms:[{id:'k1',title:'An old card',direction:'outbound',channel:'email',target:'old@example.com',city:'Denver',trail:'Found at https://example.com/old',subject:'',body:'Hello',status:'sent',sentDate:'2026-01-03',createdAt:'2026-01-02T00:00:00.000Z'},
       {id:'k2',title:'An older card',status:'draft',createdAt:'2026-01-02T00:00:00.000Z'}],
     insights:[],customCities:{},models:{a:'llama-3.3-70b-versatile',b:'qwen/qwen3-32b',c:'sample/model'},crew:{a:true,b:true},councilHistory:{},commsView:'pipeline'};
