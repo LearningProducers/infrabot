@@ -3,7 +3,7 @@
 infrabot is a single-file HTML console for outreach, built so your AI agent
 does the researching and drafting and you do the sending. It runs on your
 machine: one HTML file, one small Python server, no build step, no
-dependencies beyond Python 3 and a browser. This README describes v0.23.14.
+dependencies beyond Python 3 and a browser. This README describes v0.23.15.
 
 ## What it does
 
@@ -494,6 +494,9 @@ Every check in `tests/` runs standalone from the repo root against the real
   whatever day it was planned for. One marked replied without a sent row
   counts on the day you typed, unless that day is ahead. A card from before
   counts as it did.
+- **v0.23.15.** The word settles: when you leave a field and there is
+  nothing new to save, the form's word is the last write's, SAVED or NOT
+  SAVED. It no longer stays on SAVING.
 
 ## Licenses
 

@@ -200,6 +200,38 @@ var AUTOSAVE=600; // the form's own wait is under this; the server's is over it
     return label(p,'comm')==='NOT SAVED'||label(p,'comm')+' '+hook();
   });
 
+  // --- L: the word when a field is left -----------------------------------------------------------
+  // A browser fires change, then blur, on a field that is left after it was typed in.
+  function leave(p,id){var el=p.el(id);el.dispatchEvent({type:'change',bubbles:true});el.dispatchEvent({type:'blur'});}
+  var FORMS=[['comm',"openCommModal('k2')",'k-hook'],['contact',"openContactModal('p1')",'c-notes'],['insight',"openInsightModal('i1')",'i-note'],['profile','openProfileModal()','prof-offering']];
+  for(var form of FORMS)await (async function(kind,opens,id){
+    await attempt('L1 '+kind+': the text is kept and the field is left: the word is SAVED, not SAVING for good',async function(){
+      p=await open(null,second());p.run(opens);type(p,id,'Typed');p.runTimers(AUTOSAVE);await quiet();var at=label(p,kind);p.runTimers(2000);leave(p,id);await quiet();p.runTimers(2000);await quiet();
+      return at==='SAVED'&&/^(AUTO)?SAVED$/.test(label(p,kind))||at+' then '+label(p,kind);
+    });
+    await attempt('L2 '+kind+': neither store takes it and the field is left: the word is NOT SAVED',async function(){
+      p=await open(null,null);p.ls.mode='refuses';p.run(opens);type(p,id,'Typed');p.runTimers(AUTOSAVE);await quiet();var at=label(p,kind);leave(p,id);await quiet();p.runTimers(2000);await quiet();
+      return at==='NOT SAVED'&&label(p,kind)==='NOT SAVED'||at+' then '+label(p,kind);
+    });
+  })(form[0],form[1],form[2]);
+  await attempt('L3 an insight closed by its X while neither store takes it: the form that comes back says NOT SAVED',async function(){
+    p=await open(null,null);p.ls.mode='refuses';p.run("openInsightModal('i1')");type(p,'i-note','Still here');p.runTimers(AUTOSAVE);await quiet();leave(p,'i-note');
+    p.run("flushAutosaveNow();hideModal('modal-insight');standByForm('modal-insight')");await quiet();
+    return shown(p,'modal-insight')&&p.el('i-note').value==='Still here'&&label(p,'insight')==='NOT SAVED'||[shown(p,'modal-insight'),label(p,'insight')].join(' / ');
+  });
+  await attempt('L4 the second store takes its time and the field is left meanwhile: SAVING until it has finished, then SAVED',async function(){
+    idb=second();p=await open(null,idb);p.ls.mode='refuses';idb.mode='holds';p.run("openInsightModal('i1')");type(p,'i-note','Typed');p.runTimers(AUTOSAVE);await quiet();leave(p,'i-note');await quiet();
+    var before=label(p,'insight');idb.release();await quiet();return before==='SAVING'&&label(p,'insight')==='SAVED'||before+' then '+label(p,'insight');
+  });
+  await attempt('L5 a letter typed and taken back before the first write: nothing was saved, and the word is the one the form opened with',async function(){
+    p=await open(null,second());p.run("openInsightModal('i1')");var at=label(p,'insight'),was=p.el('i-note').value;type(p,'i-note',was+'x');type(p,'i-note',was);p.runTimers(AUTOSAVE);await quiet();
+    return at==='AUTOSAVE ON'&&label(p,'insight')===at||at+' then '+label(p,'insight');
+  });
+  await attempt('L6 the same in a new form: no record is made',async function(){
+    p=await open(null,second());var n=p.run('state.insights.length');p.run('openInsightModal()');type(p,'i-note','x');type(p,'i-note','');p.runTimers(AUTOSAVE);await quiet();
+    return p.run('state.insights.length')===n&&label(p,'insight')==='AUTOSAVE ON'||[p.run('state.insights.length')-n,label(p,'insight')].join(' / ');
+  });
+
   // --- V: the state file ------------------------------------------------------------------------
   async function served(){srv=server();p=await open(null,second(),srv);p.runTimers();await quiet();p.runTimers(5000);await quiet();}
   function edit(text){p.run("openCommModal('k2')");type(p,'k-hook',text);p.run('closeCommModal()');}
