@@ -2,7 +2,7 @@
 <!--
 ╔══════════════════════════════════════════════════════════════════════════════╗
 ║  INFRABOT — FILE MAP                                                       ║
-║  v0.23.5 (THE STATE CHECK) 26-12-25                                          ║
+║  v0.23.6 (THE MERGE KEEPS RECORDS) 26-12-25                                  ║
 ╠══════════════════════════════════════════════════════════════════════════════╣
 ║                                                                              ║
 ║  Single-file static HTML. Section line ranges below act as a TOC             ║
@@ -11,81 +11,81 @@
 ║  rewrites them; a stale range or a missing anchor fails the check).          ║
 ║                                                                              ║
 ║  ── HEAD ────────────────────────────────────────────────────────────        ║
-║  L     1–  525  DOCTYPE, FILE MAP comment, <html><head>, meta, title         ║
+║  L     1–  533  DOCTYPE, FILE MAP comment, <html><head>, meta, title         ║
 ║                                                                              ║
 ║  ── CSS ─────────────────────────────────────────────────────────────        ║
-║  L   527–  553  :root, CSS variables, fonts, reset, body                     ║
-║  L   554–  611  SHELL — app shell, header, top bar, tabs, main               ║
-║  L   612–  654  *** v3.3 MAP — 1800x900, hover-magnify, city popup           ║
-║  L   655–  672  CLOCKS — live clock grid                                     ║
-║  L   673–  766  CARDS — contact card, comm card, status pills                ║
-║  L   767–  793  TRIAGE BAR (v3.0) — DRAFTS/PIPELINE/ARCHIVE/REPORTS          ║
-║  L   794–  803  REPORTS PANEL (v3.0) — monthly accordion                     ║
-║  L   804–  809  EMPTY: state placeholder                                     ║
-║  L   810–  833  MODAL — bg, box, header, footer                              ║
-║  L   834–  849  DRAWER — settings drawer + backdrop                          ║
-║  L   850–  855  COUNCIL: stream items (legacy reused)                        ║
-║  L   856–  862  TOAST: notification                                          ║
-║  L   863–  938  STATS: grid + profile block                                  ║
-║  L   939–  961  CREW BLOCK — Groq key row, council slots                     ║
-║  L   962–  983  INLINE COUNCIL SURFACE — ctx strip, resp grid                ║
-║  L   984–  989  Per-response copy button (v1.2)                              ║
-║  L   990– 1009  MEMORY INSPECTOR (v1.3)                                      ║
-║  L  1010– 1016  v1.4: Foundation context source blocks                       ║
-║  L  1017– 1101  FULLSCREEN OVERLAY for response boxes                        ║
-║  L  1102– 1128  INSIGHT VAULT                                                ║
+║  L   535–  561  :root, CSS variables, fonts, reset, body                     ║
+║  L   562–  619  SHELL — app shell, header, top bar, tabs, main               ║
+║  L   620–  662  *** v3.3 MAP — 1800x900, hover-magnify, city popup           ║
+║  L   663–  680  CLOCKS — live clock grid                                     ║
+║  L   681–  774  CARDS — contact card, comm card, status pills                ║
+║  L   775–  801  TRIAGE BAR (v3.0) — DRAFTS/PIPELINE/ARCHIVE/REPORTS          ║
+║  L   802–  811  REPORTS PANEL (v3.0) — monthly accordion                     ║
+║  L   812–  817  EMPTY: state placeholder                                     ║
+║  L   818–  841  MODAL — bg, box, header, footer                              ║
+║  L   842–  857  DRAWER — settings drawer + backdrop                          ║
+║  L   858–  863  COUNCIL: stream items (legacy reused)                        ║
+║  L   864–  873  TOAST: notification                                          ║
+║  L   874–  949  STATS: grid + profile block                                  ║
+║  L   950–  972  CREW BLOCK — Groq key row, council slots                     ║
+║  L   973–  994  INLINE COUNCIL SURFACE — ctx strip, resp grid                ║
+║  L   995– 1000  Per-response copy button (v1.2)                              ║
+║  L  1001– 1020  MEMORY INSPECTOR (v1.3)                                      ║
+║  L  1021– 1027  v1.4: Foundation context source blocks                       ║
+║  L  1028– 1112  FULLSCREEN OVERLAY for response boxes                        ║
+║  L  1113– 1139  INSIGHT VAULT                                                ║
 ║                                                                              ║
 ║  ── HTML BODY ───────────────────────────────────────────────────────        ║
-║  L  1133– 1151  APP: shell — header, brand, top clock, settings              ║
-║  L  1152– 1159  TABS: nav — OVERVIEW/NETWORK/COMMS/VAULT                     ║
-║  L  1160– 1198  TAB-OVERVIEW — map, clocks, by month, today, profile         ║
-║  L  1199– 1208  TAB-NETWORK — contacts list                                  ║
-║  L  1209– 1302  TAB-COMMS — crew block (Groq) + comms list                   ║
-║  L  1303– 1317  TAB-VAULT — insights                                         ║
-║  L  1318– 1447  MODAL-CONTACT — add/edit contact                             ║
-║  L  1448– 1488  MODAL-COMM — add/edit communication                          ║
-║  L  1489– 1510  MODAL-PROFILE — edit your profile                            ║
-║  L  1511– 1525  MODAL-CLOCK — add world clock                                ║
-║  L  1526– 1541  MODAL-INSIGHT — add/edit insight                             ║
-║  L  1542– 1575  DRAWER — profile, data, version footer                       ║
-║  L  1576– 1595  FS-OVERLAY — fullscreen response viewer                      ║
-║  L  1596– 1607  MODAL-MEM — memory inspector                                 ║
-║  L  1608– 1614  *** MODAL-CITY (v3.3) — city pin popup ***                   ║
-║  L  1615– 1616  TOAST: container                                             ║
+║  L  1144– 1162  APP: shell — header, brand, top clock, settings              ║
+║  L  1163– 1172  TABS: nav — OVERVIEW/NETWORK/COMMS/VAULT                     ║
+║  L  1173– 1211  TAB-OVERVIEW — map, clocks, by month, today, profile         ║
+║  L  1212– 1221  TAB-NETWORK — contacts list                                  ║
+║  L  1222– 1315  TAB-COMMS — crew block (Groq) + comms list                   ║
+║  L  1316– 1330  TAB-VAULT — insights                                         ║
+║  L  1331– 1460  MODAL-CONTACT — add/edit contact                             ║
+║  L  1461– 1501  MODAL-COMM — add/edit communication                          ║
+║  L  1502– 1523  MODAL-PROFILE — edit your profile                            ║
+║  L  1524– 1538  MODAL-CLOCK — add world clock                                ║
+║  L  1539– 1554  MODAL-INSIGHT — add/edit insight                             ║
+║  L  1555– 1588  DRAWER — profile, data, version footer                       ║
+║  L  1589– 1608  FS-OVERLAY — fullscreen response viewer                      ║
+║  L  1609– 1620  MODAL-MEM — memory inspector                                 ║
+║  L  1621– 1627  *** MODAL-CITY (v3.3) — city pin popup ***                   ║
+║  L  1628– 1629  TOAST: container                                             ║
 ║                                                                              ║
 ║  ── JS ──────────────────────────────────────────────────────────────        ║
-║  L  1619– 1829  APP_VERSION + constants: *_KEY, MAX_PRIOR_DRAFTS, TZ         ║
-║  L  1830– 2109  COUNCIL_SYSTEM_BASE doctrine + buildSystemPrompt             ║
-║  L  2110– 2147  g, esc, uid, toast helpers + state globals                   ║
-║  L  2148– 2653  freshState, loadState (migrations), saveState                ║
-║  L  2654– 2879  fmtClockHMS, fmtTzShort, fmtDateShort (clock formatters)     ║
-║  L  2880– 2918  launchApp (gate flow removed in v0.2.5)                      ║
-║  L  2919– 2964  populateTimezoneSelects, startLiveClock (live clock loop)    ║
-║  L  2965– 4704  switchTab, renderAll, renderOverview, renderNetwork          ║
-║  L  4705– 4826  getCommBucket + age helpers, setCommsView                    ║
-║  L  4827– 5198  AUTO_ARCHIVE_DAYS + autoArchiveStaleComms (v3.2)             ║
-║  L  5199– 5425  renderComms — full status/triage rendering                   ║
-║  L  5426– 5459  archiveComm + reviveComm                                     ║
-║  L  5460– 5586  renderReportsPanel + computeMonthStats                       ║
-║  L  5587– 5804  *** v3.3 downloadMonthReport — slim format ***               ║
-║  L  5805– 6078  MAP_W: map data — MAP_W/H, projection, polys, coords         ║
-║  L  6079– 6129  resolveStateFallback, resolveCity, pointInPolygon            ║
-║  L  6130– 6410  *** v3.3 buildMap: map render — pin builders ***             ║
-║  L  6411– 6561  showModal, hideModal, contact CRUD, logTouch, openComm       ║
-║  L  6562– 6629  *** openCityPopup (v3.3) + updateCityHint ***                ║
-║  L  6630– 6920  commitCommRecord, closeCommModal, deleteComm,                ║
+║  L  1632– 1844  APP_VERSION + constants: *_KEY, MAX_PRIOR_DRAFTS, TZ         ║
+║  L  1845– 2124  COUNCIL_SYSTEM_BASE doctrine + buildSystemPrompt             ║
+║  L  2125– 2162  g, esc, uid, toast helpers + state globals                   ║
+║  L  2163– 2673  freshState, loadState (migrations), saveState                ║
+║  L  2674– 2899  fmtClockHMS, fmtTzShort, fmtDateShort (clock formatters)     ║
+║  L  2900– 2940  launchApp (gate flow removed in v0.2.5)                      ║
+║  L  2941– 2986  populateTimezoneSelects, startLiveClock (live clock loop)    ║
+║  L  2987– 4744  switchTab, renderAll, renderOverview, renderNetwork          ║
+║  L  4745– 4866  getCommBucket + age helpers, setCommsView                    ║
+║  L  4867– 5238  AUTO_ARCHIVE_DAYS + autoArchiveStaleComms (v3.2)             ║
+║  L  5239– 5465  renderComms — full status/triage rendering                   ║
+║  L  5466– 5499  archiveComm + reviveComm                                     ║
+║  L  5500– 5626  renderReportsPanel + computeMonthStats                       ║
+║  L  5627– 5844  *** v3.3 downloadMonthReport — slim format ***               ║
+║  L  5845– 6118  MAP_W: map data — MAP_W/H, projection, polys, coords         ║
+║  L  6119– 6169  resolveStateFallback, resolveCity, pointInPolygon            ║
+║  L  6170– 6450  *** v3.3 buildMap: map render — pin builders ***             ║
+║  L  6451– 6601  showModal, hideModal, contact CRUD, logTouch, openComm       ║
+║  L  6602– 6669  *** openCityPopup (v3.3) + updateCityHint ***                ║
+║  L  6670– 6960  commitCommRecord, closeCommModal, deleteComm,                ║
 ║                 commPlainText / COPY ALL helpers                             ║
 ║                 + councilTranscriptText / downloadCouncilTranscript (v4.1.0) ║
-║  L  6921– 7035  *** INSIGHT VAULT *** — render/open/save/delete              ║
-║  L  7036– 7066  saveProfile + clock save/remove                              ║
-║  L  7067– 7220  openCouncil, closeCouncil, refreshUI, renderStream           ║
-║  L  7221– 7400  buildCouncilContext (system+profile+body+intel)              ║
-║  L  7401– 7645  callGroq, fireSlot, clearCouncilHistory, wipeMem             ║
-║  L  7646– 8064  TTS (Web Speech) + Memory Inspector modal                    ║
-║  L  8065– 8428  EXPAND TO FULLSCREEN OVERLAY — open/close/render/size        ║
-║  L  8429– 8440  initCrewBlock, drawer toggle, crew status                    ║
-║  L  8441– 8485  saveGroqKey, clearGroqKey                                    ║
-║  L  8486– 9603  exportAll, importJson, wipeAll                               ║
+║  L  6961– 7075  *** INSIGHT VAULT *** — render/open/save/delete              ║
+║  L  7076– 7106  saveProfile + clock save/remove                              ║
+║  L  7107– 7260  openCouncil, closeCouncil, refreshUI, renderStream           ║
+║  L  7261– 7440  buildCouncilContext (system+profile+body+intel)              ║
+║  L  7441– 7685  callGroq, fireSlot, clearCouncilHistory, wipeMem             ║
+║  L  7686– 8104  TTS (Web Speech) + Memory Inspector modal                    ║
+║  L  8105– 8468  EXPAND TO FULLSCREEN OVERLAY — open/close/render/size        ║
+║  L  8469– 8480  initCrewBlock, drawer toggle, crew status                    ║
+║  L  8481– 8525  saveGroqKey, clearGroqKey                                    ║
+║  L  8526– 9890  exportAll, importJson, wipeAll                               ║
 ║  ·  v4.7.0 READ LOOP: parseDossierText + additiveImportComms +              ║
 ║      importDraftsFile + fetchDossierOnLoad (before wipeAll; grep by name)    ║
 ║  ·  v0.2.0 STATUS MIRROR: buildStatusMirror + exportStatusMirror            ║
@@ -485,7 +485,15 @@
 ║      its own, never one the book holds, and its links follow. A card or a    ║
 ║      person it cannot open refuses the file, nothing added; a bad room,      ║
 ║      artifact or call is counted and left out. tests/import_state_check.js.  ║
-║  L  9604– 9945  wireEvents + DOMContentLoaded boot                           ║
+║  ·  v0.23.6 THE MERGE KEEPS RECORDS: the page keeps a fingerprint of each    ║
+║      field as the file last had it (openSyncBase, in this browser only), so  ║
+║      a merge reads which side changed what. What was changed here and what   ║
+║      was changed elsewhere both stand; a status, its history and its date    ║
+║      move as one (MERGE_STORY); one field changed on both sides is put to    ║
+║      the person in one line at the top (#merge-asks). A deletion is marked   ║
+║      until the file has taken it; a record made while a save is out stays;   ║
+║      a list the file leaves out is kept. tests/merge_keeps_check.js.         ║
+║  L  9891– 10233  wireEvents + DOMContentLoaded boot                          ║
 ║                                                                              ║
 ║  ── DOCTRINE LOCK ───────────────────────────────────────────────────        ║
 ║  · L ranges computed by tests/file_map_check.js --write on every ship        ║
@@ -859,6 +867,9 @@ textarea{font-family:var(--sans);font-size:14px;line-height:1.6;resize:vertical;
 #toast.err{border-color:var(--red);color:var(--red)}
 #toast.amber{border-color:var(--amber);color:var(--amber)}
 #toast.green{border-color:var(--green);color:var(--green)}
+.merge-ask{display:flex;gap:12px;flex-wrap:wrap;align-items:flex-start;margin:0 0 10px;padding:10px 14px;border:1px solid var(--amber);font-family:var(--mono);font-size:12px;line-height:1.5}
+.merge-ask>div{flex:1 1 320px;min-width:0;overflow-wrap:anywhere}
+.merge-text{white-space:pre-wrap;max-height:110px;overflow:auto;color:var(--text-dim)}
 
 /* STATS */
 /* v0.20.0 THE OVERVIEW: six counters under the chart, one word each; teal
@@ -1144,7 +1155,7 @@ textarea{font-family:var(--sans);font-size:14px;line-height:1.6;resize:vertical;
       <span class="city" id="top-clock-city">HOME · CHICAGO</span>
     </div>
     <div class="top-actions">
-      <span class="version-pill" title="INFRABOT build">v0.23.5</span>
+      <span class="version-pill" title="INFRABOT build">v0.23.6</span>
       <button class="icon-btn" id="btn-drawer">⚙ <span class="drawer-label-full">SETTINGS</span></button>
     </div>
   </header>
@@ -1155,6 +1166,8 @@ textarea{font-family:var(--sans);font-size:14px;line-height:1.6;resize:vertical;
     <button data-tab="comms"><span class="tab-num">03</span>COMMUNICATIONS</button>
     <button data-tab="vault"><span class="tab-num">04</span>VAULT</button>
   </nav>
+
+  <div id="merge-asks"></div>
 
   <main>
     <section class="tab-pane active" id="tab-overview">
@@ -1569,7 +1582,7 @@ textarea{font-family:var(--sans);font-size:14px;line-height:1.6;resize:vertical;
   </div>
 
   <div class="drawer-block" style="border-bottom:none">
-    <p class="tiny dim mono">INFRABOT v0.23.5 · LPI · Single-user · In-person first · Email last</p>
+    <p class="tiny dim mono">INFRABOT v0.23.6 · LPI · Single-user · In-person first · Email last</p>
   </div>
 </div>
 
@@ -1616,7 +1629,7 @@ textarea{font-family:var(--sans);font-size:14px;line-height:1.6;resize:vertical;
 
 <script>
 'use strict';
-const APP_VERSION='infrabot-v0.23.5';
+const APP_VERSION='infrabot-v0.23.6';
 // v0.2.3 HUMANIZED STATUS LABELS (display layer ONLY). The stored status
 // VALUES ('ghosted','dead') are permanent data anchors, same law as the
 // earthinfra_* storage keys (see D-NAME guard): statusHistory, the mirror
@@ -1642,6 +1655,8 @@ const STATE_KEY='earthinfra_state_v01';
 const BACKUP_KEY='earthinfra_state_backup_v01';
 const LOCK_KEY='earthinfra_lock_v01';
 const SYNCED_IDS_KEY='earthinfra_synced_ids_v01'; // v0.10.0: the sync ledger, ids only
+const SYNC_BASE_KEY='earthinfra_sync_base_v01'; // v0.23.6: what the file last had, as fingerprints, and the deletions it has not taken
+const MERGE_ASKS_KEY='earthinfra_merge_asks_v01'; // v0.23.6: the lines a merge puts to the person
 const PASS_KEY='earthinfra_pass_v01'; // RETIRED v0.2.5 (password gate removed): no code reads or writes this key anymore. The string stays as a data anchor per the rule above; never rename, reuse, or delete it.
 
 // v2.2: SINGLE SOURCE OF TRUTH for the prior-draft cap. Applied at THREE sites:
@@ -2275,7 +2290,12 @@ function saveState(){
     // This stops the indicator from going green on a write that didn't persist.
     const readback=localStorage.getItem(STATE_KEY);
     ok=(readback===payload);
-  }catch(e){console.warn('save primary failed',e);ok=false;}
+  }catch(e){
+    console.warn('save primary failed',e);ok=false;
+    // v0.23.6: the fingerprints give their room to the book.
+    try{localStorage.removeItem(SYNC_BASE_KEY);localStorage.setItem(STATE_KEY,payload);ok=localStorage.getItem(STATE_KEY)===payload;}catch(_){}
+  }
+  if(ok)keepSyncBase(payload);
   try{localStorage.setItem(BACKUP_KEY,payload);}catch(e){console.warn('save backup failed',e);}
   try{localStorage.setItem(LOCK_KEY,String(Date.now()));}catch(_){}
   // v4.4.0-fix2: ALSO mirror to IndexedDB (fire-and-forget). IDB persists under file://
@@ -2367,7 +2387,7 @@ async function idbBootRecover(){
       if(!Array.isArray(recovered.network))recovered.network=[];
       if(!Array.isArray(recovered.insights))recovered.insights=[];
       recovered.comms.forEach(c=>{if(!Array.isArray(c.history))c.history=[];if(!Array.isArray(c.statusHistory))c.statusHistory=[{status:c.status||'draft',timestamp:c.createdAt||new Date().toISOString()}];});
-      state=recovered;
+      state=recovered;syncBase().seen={}; // v0.23.6: another store's copy, so no fingerprint speaks for it
       // Re-mirror the recovered state back into localStorage so subsequent reads are consistent
       try{localStorage.setItem(STATE_KEY,JSON.stringify(state));}catch(_){}
       renderAll();
@@ -2878,6 +2898,7 @@ function fmtClockHM(d,tz){
 }
 
 function launchApp(){
+  openSyncBase();
   state=loadState();
   // v0.2.10: run the went-quiet sweep BEFORE first render so the founder sees the
   // post-sweep state on their pipeline view (not a flash of stale cards that then
@@ -2891,6 +2912,7 @@ function launchApp(){
   switchTab('overview');
   initCrewBlock();
   renderAll();
+  renderMergeAsks();
   // v4.4.0-fix2: open the IndexedDB mirror and recover any work that localStorage dropped
   // (the file:// open-context case). Async; if IDB has more-complete data than localStorage
   // gave us at boot, it swaps in and re-renders. Harmless no-op when localStorage is healthy.
@@ -3626,7 +3648,7 @@ function blockHost(eventId){
 function unblockHost(id){
   const list=blockedHostsList();const b=list.find(x=>x.id===id);if(!b)return false;
   if(!confirm('UNBLOCK '+(b.name||b.organizerId)+'? Their rooms show again from now on and the feed may write them again.'))return false;
-  state.blockedHosts=list.filter(x=>x.id!==id);
+  state.blockedHosts=list.filter(x=>x.id!==id);markGone('blockedHosts',id);
   saveState();renderBlockedHosts();renderNetwork();renderOverview();
   toast('UNBLOCKED · '+String(b.name||b.organizerId).toUpperCase(),'green');
   return true;
@@ -3825,7 +3847,7 @@ function openEventModal(eventId){
   g('ev-met').value=metNamesText(v);
   g('ev-after').style.opacity=(v.start&&eventPassed(v))?'1':'.55';
   g('ev-gate').textContent='';
-  refreshFieldLink('ev-url');applyEditSize(fsCurrentSize);
+  refreshFieldLink('ev-url');applyEditSize(fsCurrentSize);openedOn('modal-event',e);
   showModal('modal-event');
   setTimeout(()=>g('ev-title').focus(),100);
 }
@@ -3840,13 +3862,22 @@ function saveEvent(){
   if(!title){gate.textContent='TITLE REQUIRED. The card has nothing to show without one.';g('ev-title').focus();return false;}
   gate.textContent='';
   const data={title:title,organizer:g('ev-organizer').value.trim(),venue:g('ev-venue').value.trim(),city:g('ev-city').value.trim(),tz:g('ev-tz').value,start:g('ev-start').value.trim(),url:g('ev-url').value.trim(),cost:normalizeCost(g('ev-cost').value),whyThisRoom:why,outcome:g('ev-outcome').value,notes:g('ev-notes').value.trim()};
-  const status=g('ev-status').value;
+  let status=g('ev-status').value;
   const now=new Date().toISOString();
   const wasEdit=!!editingEventId;
   let moved=false;
   if(wasEdit){
     const e=eventsList().find(x=>x.id===editingEventId);
-    if(e){Object.assign(e,data,{updatedAt:now});e.met=linkMetNames(parseMetNames(g('ev-met').value),e,now);moved=moveEventStatus(e,status,now);}
+    if(e){
+      keepElsewhere('events',e,data,{title:'ev-title',organizer:'ev-organizer',venue:'ev-venue',city:'ev-city',tz:'ev-tz',start:'ev-start',url:'ev-url',cost:'ev-cost',whyThisRoom:'ev-why',outcome:'ev-outcome',notes:'ev-notes'});
+      if(movedElsewhere(e,'status')&&!formTouched('ev-status'))status=e.status;
+      const other=movedElsewhere(e,'status')&&e.status!==status?storyOf('events',e):null;
+      const metMoved=movedElsewhere(e,'met'),others=metMoved?e.met.filter(id=>!(_openedForm.rec.met||[]).includes(id)):[];
+      Object.assign(e,data,{updatedAt:now});
+      if(!metMoved||formTouched('ev-met')){e.met=linkMetNames(parseMetNames(g('ev-met').value),e,now);others.forEach(id=>{if(!e.met.includes(id))e.met.push(id);});}
+      moved=moveEventStatus(e,status,now);
+      if(other)askField('events',e,'status',storyOf('events',e),other);
+    }
   }else{
     const e=normalizeEvent(Object.assign({id:uid(),createdAt:now,updatedAt:now,status:status,statusHistory:[{status:status,timestamp:now}],met:[]},data));
     e.met=linkMetNames(parseMetNames(g('ev-met').value),e,now);
@@ -3863,7 +3894,7 @@ function deleteEvent(){
   const e=eventsList().find(x=>x.id===editingEventId);if(!e)return;
   if(!confirm('Delete "'+(e.title||'(untitled)')+'"? Cannot be undone.'))return;
   state.events=eventsList().filter(x=>x.id!==editingEventId);
-  syncMetLinks(new Date().toISOString());
+  syncMetLinks(new Date().toISOString());markGone('events',editingEventId);
   saveState();hideModal('modal-event');renderNetwork();renderOverview();
   toast('EVENT DELETED','amber');
   editingEventId=null;
@@ -4345,7 +4376,7 @@ function openCallModal(callId){
   g('cl-follow').value=followThroughText(person?person.name:v.followName,v.followChannel);g('cl-notes').value=v.notes;
   openedCallHistory=Array.isArray(v.statusHistory)?v.statusHistory.slice():[];openedCallAttempts=normalizeAttempts(v.attempts);refreshStagePreview();
   g('cl-gate').textContent='';
-  refreshFieldLink('cl-website');refreshPhoneLink('cl-phone');refreshSupportPreview();applyEditSize(fsCurrentSize);
+  refreshFieldLink('cl-website');refreshPhoneLink('cl-phone');refreshSupportPreview();applyEditSize(fsCurrentSize);openedOn('modal-call',c);
   showModal('modal-call');
   setTimeout(()=>g('cl-company').focus(),100);
 }
@@ -4369,9 +4400,12 @@ function saveCall(){
   const wasEdit=!!editingCallId;
   const c=wasEdit?callsList().find(x=>x.id===editingCallId):null;
   const data={company:company,location:g('cl-location').value.trim(),phone:g('cl-phone').value.trim(),website:g('cl-website').value.trim(),door:g('cl-door').value.trim(),hook:hook,ask:g('cl-ask').value.trim(),support:parseSupportLines(g('cl-support').value),attempts:parsed.attempts,followChannel:ft.channel,notes:g('cl-notes').value.trim()};
-  const who=resolveFollowThrough(c?c.contactId:'',ft.name,ft.channel,data.location,now);
-  data.contactId=who.contactId;data.followName=who.followName;
-  const closed=g('cl-closed').checked;
+  const followMoved=!!c&&!formTouched('cl-follow')&&['contactId','followName','followChannel'].some(k=>movedElsewhere(c,k));
+  const who=followMoved?{contactId:c.contactId,followName:c.followName,renamed:false}:resolveFollowThrough(c?c.contactId:'',ft.name,ft.channel,data.location,now);
+  data.contactId=who.contactId;data.followName=who.followName;if(followMoved)data.followChannel=c.followChannel;
+  if(c)keepElsewhere('calls',c,data,{company:'cl-company',location:'cl-location',phone:'cl-phone',website:'cl-website',door:'cl-door',hook:'cl-hook',ask:'cl-ask',support:'cl-support',attempts:'cl-attempts',followName:'cl-follow',followChannel:'cl-follow',notes:'cl-notes'});
+  if(data.attempts)data.attempts=normalizeAttempts(data.attempts);
+  const closed=c&&movedElsewhere(c,'closedAt')&&!formTouched('cl-closed')?!!String(c.closedAt||'').trim():g('cl-closed').checked;
   let moved=false;
   if(wasEdit){
     if(c){
@@ -4395,7 +4429,7 @@ function deleteCall(){
   if(!editingCallId)return;
   const c=callsList().find(x=>x.id===editingCallId);if(!c)return;
   if(!confirm('Delete the brief for "'+(c.company||'(no company)')+'"? Cannot be undone.'))return;
-  state.calls=callsList().filter(x=>x.id!==editingCallId);
+  state.calls=callsList().filter(x=>x.id!==editingCallId);markGone('calls',editingCallId);
   editingCallId=null;
   saveState();hideModal('modal-call');renderNetwork();
   toast('CALL DELETED','amber');
@@ -4600,7 +4634,7 @@ function openArtifactModal(artifactId){
   const cards=state.comms.slice().sort((x,y)=>(y.createdAt||'').localeCompare(x.createdAt||''));
   g('ar-opened').innerHTML='<option value="">NOTHING YET</option>'+cards.map(c=>`<option value="${esc(c.id)}"${c.id===v.openedCardId?' selected':''}>${esc(c.title||'(untitled)')}${c.company?' · '+esc(c.company):''}</option>`).join('');
   g('ar-gate').textContent='';
-  refreshFieldLink('ar-url');applyEditSize(fsCurrentSize);
+  refreshFieldLink('ar-url');applyEditSize(fsCurrentSize);openedOn('modal-artifact',a);
   showModal('modal-artifact');
   setTimeout(()=>g('ar-title').focus(),100);
 }
@@ -4613,7 +4647,8 @@ function saveArtifact(){
   if(!title){gate.textContent='TITLE REQUIRED. The ledger has nothing to show without one.';g('ar-title').focus();return false;}
   if(!why){gate.textContent='NO REASON, NO CARD. Say why this artifact earned its place before it can be saved.';g('ar-why').focus();return false;}
   gate.textContent='';
-  const status=g('ar-status').value;
+  const held=editingArtifactId?artifactsList().find(x=>x.id===editingArtifactId):null;
+  const status=held&&movedElsewhere(held,'status')&&!formTouched('ar-status')?held.status:g('ar-status').value;
   const now=new Date().toISOString();
   let delivered=g('ar-delivered').value.trim();
   if(status==='delivered'&&!delivered)delivered=homeDate(new Date());
@@ -4622,7 +4657,12 @@ function saveArtifact(){
   const wasEdit=!!editingArtifactId;
   if(wasEdit){
     const a=artifactsList().find(x=>x.id===editingArtifactId);
-    if(a){Object.assign(a,data,{updated:now});setArtifactStatus(a,status,now);}
+    if(a){
+      keepElsewhere('artifacts',a,data,{title:'ar-title',type:'ar-type',url:'ar-url',forWhom:'ar-forwhom',delivered:'ar-delivered',whyItEarned:'ar-why',outcome:'ar-outcome',openedCardId:'ar-opened',notes:'ar-notes'});
+      const other=movedElsewhere(a,'status')&&a.status!==status?storyOf('artifacts',a):null;
+      Object.assign(a,data,{updated:now});setArtifactStatus(a,status,now);
+      if(other)askField('artifacts',a,'status',storyOf('artifacts',a),other);
+    }
   }else{
     artifactsList().push(normalizeArtifact(Object.assign({id:uid(),created:now,updated:now,status:status,statusHistory:[{status:status,timestamp:now}]},data)));
   }
@@ -4635,7 +4675,7 @@ function deleteArtifact(){
   if(!editingArtifactId)return;
   const a=artifactsList().find(x=>x.id===editingArtifactId);if(!a)return;
   if(!confirm('Delete "'+(a.title||'(untitled)')+'"? Cannot be undone.'))return;
-  state.artifacts=artifactsList().filter(x=>x.id!==editingArtifactId);
+  state.artifacts=artifactsList().filter(x=>x.id!==editingArtifactId);markGone('artifacts',editingArtifactId);
   saveState();hideModal('modal-artifact');renderVault();renderOverview();
   toast('ARTIFACT DELETED','amber');
   editingArtifactId=null;
@@ -6494,7 +6534,7 @@ function deleteContact(){
   if(!editingContactId)return;
   const c=state.network.find(x=>x.id===editingContactId);if(!c)return;
   if(!confirm(`Delete ${c.name}? Cannot be undone.`))return;
-  state.network=state.network.filter(x=>x.id!==editingContactId);
+  state.network=state.network.filter(x=>x.id!==editingContactId);markGone('network',editingContactId);
   const gone=new Date().toISOString();
   eventsList().forEach(e=>{if(Array.isArray(e.met)&&e.met.includes(editingContactId)){e.met=e.met.filter(id=>id!==editingContactId);e.updatedAt=gone;}});
   saveState();hideModal('modal-contact');renderNetwork();renderOverview();
@@ -6751,7 +6791,7 @@ function deleteComm(){
   if(!editingCommId)return;
   const k=state.comms.find(x=>x.id===editingCommId);if(!k)return;
   if(!confirm(`Delete "${k.title}"?`))return;
-  state.comms=state.comms.filter(x=>x.id!==editingCommId);
+  state.comms=state.comms.filter(x=>x.id!==editingCommId);markGone('comms',editingCommId);
   saveState();hideModal('modal-comm');renderComms();renderOverview();renderMapPins();
   toast('COMMUNICATION DELETED','amber');
   clearRestore('modal-comm');
@@ -8841,6 +8881,15 @@ function scheduleStateSync(){
   if(_stateSyncTimer)clearTimeout(_stateSyncTimer);
   _stateSyncTimer=setTimeout(function(){_stateSyncTimer=null;syncStateToServer(false);},STATE_SYNC_DEBOUNCE_MS);
 }
+function takenByFile(carried){
+  var ids={},marks=listsMarks(carried),b=syncBase(),book='';
+  Object.keys(marks).forEach(function(k){ids[k.slice(k.indexOf(':')+1)]=true;});
+  saveSyncedIds(ids);
+  b.seen=marks;
+  Object.keys(b.gone).forEach(function(k){if(!marks[k])delete b.gone[k];});
+  // Kept beside the stored book only while that is still this page's own.
+  try{book=localStorage.getItem(STATE_KEY)||'';if(textMark(book)===_syncBook)keepSyncBase(book);}catch(_){}
+}
 function syncStateToServer(isRetry){
   if(_stateEndpointAlive===false||typeof fetch!=='function')return;
   // v0.7.0: a POST going out carries the whole current state, so a sync
@@ -8848,11 +8897,14 @@ function syncStateToServer(isRetry){
   // the 409 retry and a merge's owed sync from writing the same bytes twice.
   if(_stateSyncTimer){clearTimeout(_stateSyncTimer);_stateSyncTimer=null;}
   try{
-    fetch(STATE_ENDPOINT_PATH,{method:'POST',headers:{'Content-Type':'application/json'},body:buildStateSyncPayload()})
+    // v0.23.6: what this request carries is what the file has once it is
+    // accepted; a record made while it is out is not in it.
+    var body=buildStateSyncPayload(),carried=JSON.parse(body).state;
+    fetch(STATE_ENDPOINT_PATH,{method:'POST',headers:{'Content-Type':'application/json'},body:body})
       .then(function(res){
         if(res&&res.ok){
           _stateEndpointAlive=true;
-          return res.json().then(function(j){if(j&&typeof j.rev==='number'){_stateRev=j.rev;saveSyncedIds(allStateIds());}}).catch(function(){});
+          return res.json().then(function(j){if(j&&typeof j.rev==='number'){_stateRev=j.rev;takenByFile(carried);}}).catch(function(){});
         }
         if(res&&res.status===409){
           _stateEndpointAlive=true;
@@ -8888,7 +8940,215 @@ function recordTouch(r){
   if(Array.isArray(r.statusHistory))r.statusHistory.forEach(function(h){var t=h&&h.timestamp?Date.parse(h.timestamp):NaN;if(t>best)best=t;});
   return best;
 }
-function mergeRecordSlice(local,incoming,editingId,synced){
+// v0.23.6 THE MERGE KEEPS RECORDS. The page keeps, for every record, a short
+// fingerprint of each field as the file last had it: what the file carried at
+// the last merge, or what this page's last accepted save carried. Against it a
+// merge reads, field by field, which side changed. One side did: its value
+// stands. Both did: every row of a list inside the record stands; any other
+// field keeps this page's value, the other text is kept in the browser, and one line asks the person.
+// Fields that tell one story (MERGE_STORY: a card's status, its history and its
+// send date) move as one: from the side that changed any of them, or, when both
+// did, the rows joined, the newest row the status, and the line asks.
+// Beside the fingerprints stand the deletions the file has not taken yet, each
+// with its instant. Both live in this browser and never in the file, so other
+// programs write the file as they always have. Without fingerprints (a first
+// launch, storage another version wrote) the newer record wins, as before.
+var _syncBase=null,_syncBook=''; // _syncBook: the mark of the stored book this page last read or wrote
+const MERGE_ROWS=['history','touches','sources','support','met','metAt','coHosts'];
+const MERGE_STORY={ // state: the field the newest row sets; rows: its history; date: the day that goes with it
+  comms:{state:'status',rows:'statusHistory',date:'sentDate',also:[]},
+  network:{state:'tier',rows:'tierHistory',date:'',also:[]},
+  events:{state:'status',rows:'statusHistory',date:'',also:[]},
+  artifacts:{state:'status',rows:'statusHistory',date:'delivered',also:[]},
+  calls:{state:'status',rows:'statusHistory',date:'',also:['attempts','closedAt']}
+};
+function openSyncBase(){
+  // Read before the book is: the fingerprints speak only for the book they were stored with.
+  _syncBase={seen:{},gone:{}};
+  try{
+    _syncBook=textMark(localStorage.getItem(STATE_KEY)||'');
+    const b=JSON.parse(localStorage.getItem(SYNC_BASE_KEY));
+    if(isRecord(b)&&isRecord(b.gone))_syncBase.gone=b.gone;
+    if(isRecord(b)&&isRecord(b.seen)&&b.book===_syncBook)_syncBase.seen=b.seen;
+  }catch(_){}
+}
+function syncBase(){if(!_syncBase)openSyncBase();return _syncBase;}
+function keepSyncBase(book){
+  const b=syncBase();_syncBook=textMark(book);
+  try{localStorage.setItem(SYNC_BASE_KEY,JSON.stringify({book:_syncBook,seen:b.seen,gone:b.gone}));}
+  catch(_){try{localStorage.removeItem(SYNC_BASE_KEY);}catch(__){}}
+}
+function textMark(t){let h=5381,k=52711;for(let i=0;i<t.length;i++){const c=t.charCodeAt(i);h=Math.imul(h,33)^c;k=Math.imul(k,31)+c|0;}return (h>>>0).toString(36)+(k>>>0).toString(36);}
+// A field's fingerprint. Absent, null, empty text and an empty list are one
+// thing: nothing there.
+function fieldMark(v){return v===undefined||v===null||v===''||(Array.isArray(v)&&!v.length)?'':textMark(JSON.stringify(_canonicalJson(v)));}
+function recordMarks(r){
+  const out={};
+  Object.keys(r).forEach(k=>{if(k==='id'||k==='section')return;const m=fieldMark(r[k]);if(m)out[k]=m;});
+  return out;
+}
+function listsMarks(o){
+  const seen={};
+  ['comms','network','events','artifacts','calls','blockedHosts'].forEach(list=>{if(Array.isArray(o[list]))o[list].forEach(r=>{if(isRecord(r)&&r.id)seen[list+':'+r.id]=recordMarks(r);});});
+  return seen;
+}
+// Whether a record differs from its fingerprints in anything but its stamp and
+// the rooms list the page derives.
+function changedSince(r,marks){
+  const now=recordMarks(r);
+  return Object.keys(Object.assign({},now,marks)).some(k=>k!=='updatedAt'&&k!=='updated'&&k!=='metAt'&&(now[k]||'')!==(marks[k]||''));
+}
+// Two lists of rows as one: every row of either once, in the order of their instants.
+function unionRows(theirs,mine){
+  const has={};theirs.forEach(x=>{has[JSON.stringify(_canonicalJson(x))]=true;});
+  const at=x=>Date.parse((x&&(x.timestamp||x.at))||'');
+  return theirs.concat(mine.filter(x=>!has[JSON.stringify(_canonicalJson(x))])).map((x,i)=>({x:x,i:i,t:at(x)}))
+    .sort((a,b)=>isNaN(a.t)||isNaN(b.t)||a.t===b.t?a.i-b.i:a.t-b.t).map(o=>o.x);
+}
+// Both sides moved a record's story: the rows joined, the newest one the state.
+// Returns the side the result leaves out, or null when neither says otherwise.
+function joinStory(list,mine,theirs,marks,out,later){
+  const st=MERGE_STORY[list],arr=v=>Array.isArray(v)?v:[],changed=(r,k)=>fieldMark(r[k])!==(marks[k]||'');
+  out[st.rows]=unionRows(arr(theirs[st.rows]),arr(mine[st.rows]));
+  const last=out[st.rows][out[st.rows].length-1];
+  out[st.state]=(last&&last[st.state])||(later?mine:theirs)[st.state];
+  if(st.date){
+    const lastIsMine=!!last&&!arr(theirs[st.rows]).some(x=>fieldMark(x)===fieldMark(last));
+    out[st.date]=(changed(mine,st.date)&&(lastIsMine||!changed(theirs,st.date))?mine:theirs)[st.date]||'';
+  }
+  if(list==='calls'){
+    out.attempts=unionRows(arr(theirs.attempts),arr(mine.attempts));
+    out.closedAt=out.status==='closed'?[mine.closedAt||'',theirs.closedAt||''].sort().pop():'';
+  }
+  const says=r=>(changed(r,st.state)&&r[st.state]!==out[st.state]&&(list!=='calls'||(r.status==='closed')!==(out.status==='closed')))||(st.date&&changed(r,st.date)&&fieldMark(r[st.date])!==fieldMark(out[st.date]));
+  return says(theirs)?theirs:says(mine)?mine:null;
+}
+function storyOf(list,r){const st=MERGE_STORY[list];return {state:r[st.state]||'',date:st.date?r[st.date]||'':''};}
+function mergeRecord(list,mine,theirs,marks,ask){
+  const out=Object.assign({},theirs),later=recordTouch(mine)>recordTouch(theirs);
+  const take=k=>{if(mine[k]===undefined)delete out[k];else out[k]=mine[k];};
+  delete out.section;
+  const st=MERGE_STORY[list],story=st?[st.state,st.rows,st.date].concat(st.also).filter(Boolean):[];
+  const moved=r=>story.some(k=>fieldMark(r[k])!==(marks[k]||''));
+  if(moved(mine)){
+    if(!moved(theirs))story.forEach(take);
+    else{const other=joinStory(list,mine,theirs,marks,out,later);if(other)ask(st.state,storyOf(list,out),storyOf(list,other));}
+  }
+  Object.keys(Object.assign({},mine,theirs)).forEach(k=>{
+    if(k==='id'||k==='section'||story.includes(k))return;
+    const a=fieldMark(mine[k]),b=fieldMark(theirs[k]),was=marks[k]||'';
+    if(a===b||a===was)return;
+    if(b===was){take(k);return;}
+    if(MERGE_ROWS.includes(k)&&Array.isArray(mine[k])&&Array.isArray(theirs[k])){out[k]=unionRows(theirs[k],mine[k]);return;}
+    if(k==='updatedAt'||k==='updated'){if(later)take(k);return;}
+    take(k);ask(k,mine[k],theirs[k]);
+  });
+  return out;
+}
+// The lines a merge puts to the person, newest last, kept in the browser until
+// answered. A question holds both texts; a notice only says what happened.
+function mergeAsks(){try{const a=JSON.parse(localStorage.getItem(MERGE_ASKS_KEY));return Array.isArray(a)?a.filter(isRecord):[];}catch(_){return [];}}
+function setMergeAsks(list){try{localStorage.setItem(MERGE_ASKS_KEY,JSON.stringify(list));}catch(e){console.warn('merge lines not kept',e);}renderMergeAsks();}
+function mergeName(list,r){
+  const what={comms:'Card',network:'Person',events:'Room',artifacts:'Artifact',calls:'Call',blockedHosts:'Blocked host'}[list];
+  return what+' "'+String(r.title||r.name||r.company||'(untitled)')+'"';
+}
+function askField(list,rec,field,mine,theirs){
+  const same=x=>x.list===list&&x.id===rec.id&&x.field===field;
+  setMergeAsks(mergeAsks().filter(x=>!same(x)).concat([{key:uid(),list:list,id:rec.id,field:field,name:mergeName(list,rec),mine:mine===undefined?'':mine,theirs:theirs===undefined?'':theirs}]));
+}
+function tellMerge(text){setMergeAsks(mergeAsks().concat([{key:uid(),text:text}]));}
+function mergeText(field,v,list){
+  if(isRecord(v)&&'state' in v)return (list==='comms'?statusDisplay(v.state):list==='calls'?CALL_STAGE_LABELS[v.state]||'':String(v.state).toUpperCase())+(v.date?' · '+v.date:'');
+  const by=(l,k)=>{const r=(state[l]||[]).find(x=>x.id===v);return r?r[k]:v;};
+  const t=field==='contactId'?by('network','name'):field==='openedCardId'?by('comms','title'):v;
+  return t===''||t===null||t===undefined?'(empty)':typeof t==='string'?t:JSON.stringify(t);
+}
+function renderMergeAsks(){
+  const box=g('merge-asks');if(!box)return;
+  box.innerHTML=mergeAsks().map(x=>x.text
+    ?`<div class="merge-ask"><div>${esc(x.text)}</div><button class="btn muted sm" data-act="ask-seen" data-key="${esc(x.key)}">OK</button></div>`
+    :`<div class="merge-ask"><div>${esc(x.name)}: ${esc(x.list==='calls'&&x.field==='status'?'STAGE':String(x.field).toUpperCase())} was changed here and elsewhere. Which one stays?<div>In place now:</div><div class="merge-text">${esc(mergeText(x.field,x.mine,x.list))}</div><div>The other:</div><div class="merge-text">${esc(mergeText(x.field,x.theirs,x.list))}</div></div><button class="btn muted sm" data-act="ask-mine" data-key="${esc(x.key)}">KEEP THIS</button><button class="btn muted sm" data-act="ask-other" data-key="${esc(x.key)}">USE THE OTHER</button></div>`).join('');
+}
+// The other story put in place: a new act, by the one road each record has.
+function tellStory(list,rec,to){
+  if(list==='comms'){rec.sentDate=to.date;setCommStatus(rec,to.state);}
+  if(list==='network')setPersonTier(rec,to.state);
+  if(list==='events')setEventStatus(rec,to.state);
+  if(list==='artifacts'){setArtifactStatus(rec,to.state);if(to.date)rec.delivered=to.date;}
+  if(list==='calls'){if(to.state==='closed')closeCall(rec);else reopenCall(rec);}
+}
+function answerMergeAsk(act,key){
+  const x=mergeAsks().find(a=>a.key===key);if(!x)return;
+  if(act==='ask-other'){
+    flushAutosaveNow();
+    const rec=(state[x.list]||[]).find(r=>r.id===x.id);
+    if(rec){
+      const before=openFormRecords();
+      if(isRecord(x.theirs)&&'state' in x.theirs)tellStory(x.list,rec,x.theirs);
+      else rec[x.field]=x.theirs;
+      rec[x.list==='artifacts'?'updated':'updatedAt']=new Date().toISOString();
+      refreshOpenForms(before);saveState();renderAll();renderMapPins();
+    }
+  }
+  setMergeAsks(mergeAsks().filter(a=>a.key!==key));
+}
+// A deletion's mark: kept with its instant until the file no longer has the record.
+function markGone(list,id){syncBase().gone[list+':'+id]={at:new Date().toISOString()};}
+// THE OPEN FORM FOLLOWS THE MERGE. The card and the person forms write into
+// their record as one types, so a merged record goes back into the fields that
+// changed; the letters under the cursor are already in the record (the merge
+// flushes them first).
+const MERGE_FORMS={
+  comm:{modal:'modal-comm',find:()=>editingCommId&&state.comms.find(x=>x.id===editingCommId),
+    show:k=>({'k-title':k.title||'','k-person':k.person||'','k-company':k.company||'','k-direction':k.direction||'outbound','k-channel':k.channel||'email','k-target':k.target||'','k-city':k.city||'','k-hook':k.hook||'','k-sources':sourceLinesText(k.sources),'k-subject':k.subject||'','k-body':expandAppLink(k.body||''),'k-status':k.status||'draft','k-sentdate':k.sentDate||''})},
+  contact:{modal:'modal-contact',find:()=>editingContactId&&state.network.find(x=>x.id===editingContactId),
+    show:c=>({'c-name':c.name||'','c-company':c.company||'','c-website':c.website||'','c-email':c.email||'','c-channel':c.channel||'','c-city':c.city||'','c-tz':c.tz||'','c-notes':c.notes||'','c-tier':personTier(c)})}
+};
+function openFormRecords(){
+  const out={};
+  Object.keys(MERGE_FORMS).forEach(f=>{const r=MERGE_FORMS[f].find();if(r)out[f]=JSON.parse(JSON.stringify(r));});
+  return out;
+}
+function refreshOpenForms(before){
+  Object.keys(before).forEach(f=>{
+    const form=MERGE_FORMS[f],rec=form.find();if(!rec)return;
+    const was=form.show(before[f]),now=form.show(rec);
+    Object.keys(now).forEach(id=>{
+      if(was[id]===now[id]||!g(id))return;
+      g(id).value=now[id];
+      if(fsKind==='comm-edit'&&fsEditTargetId===id&&g('fs-edit-textarea'))g('fs-edit-textarea').value=now[id];
+      refreshTextLinks(id);
+    });
+    // What the form opened on moves with the merge, so a close with nothing typed stays silent.
+    const snap=_restoreSnapshots[form.modal];
+    if(snap&&snap.clone)Object.keys(Object.assign({},before[f],rec)).forEach(k=>{if(fieldMark(before[f][k])!==fieldMark(rec[k]))snap.clone[k]=rec[k];});
+    _lastAutosaveSnapshot=autosaveSnapshot(f);
+  });
+}
+// The room, call and artifact forms write on SAVE. What the form opened on is
+// kept; at the save, a field that changed elsewhere since and was not touched
+// in the form is left alone, and one changed on both sides is asked about.
+let _openedForm=null;
+function openedOn(modal,rec){
+  const vals={};g(modal).querySelectorAll('input,select,textarea').forEach(el=>{vals[el.id]=el.type==='checkbox'?el.checked:el.value;});
+  _openedForm={rec:rec?JSON.parse(JSON.stringify(rec)):null,vals:vals};
+}
+function formTouched(id){const el=g(id);return !_openedForm||(el.type==='checkbox'?el.checked:el.value)!==_openedForm.vals[id];}
+function movedElsewhere(rec,key){return !!(_openedForm&&_openedForm.rec&&_openedForm.rec.id===rec.id)&&fieldMark(rec[key])!==fieldMark(_openedForm.rec[key]);}
+function keepElsewhere(list,rec,data,fields){
+  Object.keys(fields).forEach(k=>{
+    if(!(k in data)||!movedElsewhere(rec,k))return;
+    if(!formTouched(fields[k])){delete data[k];return;}
+    if(fieldMark(rec[k])===fieldMark(data[k]))return;
+    if(Array.isArray(data[k])&&Array.isArray(rec[k])){
+      const had=(_openedForm.rec[k]||[]).map(x=>JSON.stringify(_canonicalJson(x)));
+      data[k]=unionRows(data[k],rec[k].filter(x=>!had.includes(JSON.stringify(_canonicalJson(x)))));return;
+    }
+    askField(list,rec,k,data[k],rec[k]);
+  });
+}
+function mergeRecordSlice(local,incoming,editingId,synced,base){
   // v0.7.0 THE NEWER RECORD WINS, per record, never the whole file.
   // Returns an object: records, the merged slice in the file's order with
   // tab-only records appended; localWon, true when any record
@@ -8906,12 +9166,25 @@ function mergeRecordSlice(local,incoming,editingId,synced){
   var out=incoming.map(function(f){
     incomingIds[f.id]=true;
     var mine=localById[f.id];
+    // v0.23.6: with the file's last fingerprints the two copies merge field by field.
+    var marks=base&&base.seen[base.list+':'+f.id];
+    var gone=base&&!mine&&base.gone[base.list+':'+f.id];
+    if(gone){
+      if(!(marks?changedSince(f,marks):recordTouch(f)>Date.parse(gone.at))){localWon=true;return null;}
+      delete base.gone[base.list+':'+f.id];
+      base.tell(mergeName(base.list,f)+' came back: you deleted it here, and it was changed elsewhere.');
+    }
+    if(mine&&marks){
+      var merged=mergeRecord(base.list,mine,f,marks,function(k,a,b){base.ask(f,k,a,b);});
+      if(changedSince(merged,recordMarks(f)))localWon=true;
+      return merged;
+    }
     if(editingId&&f.id===editingId&&mine)return mine;
     if(mine&&recordTouch(mine)>recordTouch(f)){localWon=true;return mine;}
     var rec=Object.assign({},f);
     delete rec.section; // computed on export, never stored (import contract)
     return rec;
-  });
+  }).filter(Boolean);
   // v0.10.0 THE DROP RULE: a record the file does not carry is dropped when
   // its id is on the sync ledger (the file had it and let it go), unless it
   // is the one open under edit; a record this tab created since its last
@@ -8919,7 +9192,11 @@ function mergeRecordSlice(local,incoming,editingId,synced){
   var dropped=[];
   local.forEach(function(r){
     if(incomingIds[r.id])return;
-    if(synced&&synced[r.id]&&!(editingId&&r.id===editingId)){dropped.push(r.id);return;}
+    var was=base&&base.seen[base.list+':'+r.id];
+    if(synced&&synced[r.id]&&!(editingId&&r.id===editingId)){
+      if(!was||!changedSince(r,was)){dropped.push(r.id);return;}
+      base.tell(mergeName(base.list,r)+' stays: it was deleted elsewhere, and you changed it here.');
+    }
     localWon=true;out.push(r);
   });
   return {records:out,localWon:localWon,dropped:dropped};
@@ -8927,23 +9204,28 @@ function mergeRecordSlice(local,incoming,editingId,synced){
 function mergeServerState(file){
   if(!file||!Array.isArray(file.comms)||!Array.isArray(file.network))return;
   if(!state)return;
+  if(_autosaveTimer&&_autosaveSurface)flushAutosaveNow(); // v0.23.6: the letters just typed are part of this page's copy
   _isMergingServerState=true;
   var owed=false;
   try{
-    var dropped=[];
+    var dropped=[],asked=[],before=openFormRecords(),marksNow=listsMarks(file);
+    var on=function(list){return {list:list,seen:syncBase().seen,gone:syncBase().gone,tell:tellMerge,ask:function(f,k,a,b){asked.push([list,f.id,k,a,b]);}};};
+    // v0.23.6: a list the file does not carry says nothing about the records in
+    // it: the page keeps its own, and the sync it owes sends them back.
+    var sent=function(list,held){if(Array.isArray(file[list]))return file[list];if(held.length)owed=true;return held.slice();};
     var take=function(res){if(res.localWon)owed=true;dropped=dropped.concat(res.dropped||[]);return res.records;};
-    state.comms=take(mergeRecordSlice(state.comms,file.comms,editingCommId,_syncedIds));
-    state.network=take(mergeRecordSlice(state.network,file.network,editingContactId,_syncedIds));
+    state.comms=take(mergeRecordSlice(state.comms,file.comms,editingCommId,_syncedIds,on('comms')));
+    state.network=take(mergeRecordSlice(state.network,file.network,editingContactId,_syncedIds,on('network')));
     state.network.forEach(function(c){normalizePerson(c);});
-    state.events=take(mergeRecordSlice(eventsList(),Array.isArray(file.events)?file.events:[],editingEventId,_syncedIds));
+    state.events=take(mergeRecordSlice(eventsList(),sent('events',eventsList()),editingEventId,_syncedIds,on('events')));
     state.events.forEach(function(e){normalizeEvent(e);});
-    state.artifacts=take(mergeRecordSlice(artifactsList(),Array.isArray(file.artifacts)?file.artifacts:[],editingArtifactId,_syncedIds));
+    state.artifacts=take(mergeRecordSlice(artifactsList(),sent('artifacts',artifactsList()),editingArtifactId,_syncedIds,on('artifacts')));
     state.artifacts.forEach(function(a){normalizeArtifact(a);});
-    state.calls=take(mergeRecordSlice(callsList(),Array.isArray(file.calls)?file.calls:[],editingCallId,_syncedIds));
+    state.calls=take(mergeRecordSlice(callsList(),sent('calls',callsList()),editingCallId,_syncedIds,on('calls')));
     state.calls.forEach(function(c){normalizeCall(c);});
     // v0.21.0: the block list merges per row like every record; a row the
     // file let go (the founder's hand in another tab) leaves by the drop rule.
-    state.blockedHosts=take(mergeRecordSlice(blockedHostsList(),Array.isArray(file.blockedHosts)?file.blockedHosts:[],null,_syncedIds));
+    state.blockedHosts=take(mergeRecordSlice(blockedHostsList(),sent('blockedHosts',blockedHostsList()),null,_syncedIds,on('blockedHosts')));
     if(syncMetLinks(new Date().toISOString()))owed=true; // v0.11.0: metAt follows the merged events; a change owes the file a sync
     state.comms.forEach(function(c){
       if(!Array.isArray(c.history))c.history=[];
@@ -8959,6 +9241,11 @@ function mergeServerState(file){
     // v0.10.0: the ledger is the file's ids as of this merge.
     var fileIds={};[file.comms,file.network,Array.isArray(file.events)?file.events:[],Array.isArray(file.artifacts)?file.artifacts:[],Array.isArray(file.calls)?file.calls:[],Array.isArray(file.blockedHosts)?file.blockedHosts:[]].forEach(function(list){list.forEach(function(r){if(r&&r.id)fileIds[r.id]=true;});});
     saveSyncedIds(fileIds);
+    // v0.23.6: the fingerprints are the file's as of this merge; a deletion the file no longer shows is taken.
+    syncBase().seen=marksNow;
+    Object.keys(syncBase().gone).forEach(function(k){if(!marksNow[k]&&Array.isArray(file[k.split(':')[0]]))delete syncBase().gone[k];});
+    asked.forEach(function(q){var r=(state[q[0]]||[]).find(function(x){return x.id===q[1];});if(r)askField(q[0],r,q[2],q[3],q[4]);});
+    refreshOpenForms(before);
     saveState(); // the ONE canonical writer persists the merge locally; the
                  // _isMergingServerState guard keeps it from echoing a POST
     renderComms();renderNetwork();renderVault();renderOverview();renderMapPins();renderBlockedHosts();
@@ -9596,13 +9883,14 @@ function fetchDossierOnLoad(){
 function wipeAll(){
   if(!confirm('WIPE ALL DATA?'))return;
   if(!confirm('Final confirmation. Wipe everything?'))return;
-  localStorage.removeItem(STATE_KEY);localStorage.removeItem(BACKUP_KEY);localStorage.removeItem(LOCK_KEY);localStorage.removeItem(SYNCED_IDS_KEY);_syncedIds=null;
+  localStorage.removeItem(STATE_KEY);localStorage.removeItem(BACKUP_KEY);localStorage.removeItem(LOCK_KEY);localStorage.removeItem(SYNCED_IDS_KEY);_syncedIds=null;localStorage.removeItem(SYNC_BASE_KEY);localStorage.removeItem(MERGE_ASKS_KEY);_syncBase={seen:{},gone:{}};renderMergeAsks();
   state=freshState();saveState();closeDrawer();renderAll();
   toast('DATA WIPED','amber');
 }
 
 function wireEvents(){
   g('btn-drawer').addEventListener('click',openDrawer);
+  g('merge-asks').addEventListener('click',e=>{const btn=e.target.closest('[data-key]');if(btn)answerMergeAsk(btn.dataset.act,btn.dataset.key);});
   document.querySelectorAll('nav.tabs button').forEach(b=>b.addEventListener('click',()=>switchTab(b.dataset.tab)));
   g('add-clock-link').addEventListener('click',openClockModal);
   g('edit-profile-link').addEventListener('click',openProfileModal);

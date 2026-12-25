@@ -146,6 +146,9 @@ var SCRIPT_ARGS=IS_NODE?process.argv.slice(2):(typeof arguments!=='undefined'?Ar
     try{
       harness=new Function(extractFn(html,'recordTouch')+'\n'+extractFn(html,'mergeRecordSlice')+'\n'+
         extractFn(html,'backfillSentDates')+'\n'+extractFn(html,'mergeServerState')+'\n'+
+        // v0.23.6: no fingerprints here, so the merge runs as it did before them
+        'var _autosaveTimer=null,_autosaveSurface=null;function syncBase(){return {seen:{},gone:{}};}function listsMarks(){return {};}'+
+        'function openFormRecords(){return {};}function refreshOpenForms(){}function tellMerge(){}function askField(){}'+
         'var state=null,_isMergingServerState=false,_syncedIds=null,_stateRev=0,syncs=0;'+
         'var editingCommId=null,editingContactId=null,editingEventId=null,editingArtifactId=null,editingCallId=null;'+
         'function eventsList(){return state.events||[];}function artifactsList(){return state.artifacts||[];}'+

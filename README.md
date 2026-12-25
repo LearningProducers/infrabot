@@ -3,7 +3,7 @@
 infrabot is a single-file HTML console for outreach, built so your AI agent
 does the researching and drafting and you do the sending. It runs on your
 machine: one HTML file, one small Python server, no build step, no
-dependencies beyond Python 3 and a browser. This README describes v0.23.5.
+dependencies beyond Python 3 and a browser. This README describes v0.23.6.
 
 ## What it does
 
@@ -447,6 +447,13 @@ Every check in `tests/` runs standalone from the repo root against the real
   own and its links follow. A file with a card or a person the page cannot
   open is refused, the message names the list and the row, and nothing is
   added; a bad room, artifact or call is counted and left out, as before.
+- **v0.23.6.** The merge keeps records: what you change in the page and what
+  another program writes to the state file both stand, field by field, an
+  open form included. When both changed the same field, yours stays and one
+  line at the top of the page shows the other and asks. A record you delete
+  stays deleted; one that was changed elsewhere since comes back, and a line
+  says so. A record made while a save is out is kept, and so is a list the
+  file leaves out.
 
 ## Licenses
 
