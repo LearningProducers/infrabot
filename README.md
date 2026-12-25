@@ -496,7 +496,8 @@ Every check in `tests/` runs standalone from the repo root against the real
   counts as it did.
 - **v0.23.15.** The word settles: when you leave a field and there is
   nothing new to save, the form's word is the last write's, SAVED or NOT
-  SAVED. It no longer stays on SAVING.
+  SAVED. It no longer stays on SAVING. A form whose record was deleted in
+  another tab says NOT SAVED.
 
 ## Licenses
 

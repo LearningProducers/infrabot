@@ -57,35 +57,35 @@
 ║  L  1682– 1894  APP_VERSION + constants: *_KEY, MAX_PRIOR_DRAFTS, TZ         ║
 ║  L  1895– 2174  COUNCIL_SYSTEM_BASE doctrine + buildSystemPrompt             ║
 ║  L  2175– 2212  g, esc, uid, toast helpers + state globals                   ║
-║  L  2213– 2829  freshState, loadState (migrations), saveState                ║
-║  L  2830– 3055  fmtClockHMS, fmtTzShort, fmtDateShort (clock formatters)     ║
-║  L  3056– 3097  launchApp (gate flow removed in v0.2.5)                      ║
-║  L  3098– 3143  populateTimezoneSelects, startLiveClock (live clock loop)    ║
-║  L  3144– 4907  switchTab, renderAll, renderOverview, renderNetwork          ║
-║  L  4908– 5029  getCommBucket + age helpers, setCommsView                    ║
-║  L  5030– 5402  AUTO_ARCHIVE_DAYS + autoArchiveStaleComms (v3.2)             ║
-║  L  5403– 5637  renderComms — full status/triage rendering                   ║
-║  L  5638– 5673  archiveComm + reviveComm                                     ║
-║  L  5674– 5857  renderReportsPanel + computeMonthStats                       ║
-║  L  5858– 6075  *** v3.3 downloadMonthReport — slim format ***               ║
-║  L  6076– 6349  MAP_W: map data — MAP_W/H, projection, polys, coords         ║
-║  L  6350– 6400  resolveStateFallback, resolveCity, pointInPolygon            ║
-║  L  6401– 6681  *** v3.3 buildMap: map render — pin builders ***             ║
-║  L  6682– 6832  showModal, hideModal, contact CRUD, logTouch, openComm       ║
-║  L  6833– 6900  *** openCityPopup (v3.3) + updateCityHint ***                ║
-║  L  6901– 7193  commitCommRecord, closeCommModal, deleteComm,                ║
+║  L  2213– 2841  freshState, loadState (migrations), saveState                ║
+║  L  2842– 3067  fmtClockHMS, fmtTzShort, fmtDateShort (clock formatters)     ║
+║  L  3068– 3109  launchApp (gate flow removed in v0.2.5)                      ║
+║  L  3110– 3155  populateTimezoneSelects, startLiveClock (live clock loop)    ║
+║  L  3156– 4919  switchTab, renderAll, renderOverview, renderNetwork          ║
+║  L  4920– 5041  getCommBucket + age helpers, setCommsView                    ║
+║  L  5042– 5414  AUTO_ARCHIVE_DAYS + autoArchiveStaleComms (v3.2)             ║
+║  L  5415– 5649  renderComms — full status/triage rendering                   ║
+║  L  5650– 5685  archiveComm + reviveComm                                     ║
+║  L  5686– 5869  renderReportsPanel + computeMonthStats                       ║
+║  L  5870– 6087  *** v3.3 downloadMonthReport — slim format ***               ║
+║  L  6088– 6361  MAP_W: map data — MAP_W/H, projection, polys, coords         ║
+║  L  6362– 6412  resolveStateFallback, resolveCity, pointInPolygon            ║
+║  L  6413– 6693  *** v3.3 buildMap: map render — pin builders ***             ║
+║  L  6694– 6844  showModal, hideModal, contact CRUD, logTouch, openComm       ║
+║  L  6845– 6912  *** openCityPopup (v3.3) + updateCityHint ***                ║
+║  L  6913– 7205  commitCommRecord, closeCommModal, deleteComm,                ║
 ║                 commPlainText / COPY ALL helpers                             ║
 ║                 + councilTranscriptText / downloadCouncilTranscript (v4.1.0) ║
-║  L  7194– 7308  *** INSIGHT VAULT *** — render/open/save/delete              ║
-║  L  7309– 7339  saveProfile + clock save/remove                              ║
-║  L  7340– 7493  openCouncil, closeCouncil, refreshUI, renderStream           ║
-║  L  7494– 7731  buildCouncilContext (system+profile+body+intel)              ║
-║  L  7732– 7986  callGroq, fireSlot, clearCouncilHistory, wipeMem             ║
-║  L  7987– 8405  TTS (Web Speech) + Memory Inspector modal                    ║
-║  L  8406– 8769  EXPAND TO FULLSCREEN OVERLAY — open/close/render/size        ║
-║  L  8770– 8781  initCrewBlock, drawer toggle, crew status                    ║
-║  L  8782– 8827  saveGroqKey, clearGroqKey                                    ║
-║  L  8828– 10415  exportAll, importJson, wipeAll                              ║
+║  L  7206– 7320  *** INSIGHT VAULT *** — render/open/save/delete              ║
+║  L  7321– 7351  saveProfile + clock save/remove                              ║
+║  L  7352– 7505  openCouncil, closeCouncil, refreshUI, renderStream           ║
+║  L  7506– 7743  buildCouncilContext (system+profile+body+intel)              ║
+║  L  7744– 7998  callGroq, fireSlot, clearCouncilHistory, wipeMem             ║
+║  L  7999– 8417  TTS (Web Speech) + Memory Inspector modal                    ║
+║  L  8418– 8781  EXPAND TO FULLSCREEN OVERLAY — open/close/render/size        ║
+║  L  8782– 8793  initCrewBlock, drawer toggle, crew status                    ║
+║  L  8794– 8839  saveGroqKey, clearGroqKey                                    ║
+║  L  8840– 10427  exportAll, importJson, wipeAll                              ║
 ║  ·  v4.7.0 READ LOOP: parseDossierText + additiveImportComms +              ║
 ║      importDraftsFile + fetchDossierOnLoad (before wipeAll; grep by name)    ║
 ║  ·  v0.2.0 STATUS MIRROR: buildStatusMirror + exportStatusMirror            ║
@@ -540,8 +540,8 @@
 ║  ·  v0.23.15 THE WORD SETTLES: leaving a field after its text was kept no    ║
 ║      longer leaves the form's word on SAVING. It goes back to the word of    ║
 ║      the form's last write, SAVED or NOT SAVED, or to the one the form       ║
-║      opened with. tests/saved_kept_check.js, L1 to L6.                       ║
-║  L 10416– 10778  wireEvents + DOMContentLoaded boot                          ║
+║      opened with. tests/saved_kept_check.js, L1 to L10.                      ║
+║  L 10428– 10790  wireEvents + DOMContentLoaded boot                          ║
 ║                                                                              ║
 ║  ── DOCTRINE LOCK ───────────────────────────────────────────────────        ║
 ║  · L ranges computed by tests/file_map_check.js --write on every ship        ║
@@ -2582,7 +2582,16 @@ function formSaved(kind){_formWrote[kind]=true;showKept(kind);}
 // v0.23.15: a field that is left, or a letter taken back, asks for a write and
 // brings nothing new to it. The word is then the form's last write's, or the one
 // the form opened with; never SAVING, which would wait for a write that is not coming.
-function nothingNew(kind){if(_formWrote[kind])showKept(kind);else resetAutosaveIndicator(kind);return 'noop';}
+// SAVED is said only for what the form holds: a form whose record is gone reads
+// NOT SAVED, and a clock with no label, which nothing keeps, the opening word.
+function nothingNew(kind){
+  const cfg=AUTOSAVE_SURFACES[kind],id=cfg.editId();
+  _wordTurn[kind]=(_wordTurn[kind]||0)+1; // an earlier write's late answer no longer has the word
+  if(cfg.store&&id&&!cfg.store().some(r=>r.id===id))setAutosaveState(kind,'error');
+  else if(_formWrote[kind]&&(kind!=='clock'||autosaveRequiredMet(cfg,autosaveReadFields(cfg))))showKept(kind);
+  else openingWord(kind);
+  return 'noop';
+}
 
 // The debounced trigger every watched field calls. Single shared timer; the last
 // keystroke wins (CW §2 debounce-after-last-keystroke). _isRestoringFields short-
@@ -2645,7 +2654,7 @@ function runAutosave(surfaceKey){
     // EXISTING record: write watched fields straight in. NO history snapshot here
     // (D2a moved that to council-fire), NO statusHistory, NO triage follow.
     const rec=cfg.store().find(x=>x.id===editId);
-    if(!rec){return 'noop';} // record vanished, don't recreate from a stale form
+    if(!rec)return nothingNew(surfaceKey); // record vanished, don't recreate from a stale form
     autosaveApplyFields(surfaceKey,cfg,rec,vals);
     rec.updatedAt=new Date().toISOString();
     // v0.23.9: a send taken back clears the day in the form as on the card.
@@ -2782,6 +2791,9 @@ function clearPromptDraft(){
 let _autosaveFadeTimer=null;
 function resetAutosaveIndicator(surfaceKey){
   _formWrote[surfaceKey]=false;
+  openingWord(surfaceKey);
+}
+function openingWord(surfaceKey){
   const el=g('autosave-'+surfaceKey);if(!el)return;
   if(_autosaveFadeTimer){clearTimeout(_autosaveFadeTimer);_autosaveFadeTimer=null;}
   el.classList.remove('as-pending','as-saved','as-error');

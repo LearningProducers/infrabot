@@ -231,6 +231,30 @@ var AUTOSAVE=600; // the form's own wait is under this; the server's is over it
     p=await open(null,second());var n=p.run('state.insights.length');p.run('openInsightModal()');type(p,'i-note','x');type(p,'i-note','');p.runTimers(AUTOSAVE);await quiet();
     return p.run('state.insights.length')===n&&label(p,'insight')==='AUTOSAVE ON'||[p.run('state.insights.length')-n,label(p,'insight')].join(' / ');
   });
+  await attempt('L7 a clock is kept, its label is emptied and another zone chosen: the word is the opening one, also when the field is left again',async function(){
+    p=await open(null,second());p.run('openClockModal()');var n=p.run('state.worldClocks.length');type(p,'clock-label','Fixture clock');p.runTimers(AUTOSAVE);await quiet();var at=label(p,'clock');
+    type(p,'clock-label','');p.el('clock-tz').value='Asia/Tokyo';leave(p,'clock-tz');await quiet();var once=label(p,'clock');leave(p,'clock-tz');await quiet();
+    return at==='SAVED'&&once==='AUTOSAVE ON'&&label(p,'clock')===once&&p.run('state.worldClocks.length')===n+1||[at,once,label(p,'clock'),p.run('state.worldClocks.length')-n].join(' / ');
+  });
+  await attempt('L8 the same while the second store takes its time: its late answer does not say SAVED for the emptied form',async function(){
+    idb=second();p=await open(null,idb);p.ls.mode='refuses';idb.mode='holds';p.run('openClockModal()');type(p,'clock-label','Fixture clock');p.runTimers(AUTOSAVE);await quiet();
+    type(p,'clock-label','');leave(p,'clock-label');await quiet();idb.release();await quiet();return label(p,'clock')==='AUTOSAVE ON'||label(p,'clock');
+  });
+  var GONE=[['comm',"openCommModal('k2')",'k-hook',"editingCommId='k2';deleteComm()",'comms','k2'],['contact',"openContactModal('p1')",'c-notes',"editingContactId='p1';deleteContact()",'network','p1'],['insight',"openInsightModal('i1')",'i-note',"editingInsightId='i1';deleteInsight()",'insights','i1']];
+  for(var gone of GONE)await (async function(kind,opens,id,deletes,list,rec){
+    async function goneElsewhere(){
+      p=await open(null,second());p.run(opens);type(p,id,'Typed');p.runTimers(AUTOSAVE);await quiet();var at=label(p,kind);
+      q=await open(p.ls,second());q.run(deletes);p.run('saveState()');await quiet();
+      if(at!=='SAVED'||p.run('state.'+list+'.some(function(r){return r.id==="'+rec+'";})'))throw new Error('the check did not reach its case: '+at);
+    }
+    await attempt('L9 '+kind+': kept, then deleted in another tab, and the field is left: the word is NOT SAVED',async function(){
+      await goneElsewhere();leave(p,id);await quiet();return label(p,kind)==='NOT SAVED'&&p.el(id).value==='Typed'||label(p,kind);
+    });
+    await attempt('L10 '+kind+': the same with new text: NOT SAVED, and the deleted record stays deleted',async function(){
+      await goneElsewhere();type(p,id,'Typed on');p.runTimers(AUTOSAVE);await quiet();
+      return label(p,kind)==='NOT SAVED'&&!p.run('state.'+list+'.some(function(r){return r.id==="'+rec+'";})')||label(p,kind);
+    });
+  })(gone[0],gone[1],gone[2],gone[3],gone[4],gone[5]);
 
   // --- V: the state file ------------------------------------------------------------------------
   async function served(){srv=server();p=await open(null,second(),srv);p.runTimers();await quiet();p.runTimers(5000);await quiet();}
