@@ -85,7 +85,7 @@
 ║  L  8105– 8468  EXPAND TO FULLSCREEN OVERLAY — open/close/render/size        ║
 ║  L  8469– 8480  initCrewBlock, drawer toggle, crew status                    ║
 ║  L  8481– 8525  saveGroqKey, clearGroqKey                                    ║
-║  L  8526– 9890  exportAll, importJson, wipeAll                               ║
+║  L  8526– 9924  exportAll, importJson, wipeAll                               ║
 ║  ·  v4.7.0 READ LOOP: parseDossierText + additiveImportComms +              ║
 ║      importDraftsFile + fetchDossierOnLoad (before wipeAll; grep by name)    ║
 ║  ·  v0.2.0 STATUS MIRROR: buildStatusMirror + exportStatusMirror            ║
@@ -493,7 +493,7 @@
 ║      the person in one line at the top (#merge-asks). A deletion is marked   ║
 ║      until the file has taken it; a record made while a save is out stays;   ║
 ║      a list the file leaves out is kept. tests/merge_keeps_check.js.         ║
-║  L  9891– 10233  wireEvents + DOMContentLoaded boot                          ║
+║  L  9925– 10267  wireEvents + DOMContentLoaded boot                          ║
 ║                                                                              ║
 ║  ── DOCTRINE LOCK ───────────────────────────────────────────────────        ║
 ║  · L ranges computed by tests/file_map_check.js --write on every ship        ║
@@ -9201,6 +9201,38 @@ function mergeRecordSlice(local,incoming,editingId,synced,base){
   });
   return {records:out,localWon:localWon,dropped:dropped};
 }
+// The file as the page keeps it. Another program may write a record with fewer
+// fields than the page does, or a source row of three; the page fills them out
+// as it reads. Filled on a copy first, a merge compares like with like, and what
+// the page fills in is never taken for a change made here. An instant the page
+// has to make up is the one it made up the first time.
+function filledFile(file){
+  const out=Object.assign({},file),fill={
+    comms:c=>{if(!Array.isArray(c.history))c.history=[];if(!Array.isArray(c.statusHistory)||!c.statusHistory.length)c.statusHistory=[{status:c.status||'draft',timestamp:c.createdAt||new Date().toISOString()}];normalizeComm(c);},
+    network:normalizePerson,events:normalizeEvent,artifacts:normalizeArtifact,calls:normalizeCall
+  };
+  Object.keys(fill).forEach(list=>{
+    if(!Array.isArray(file[list]))return;
+    const held={},st=MERGE_STORY[list],born=list==='artifacts'?'created':list==='events'||list==='calls'?'createdAt':'';
+    (Array.isArray(state[list])?state[list]:[]).forEach(r=>{if(r&&r.id)held[r.id]=r;});
+    out[list]=file[list].map(raw=>{
+      if(!isRecord(raw))return raw;
+      const r=JSON.parse(JSON.stringify(raw)),h=held[r.id],bare=!Array.isArray(r[st.rows])||!r[st.rows].length,unborn=born&&!r[born];
+      fill[list](r);
+      if(!h)return r;
+      if(unborn&&h[born])r[born]=h[born];
+      if(bare&&Array.isArray(h[st.rows])&&h[st.rows].length){
+        // No history in the file: the rows held here as of the last read, and one more when the file moved on since.
+        const was=syncBase().seen[list+':'+r.id]||{};let rows=h[st.rows];
+        for(let n=rows.length;n>0;n--)if(fieldMark(rows.slice(0,n))===was[st.rows]){rows=rows.slice(0,n);break;}
+        const row={timestamp:r.updatedAt||r.updated||new Date().toISOString()};row[st.state]=r[st.state];
+        r[st.rows]=rows[rows.length-1]&&rows[rows.length-1][st.state]===r[st.state]?rows.slice():rows.concat([row]);
+      }
+      return r;
+    });
+  });
+  return out;
+}
 function mergeServerState(file){
   if(!file||!Array.isArray(file.comms)||!Array.isArray(file.network))return;
   if(!state)return;
@@ -9208,6 +9240,9 @@ function mergeServerState(file){
   _isMergingServerState=true;
   var owed=false;
   try{
+    file.comms.forEach(function(c){if(c&&!Array.isArray(c.sources))owed=true;}); // v0.16.0: a file copy with no sources field gets them here and the sync below writes them back
+    file=filledFile(file);
+    if(backfillSentDates(file.comms,state.profile&&state.profile.homeTz))owed=true;
     var dropped=[],asked=[],before=openFormRecords(),marksNow=listsMarks(file);
     var on=function(list){return {list:list,seen:syncBase().seen,gone:syncBase().gone,tell:tellMerge,ask:function(f,k,a,b){asked.push([list,f.id,k,a,b]);}};};
     // v0.23.6: a list the file does not carry says nothing about the records in
@@ -9230,7 +9265,6 @@ function mergeServerState(file){
     state.comms.forEach(function(c){
       if(!Array.isArray(c.history))c.history=[];
       if(!Array.isArray(c.statusHistory))c.statusHistory=[{status:c.status||'draft',timestamp:c.createdAt||new Date().toISOString()}];
-      if(!Array.isArray(c.sources))owed=true; // v0.16.0: a file copy with no sources field gets them here and the sync below writes them back
       normalizeComm(c); // v0.16.0: the file's copy reads its sources too, so the merge never drops them
     });
     // v0.23.2 (#59): the file's copy of an old sent card carries no sent date, and a tie goes to the

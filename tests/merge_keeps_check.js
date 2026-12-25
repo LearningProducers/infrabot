@@ -302,6 +302,41 @@ async function agree(list){
     });
   })(list);
 
+  // --- P: records other programs write with fewer fields than the page keeps ------------------
+  for(var reopen of [false,true])await (async function(reopen){
+    await attempt('P1 source rows of three fields, written twice by a program with one corrected, the page '+(reopen?'closed and opened':'open')+' between: two rows, the new ones',async function(){
+      [a]=await pages(1);var rows=function(second){return [{claim:'First claim',url:'https://example.com/1',section:'para 1'},{claim:second,url:'https://example.com/2',section:'para 2'}];};
+      await elsewhere(function(s){var c=find(s,'comms','k1');c.sources=rows('Second claim');c.updatedAt=later();});await a.read();if(reopen)await a.open();
+      await elsewhere(function(s){var c=find(s,'comms','k1');c.sources=rows('Second claim, corrected');c.updatedAt=later();});await a.read();
+      a.run("openContactModal('p1')");a.type('c-notes','Something else');a.run("flushAutosaveNow();hideModal('modal-contact');editingContactId=null");await a.save();
+      var t=[a.rec('comms','k1'),row('comms','k1')].map(function(c){return c.sources.map(function(r){return r.claim;}).join();}).join(' | ');
+      return t==='First claim,Second claim, corrected | First claim,Second claim, corrected'&&a.asks()===''||t+' '+a.asks();
+    });
+  })(reopen);
+  var SLIM={comms:{title:'Slim card',status:'draft'},network:{name:'Slim Person'},events:{title:'Slim room',start:'2027-02-01T18:00'},artifacts:{title:'Slim piece',whyItEarned:'It did'},calls:{company:'Slim Co',hook:'Why'},blockedHosts:{name:'Slim Host'}};
+  for(list of LISTS)await (async function(list){
+    await attempt('P2 '+list+': a record of a few fields, removed by the program that wrote it, goes here too, with no line',async function(){
+      [a]=await pages(1);await elsewhere(function(s){s[list].push(Object.assign({id:'slim'},SLIM[list]));});await a.read();if(!a.rec(list,'slim'))return 'it never came';
+      await elsewhere(function(s){s[list]=s[list].filter(function(r){return r.id!=='slim';});});await a.read();var held=a.rec(list,'slim');await a.save();
+      return !held&&!row(list,'slim')&&a.asks()===''||(held?'it stayed here ':'')+(row(list,'slim')?'it is back in the file ':'')+a.asks();
+    });
+  })(list);
+  var LATER={events:['cost',25,'cost 25'],network:['company','New Co','company'],calls:['door','The desk','door'],artifacts:['outcome','meeting','outcome'],comms:['hook','A hook','hook']};
+  for(list of Object.keys(LATER))await (async function(list){
+    await attempt('P3 '+list+': '+LATER[list][2]+' written later on a record of a few fields: here and in the file after the next save',async function(){
+      [a]=await pages(1);await elsewhere(function(s){s[list].push(Object.assign({id:'slim'},SLIM[list]));});await a.read();
+      await elsewhere(function(s){find(s,list,'slim')[LATER[list][0]]=LATER[list][1];});await a.read();
+      a.run("openCommModal('k5')");a.type('k-subject','Something else');a.run('closeCommModal()');await a.save();var k=LATER[list][0];
+      return a.rec(list,'slim')[k]===LATER[list][1]&&row(list,'slim')[k]===LATER[list][1]&&a.asks()===''||JSON.stringify([a.rec(list,'slim')[k],row(list,'slim')[k],a.asks()]);
+    });
+  })(list);
+  await attempt('P4 what a person does to a record of a few fields stands through the reads that follow',async function(){
+    [a]=await pages(1);await elsewhere(function(s){s.network.push({id:'slim',name:'Slim Person'});s.events.push({id:'slim',title:'Slim room',whyThisRoom:'x'});});await a.read();await new Promise(function(r){setTimeout(r,5);});
+    a.run("changePersonTier('slim','acquaintance');quickEventStatus('slim','selected')");await new Promise(function(r){setTimeout(r,5);});
+    await a.read();await a.read();var here=a.rec('network','slim').tier+' '+a.rec('events','slim').status;await a.save();
+    return here==='acquaintance selected'&&row('network','slim').tier==='acquaintance'&&row('events','slim').status==='selected'&&a.asks()===''||here+' '+a.asks();
+  });
+
   // --- T: two pages in one browser, and a page with no record of the file yet --------------------------
   await attempt('T1 two pages on one storage: the older page\'s copy, opened again, keeps the other\'s change',async function(){
     two=await pages(1);a=two[0];b=browser(a.storage);await b.open();await b.save();
