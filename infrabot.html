@@ -85,7 +85,7 @@
 ║  L  8065– 8428  EXPAND TO FULLSCREEN OVERLAY — open/close/render/size        ║
 ║  L  8429– 8440  initCrewBlock, drawer toggle, crew status                    ║
 ║  L  8441– 8485  saveGroqKey, clearGroqKey                                    ║
-║  L  8486– 9588  exportAll, importJson, wipeAll                               ║
+║  L  8486– 9603  exportAll, importJson, wipeAll                               ║
 ║  ·  v4.7.0 READ LOOP: parseDossierText + additiveImportComms +              ║
 ║      importDraftsFile + fetchDossierOnLoad (before wipeAll; grep by name)    ║
 ║  ·  v0.2.0 STATUS MIRROR: buildStatusMirror + exportStatusMirror            ║
@@ -482,10 +482,10 @@
 ║      now and in the file. tests/import_backup_check.js.                      ║
 ║  ·  v0.23.5 THE STATE CHECK: IMPORT STATE reads the file first the way       ║
 ║      IMPORT JSON does. A row with no ID, or a number for one, gets an ID of  ║
-║      its own, never one the book holds, and its links follow; a row the page ║
-║      cannot open and the whole file is refused by list and row, nothing      ║
-║      added. tests/import_state_check.js.                                     ║
-║  L  9589– 9930  wireEvents + DOMContentLoaded boot                           ║
+║      its own, never one the book holds, and its links follow. A card or a    ║
+║      person it cannot open refuses the file, nothing added; a bad room,      ║
+║      artifact or call is counted and left out. tests/import_state_check.js.  ║
+║  L  9604– 9945  wireEvents + DOMContentLoaded boot                           ║
 ║                                                                              ║
 ║  ── DOCTRINE LOCK ───────────────────────────────────────────────────        ║
 ║  · L ranges computed by tests/file_map_check.js --write on every ship        ║
@@ -8615,6 +8615,8 @@ function additiveImportState(payload){
   var blockMoved=blocksAdded>0?applyBlockToEvents(new Date().toISOString()):0;
   var ev=importEvents(remapImportedMet(Array.isArray(payload.events)?payload.events:[],metIdMap));
   var ar=importArtifacts(Array.isArray(payload.artifacts)?payload.artifacts:[]);
+  // v0.23.5: a call's person follows the same map as a room's MET list.
+  if(Array.isArray(payload.calls))payload.calls=payload.calls.map(function(c){return c&&c.contactId&&Object.prototype.hasOwnProperty.call(metIdMap,c.contactId)?Object.assign({},c,{contactId:metIdMap[c.contactId]}):c;});
   var cl=importCalls(Array.isArray(payload.calls)?payload.calls:[]);
   var linksMoved=syncMetLinks(new Date().toISOString());
   if(addedC>0||addedN>0||ev.added>0||ev.updated>0||ar.added>0||ar.updated>0||cl.added>0||cl.updated>0||linksMoved||blocksAdded>0||blockMoved>0){saveState();renderComms();renderNetwork();renderVault();renderOverview();renderMapPins();renderBlockedHosts();}
@@ -9252,10 +9254,11 @@ const BACKUP_LISTS={
 const BACKUP_DATES=['createdAt','updatedAt','addedAt','created','updated','sentDate'];
 const isRecord=v=>!!v&&typeof v==='object'&&!Array.isArray(v);
 const isTextOrNone=v=>v===undefined||v===null||typeof v==='string';
-// A date written as milliseconds reads as its instant, any other value as itself.
+// A date written as milliseconds reads as its instant, a send date as its day at
+// home (the date box takes only a day), any other value as itself.
 function backupText(key,v){
   const at=BACKUP_DATES.includes(key)&&typeof v==='number'&&v>=1e11?new Date(v):null;
-  return at&&!isNaN(at.getTime())?at.toISOString():String(v);
+  return at&&!isNaN(at.getTime())?(key==='sentDate'?homeDate(at):at.toISOString()):String(v);
 }
 // book: the records the file is added to, when it is added and not put in their
 // place (IMPORT STATE); no number becomes an ID the book already holds.
@@ -9314,19 +9317,31 @@ function mendBackup(b,book){
   }
   return b;
 }
+// Whether the page can open a mended record.
+function recordOpens(list,r){
+  const want=BACKUP_LISTS[list];
+  return isRecord(r)&&want.text.every(k=>isTextOrNone(r[k]))&&!want.rows.some(k=>Array.isArray(r[k])&&r[k].includes(null))&&(list!=='worldClocks'||typeof r.label==='string');
+}
 // The first list or row of a mended file the page cannot open, in words, or ''.
 function recordsProblem(b,lists){
   for(const list of lists){
     if(b[list]===undefined)continue;
     if(!Array.isArray(b[list]))return list.toUpperCase()+' IS NOT A LIST';
-    const want=BACKUP_LISTS[list];
-    const at=b[list].findIndex(r=>!isRecord(r)||!want.text.every(k=>isTextOrNone(r[k]))||want.rows.some(k=>Array.isArray(r[k])&&r[k].includes(null))||(list==='worldClocks'&&typeof r.label!=='string'));
+    const at=b[list].findIndex(r=>!recordOpens(list,r));
     if(at>=0)return list.toUpperCase()+' ROW '+(at+1)+' IS NOT A RECORD THIS APP CAN OPEN';
   }
   return '';
 }
-// v0.23.5: IMPORT STATE adds the records of these lists and reads nothing else in the file.
-function stateFileProblem(b){return recordsProblem(b,['comms','network','events','artifacts','calls','blockedHosts']);}
+// v0.23.5: IMPORT STATE adds the records of six lists and reads nothing else in
+// the file. A card or a person it cannot open refuses the file; a room, an
+// artifact or a call that does is emptied, so its importer counts it as refused
+// and adds the rest.
+function stateFileProblem(b){
+  const single=['events','artifacts','calls'];
+  single.forEach(list=>{if(Array.isArray(b[list]))b[list]=b[list].map(r=>recordOpens(list,r)?r:null);});
+  const bad=single.concat('blockedHosts').find(list=>b[list]!==undefined&&!Array.isArray(b[list]));
+  return recordsProblem(b,['comms','network'])||(bad?bad.toUpperCase()+' IS NOT A LIST':'');
+}
 // Why a mended file cannot be imported, as the person reads it, or '' when it can.
 function backupProblem(b){
   if(!isRecord(b)||!Array.isArray(b.comms)||!Array.isArray(b.network))return 'THIS FILE IS NOT AN INFRABOT BACKUP';

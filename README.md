@@ -443,10 +443,10 @@ Every check in `tests/` runs standalone from the repo root against the real
   question before the replace also shows the count of cards, people and
   calls now and in the file.
 - **v0.23.5.** The state check: IMPORT STATE reads the whole file before it
-  adds any of it, the way IMPORT JSON does. A record with no ID, or a
-  number for one, gets an ID of its own and its links follow. A file with a
-  row the page cannot open is refused, the message names the list and the
-  row, and nothing is added.
+  adds any of it. A record with no ID, or a number for one, gets an ID of its
+  own and its links follow. A file with a card or a person the page cannot
+  open is refused, the message names the list and the row, and nothing is
+  added; a bad room, artifact or call is counted and left out, as before.
 
 ## Licenses
 

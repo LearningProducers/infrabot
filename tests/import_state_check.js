@@ -7,8 +7,9 @@
 // Runs the whole page through tests/page_stub.js on an invented book and picks
 // a file the way a person does. No browser, no request, no real record.
 //
-// What it pins: one row the page cannot open in each list, refused by list and
-// row with the page and the browser's storage as they were; the page's own
+// What it pins: a card or a person the page cannot open, and a list that is not
+// one, refused by name with the page and the browser's storage as they were; a
+// bad room, artifact, call or blocked host left out and the rest added; the page's own
 // state export added to an empty book, open again after a reload, and added a
 // second time with nothing new; rows of every kind with no ID or a number for
 // one, each button on its own record and each link on its own; a number that
@@ -48,18 +49,20 @@ function refused(f,want){
 }
 function row(list,n){return new RegExp('^NOT IMPORTED · '+list.toUpperCase()+' ROW '+n+' IS NOT A RECORD THIS APP CAN OPEN$');}
 function first(results){return results.filter(function(r){return r!==true;})[0]||true;}
-LISTS.forEach(function(list){
+['comms','network'].forEach(function(list){
   attempt('R1 '+list+': an empty row is refused by list and row',function(){
     var f=copy(file),n=f[list].length;f[list].push(null);return refused(f,row(list,n+1));
   });
-  if(list==='comms'||list==='calls')attempt('R1 '+list+': a row that is a word or a number is refused by list and row',function(){
-    return first(['word',7,true].map(function(v){var f=copy(file),n=f[list].length;f[list].push(v);return refused(f,row(list,n+1));}));
-  });
+});
+attempt('R1 comms: a row that is a word or a number is refused by list and row',function(){
+  return first(['word',7,true].map(function(v){var f=copy(file),n=f.comms.length;f.comms.push(v);return refused(f,row('comms',n+1));}));
+});
+LISTS.forEach(function(list){
   if(list!=='comms')attempt('R2 '+list+': present and not a list is refused by name',function(){
     return first([null,{},'x'].map(function(v){var f=copy(file);f[list]=v;return refused(f,new RegExp('^NOT IMPORTED · '+list.toUpperCase()+' IS NOT A LIST$'));}));
   });
 });
-[['comms','city',{}],['comms','status',{}],['comms','statusHistory',[null]],['network','email',true],['calls','updatedAt',{}]
+[['comms','city',{}],['comms','status',{}],['comms','statusHistory',[null]],['network','email',true]
 ].forEach(function(c){
   attempt('R3 '+c[0]+' '+c[1]+' '+JSON.stringify(c[2])+' in the last row: refused by row, the rows before it not added',function(){
     var f=copy(file),n=f[c[0]].length;f[c[0]][n-1][c[1]]=c[2];return refused(f,row(c[0],n));
@@ -112,6 +115,21 @@ attempt('I3 a number that reads like an ID the book holds stays its own record',
   var got=q.run("[state.network.filter(function(c){return c.id==='7';}).length,state.comms.filter(function(c){return c.id==='7';}).length,state.events.find(function(e){return e.title==='A new room';}).met.map(function(id){return state.network.find(function(c){return c.id===id;}).name;}).join()].join(' | ')");
   return got==='1 | 1 | Another Seven'||got;
 });
+[['events',null,'1 EVENT REFUSED'],['events',{title:'No reason'},'1 EVENT REFUSED'],['artifacts',null,'1 ARTIFACT REFUSED'],['calls',null,'1 CALL REFUSED'],['calls','word','1 CALL REFUSED'],['calls',{company:'Bad Co',hook:'h',updatedAt:{}},'1 CALL REFUSED'],['blockedHosts',null,'']].forEach(function(c){
+  attempt('I7 '+c[0]+': a bad row, '+JSON.stringify(c[1])+', is left out and the rest is added'+(c[2]?', the count said as before':''),function(){
+    var f=copy(file);f[c[0]].unshift(c[1]);var p=added(f),got=p.reloaded.run(COUNT);
+    return got!=='[5,2,4,2,3,1]'?got:p.toasts.join('|').indexOf(c[2])>=0||p.toasts.join('|');
+  });
+});
+attempt('I8 a call\'s person who is in the book already: the call points at the book\'s own',function(){
+  var b=empty();b.network=[Object.assign(copy(file.network[0]),{id:'held',name:'Held already'})];
+  var f=copy(file);f.calls[0].contactId=f.network[0].id;f.events[0].met=[f.network[0].id];
+  var q=added(f,b).reloaded;return q.run("state.calls[0].contactId+'|'+state.events[0].met.join()")==='held|held'||q.run("state.calls[0].contactId+'|'+state.events[0].met.join()");
+});
+attempt('I9 a send date written as milliseconds is the day at home, as the date box takes it',function(){
+  var f=copy(file);f.comms[1].sentDate=Date.parse('2026-12-02T03:30:00Z');f.comms[1].status='replied';
+  var q=added(f).reloaded;q.run('openCommModal('+JSON.stringify(f.comms[1].id)+')');return q.el('k-sentdate').value==='2026-12-01'||q.el('k-sentdate').value;
+});
 attempt('I4 a file with cards alone is added',function(){var got=added({comms:copy(file.comms)}).reloaded.run(COUNT);return got==='[5,0,0,0,0,0]'||got;});
 attempt('I5 a whole backup is read for its records only: a part this door never uses does not stop it',function(){
   var b=stub.book(' two','');b.insights=[null];b.profile=null;var got=added(b).reloaded.run('state.comms.length+","+state.insights.length');return got==='5,0'||got;
@@ -140,7 +158,7 @@ LISTS.forEach(function(list){
       }catch(e){return e.message;}
     };
     var bad=FORMS.map(function(form){
-      var ok=Object.keys(file[list][0]).filter(function(k){return home.run('stateFileProblem(mendBackup('+JSON.stringify(made([k],form))+'))')==='';});
+      var ok=Object.keys(file[list][0]).filter(function(k){return home.run('(function(f){return stateFileProblem(f)===""&&f.'+list+'[0]!==null;})(mendBackup('+JSON.stringify(made([k],form))+'))');});
       took+=ok.length;
       var ride=ok.filter(function(k){return ASKED.indexOf(k)<0;}),alone=ok.filter(function(k){return ASKED.indexOf(k)>=0;});
       if(ride.length&&opens(ride,form,true))alone=alone.concat(ride);
