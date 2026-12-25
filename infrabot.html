@@ -66,26 +66,26 @@
 ║  L  5022– 5394  AUTO_ARCHIVE_DAYS + autoArchiveStaleComms (v3.2)             ║
 ║  L  5395– 5629  renderComms — full status/triage rendering                   ║
 ║  L  5630– 5665  archiveComm + reviveComm                                     ║
-║  L  5666– 5845  renderReportsPanel + computeMonthStats                       ║
-║  L  5846– 6063  *** v3.3 downloadMonthReport — slim format ***               ║
-║  L  6064– 6337  MAP_W: map data — MAP_W/H, projection, polys, coords         ║
-║  L  6338– 6388  resolveStateFallback, resolveCity, pointInPolygon            ║
-║  L  6389– 6669  *** v3.3 buildMap: map render — pin builders ***             ║
-║  L  6670– 6820  showModal, hideModal, contact CRUD, logTouch, openComm       ║
-║  L  6821– 6888  *** openCityPopup (v3.3) + updateCityHint ***                ║
-║  L  6889– 7181  commitCommRecord, closeCommModal, deleteComm,                ║
+║  L  5666– 5849  renderReportsPanel + computeMonthStats                       ║
+║  L  5850– 6067  *** v3.3 downloadMonthReport — slim format ***               ║
+║  L  6068– 6341  MAP_W: map data — MAP_W/H, projection, polys, coords         ║
+║  L  6342– 6392  resolveStateFallback, resolveCity, pointInPolygon            ║
+║  L  6393– 6673  *** v3.3 buildMap: map render — pin builders ***             ║
+║  L  6674– 6824  showModal, hideModal, contact CRUD, logTouch, openComm       ║
+║  L  6825– 6892  *** openCityPopup (v3.3) + updateCityHint ***                ║
+║  L  6893– 7185  commitCommRecord, closeCommModal, deleteComm,                ║
 ║                 commPlainText / COPY ALL helpers                             ║
 ║                 + councilTranscriptText / downloadCouncilTranscript (v4.1.0) ║
-║  L  7182– 7296  *** INSIGHT VAULT *** — render/open/save/delete              ║
-║  L  7297– 7327  saveProfile + clock save/remove                              ║
-║  L  7328– 7481  openCouncil, closeCouncil, refreshUI, renderStream           ║
-║  L  7482– 7719  buildCouncilContext (system+profile+body+intel)              ║
-║  L  7720– 7974  callGroq, fireSlot, clearCouncilHistory, wipeMem             ║
-║  L  7975– 8393  TTS (Web Speech) + Memory Inspector modal                    ║
-║  L  8394– 8757  EXPAND TO FULLSCREEN OVERLAY — open/close/render/size        ║
-║  L  8758– 8769  initCrewBlock, drawer toggle, crew status                    ║
-║  L  8770– 8815  saveGroqKey, clearGroqKey                                    ║
-║  L  8816– 10403  exportAll, importJson, wipeAll                              ║
+║  L  7186– 7300  *** INSIGHT VAULT *** — render/open/save/delete              ║
+║  L  7301– 7331  saveProfile + clock save/remove                              ║
+║  L  7332– 7485  openCouncil, closeCouncil, refreshUI, renderStream           ║
+║  L  7486– 7723  buildCouncilContext (system+profile+body+intel)              ║
+║  L  7724– 7978  callGroq, fireSlot, clearCouncilHistory, wipeMem             ║
+║  L  7979– 8397  TTS (Web Speech) + Memory Inspector modal                    ║
+║  L  8398– 8761  EXPAND TO FULLSCREEN OVERLAY — open/close/render/size        ║
+║  L  8762– 8773  initCrewBlock, drawer toggle, crew status                    ║
+║  L  8774– 8819  saveGroqKey, clearGroqKey                                    ║
+║  L  8820– 10407  exportAll, importJson, wipeAll                              ║
 ║  ·  v4.7.0 READ LOOP: parseDossierText + additiveImportComms +              ║
 ║      importDraftsFile + fetchDossierOnLoad (before wipeAll; grep by name)    ║
 ║  ·  v0.2.0 STATUS MIRROR: buildStatusMirror + exportStatusMirror            ║
@@ -534,10 +534,10 @@
 ║      too. tests/error_text_check.js, S1.                                     ║
 ║  ·  v0.23.14 NEW CARDS SHOW THEIR SENDS: a card made from this version on    ║
 ║      carries historyWhole, since every move writes its row. With no sent     ║
-║      row it was never sent, whatever day it was planned for. A card with no  ║
+║      row and no reply it was never sent, whatever its day. A card with no    ║
 ║      mark counts as before and gets none. The page and reconcile.py keep     ║
-║      the one rule. tests/send_cases.json, tests/real_sends_check.js, W1-W5.  ║
-║  L 10404– 10754  wireEvents + DOMContentLoaded boot                          ║
+║      the one rule. tests/send_cases.json, tests/real_sends_check.js, W1-W9.  ║
+║  L 10408– 10767  wireEvents + DOMContentLoaded boot                          ║
 ║                                                                              ║
 ║  ── DOCTRINE LOCK ───────────────────────────────────────────────────        ║
 ║  · L ranges computed by tests/file_map_check.js --write on every ship        ║
@@ -5743,8 +5743,8 @@ function sendWalk(rows){
   return {live:live,end:end,ever:ever,next:next};
 }
 // v0.23.14 A WHOLE HISTORY. A card made from this version on carries historyWhole:
-// every move it makes writes its row, so with no sent row it was never sent, and
-// the reading of old cards below is not for it. The rows must still bear it out:
+// every move it makes writes its row, so with no sent row and no reply it was
+// never sent, and the reading of old cards below is not for it. The rows must still bear it out:
 // the last one is the card's status, and a sweep, which moves only a sent card,
 // comes straight after a sent row. A card a program moved with no row, and a card
 // with no mark, are read as old cards are.
@@ -5771,9 +5771,13 @@ function sentRecord(c){
     if(onDay&&!(next&&s!=='sent'&&starts>Date.parse(end)))return onDay;
     const ym=localYearMonth(live.timestamp);return ym?{ym:ym,when:live.timestamp}:null;
   }
+  if(c.historyWhole===true&&historyIsWhole(c)){
+    // No sent row stands. A reply says that something was sent, and so does a card first logged as quiet
+    // or closed: the day on the card is that send's, unless it is later than the reply or that first row.
+    const said=rows.filter(e=>e.status==='replied').pop()||(rows[0].status==='ghosted'||rows[0].status==='dead'?rows[0]:null);
+    return said&&!(starts>Date.parse(said.timestamp))?onDay:null;
+  }
   if(back)return null;
-  // Logged late, with no draft before it: the day it was given is its send's.
-  if(historyIsWhole(c))return rows.every(e=>e.status==='replied'||e.status==='ghosted'||e.status==='dead')?onDay:null;
   if(!onDay||s==='sent'||s==='replied')return onDay;
   if(s!=='ghosted'&&s!=='dead')return null;
   if(rows.some(e=>e.auto))return onDay;
@@ -10486,6 +10490,15 @@ function wireEvents(){
     if(el.value!=='ghosted'||!k||(snap&&snap.wasNew)||k.status==='ghosted'||sentRecord(k))return;
     el.value=k.status||'draft';toast('NEVER SENT · MARK IT SENT FIRST','err');
   });
+  // v0.23.14: a new card marked replied counts by its sent row, or by a day typed that is not ahead. With
+  // neither, the form says so, when the status is picked and when the day is changed.
+  ['k-status','k-sentdate'].forEach(id=>g(id).addEventListener('change',()=>{
+    if(g('k-status').value!=='replied'||g('k-direction').value==='inbound')return;
+    const k=state.comms.find(x=>x.id===editingCommId)||{status:'replied',historyWhole:true,statusHistory:[{status:'replied',timestamp:new Date().toISOString()}]};
+    if(!k.historyWhole)return;
+    const as=Object.assign(JSON.parse(JSON.stringify(k)),{sentDate:g('k-sentdate').value});setCommStatus(as,'replied');
+    if(!sentRecord(as))toast('NO SEND DAY · MARK IT SENT TO COUNT IT','amber');
+  }));
   // v0.5.2 COMM SEARCH: the box and its results live outside comms-body (static
   // HTML), so they get their own wiring; a result row carries the card id.
   g('comm-search').addEventListener('input',renderCommSearch);

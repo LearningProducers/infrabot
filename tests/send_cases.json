@@ -1107,5 +1107,221 @@
    }
   ],
   "day": "2026-03-03"
+ },
+ {
+  "what": "history whole: a draft marked replied, its day before the reply",
+  "status": "replied",
+  "sentDate": "2026-03-05",
+  "statusHistory": [
+   {
+    "status": "draft",
+    "timestamp": "2026-03-01T18:00:00.000Z"
+   },
+   {
+    "status": "replied",
+    "timestamp": "2026-03-09T18:00:00.000Z"
+   }
+  ],
+  "day": "2026-03-05",
+  "historyWhole": true
+ },
+ {
+  "what": "history whole: a plan marked replied, its day before the reply",
+  "status": "replied",
+  "sentDate": "2026-03-05",
+  "statusHistory": [
+   {
+    "status": "draft",
+    "timestamp": "2026-03-01T18:00:00.000Z"
+   },
+   {
+    "status": "scheduled",
+    "timestamp": "2026-03-02T18:00:00.000Z"
+   },
+   {
+    "status": "replied",
+    "timestamp": "2026-03-09T18:00:00.000Z"
+   }
+  ],
+  "day": "2026-03-05",
+  "historyWhole": true
+ },
+ {
+  "what": "history whole: a draft marked replied, on the day of the reply",
+  "status": "replied",
+  "sentDate": "2026-03-09",
+  "statusHistory": [
+   {
+    "status": "draft",
+    "timestamp": "2026-03-01T18:00:00.000Z"
+   },
+   {
+    "status": "replied",
+    "timestamp": "2026-03-09T18:00:00.000Z"
+   }
+  ],
+  "day": "2026-03-09",
+  "historyWhole": true
+ },
+ {
+  "what": "history whole: a draft marked replied, the day after the reply",
+  "status": "replied",
+  "sentDate": "2026-03-10",
+  "statusHistory": [
+   {
+    "status": "draft",
+    "timestamp": "2026-03-01T18:00:00.000Z"
+   },
+   {
+    "status": "replied",
+    "timestamp": "2026-03-09T18:00:00.000Z"
+   }
+  ],
+  "day": null,
+  "historyWhole": true
+ },
+ {
+  "what": "history whole: a draft marked replied, with no day",
+  "status": "replied",
+  "sentDate": "",
+  "statusHistory": [
+   {
+    "status": "draft",
+    "timestamp": "2026-03-01T18:00:00.000Z"
+   },
+   {
+    "status": "replied",
+    "timestamp": "2026-03-09T18:00:00.000Z"
+   }
+  ],
+  "day": null,
+  "historyWhole": true
+ },
+ {
+  "what": "history whole: the same with its day, then closed",
+  "status": "dead",
+  "sentDate": "2026-03-05",
+  "statusHistory": [
+   {
+    "status": "draft",
+    "timestamp": "2026-03-01T18:00:00.000Z"
+   },
+   {
+    "status": "replied",
+    "timestamp": "2026-03-09T18:00:00.000Z"
+   },
+   {
+    "status": "dead",
+    "timestamp": "2026-03-15T18:00:00.000Z"
+   }
+  ],
+  "day": "2026-03-05",
+  "historyWhole": true
+ },
+ {
+  "what": "history whole: the same with its day, then a draft of the next message",
+  "status": "draft",
+  "sentDate": "2026-03-05",
+  "statusHistory": [
+   {
+    "status": "draft",
+    "timestamp": "2026-03-01T18:00:00.000Z"
+   },
+   {
+    "status": "replied",
+    "timestamp": "2026-03-09T18:00:00.000Z"
+   },
+   {
+    "status": "draft",
+    "timestamp": "2026-03-15T18:00:00.000Z"
+   }
+  ],
+  "day": "2026-03-05",
+  "historyWhole": true
+ },
+ {
+  "what": "history whole: a plan closed on a day after the one it was planned for",
+  "status": "dead",
+  "sentDate": "2026-03-05",
+  "statusHistory": [
+   {
+    "status": "draft",
+    "timestamp": "2026-03-01T18:00:00.000Z"
+   },
+   {
+    "status": "scheduled",
+    "timestamp": "2026-03-02T18:00:00.000Z"
+   },
+   {
+    "status": "dead",
+    "timestamp": "2026-03-09T18:00:00.000Z"
+   }
+  ],
+  "day": null,
+  "historyWhole": true
+ },
+ {
+  "what": "history whole: taken back, then marked replied, a day typed before the reply",
+  "status": "replied",
+  "sentDate": "2026-03-07",
+  "statusHistory": [
+   {
+    "status": "sent",
+    "timestamp": "2026-03-05T18:00:00.000Z"
+   },
+   {
+    "status": "draft",
+    "timestamp": "2026-03-06T18:00:00.000Z"
+   },
+   {
+    "status": "replied",
+    "timestamp": "2026-03-09T18:00:00.000Z"
+   }
+  ],
+  "day": "2026-03-07",
+  "historyWhole": true
+ },
+ {
+  "what": "history whole: logged late as replied, with a day ahead of it",
+  "status": "replied",
+  "sentDate": "2026-03-20",
+  "statusHistory": [
+   {
+    "status": "replied",
+    "timestamp": "2026-03-09T18:00:00.000Z"
+   }
+  ],
+  "day": null,
+  "historyWhole": true
+ },
+ {
+  "what": "history whole: logged late as quiet, with a day ahead of it",
+  "status": "ghosted",
+  "sentDate": "2026-03-20",
+  "statusHistory": [
+   {
+    "status": "ghosted",
+    "timestamp": "2026-03-09T18:00:00.000Z"
+   }
+  ],
+  "day": null,
+  "historyWhole": true
+ },
+ {
+  "what": "history whole: logged late as quiet, then a draft of the next message",
+  "status": "draft",
+  "sentDate": "2026-03-02",
+  "statusHistory": [
+   {
+    "status": "ghosted",
+    "timestamp": "2026-03-09T18:00:00.000Z"
+   },
+   {
+    "status": "draft",
+    "timestamp": "2026-03-15T18:00:00.000Z"
+   }
+  ],
+  "day": "2026-03-02",
+  "historyWhole": true
  }
 ]

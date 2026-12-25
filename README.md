@@ -491,7 +491,9 @@ Every check in `tests/` runs standalone from the repo root against the real
   reads `[key]` too.
 - **v0.23.14.** New cards show their sends: a card made from this version
   on says that its history is whole, so a card never sent is no send,
-  whatever day it was planned for. A card from before counts as it did.
+  whatever day it was planned for. One marked replied without a sent row
+  counts on the day you typed, unless that day is ahead. A card from before
+  counts as it did.
 
 ## Licenses
 

@@ -134,6 +134,27 @@ attempt('W5 the mark goes through a reload, the state export, IMPORT STATE and I
   var n=p.run('state.comms.length');return out.join(' ')===[id,id+'/'+n,id+'/'+n].join(' ')||out.join(' ');
 });
 
+var SAYS='NO SEND DAY · MARK IT SENT TO COUNT IT';
+function says(p){return p.toasts.filter(function(t){return t===SAYS;}).length;}
+function asNew(status){return open([card({what:'New',status:status||'draft',sentDate:'',statusHistory:[{status:status||'draft',timestamp:'2026-12-01T18:00:00.000Z'}],historyWhole:true},0)]);}
+attempt('W6 a new card marked replied from a draft or a plan, with a day typed that is not ahead: it counts on that day, and the form says nothing',function(){
+  var bad=[];['draft','scheduled'].forEach(function(from){var p=asNew(from);moved(p,'c0','2026-12-02','replied');var d=p.run('(sentRecord(state.comms[0])||{}).when');if(d!=='2026-12-02'||says(p))bad.push(from+' '+d+' '+says(p));});return !bad.length||bad.join('; ');
+});
+attempt('W7 with no day, or a day ahead: it does not count, and the form says so in one line, once',function(){
+  var bad=[];['','2027-08-02'].forEach(function(day){var p=asNew();moved(p,'c0',day,'replied');if(sends(p)!==0||says(p)!==1||rec(p,'c0').status!=='replied')bad.push(day+' '+sends(p)+' '+says(p)+' '+rec(p,'c0').status);});return !bad.length||bad.join('; ');
+});
+attempt('W8 the day typed after the reply is marked: a true day makes it count; a day ahead is said again',function(){
+  var p=asNew();p.run("openCommModal('c0')");type(p,'k-status','replied');p.runTimers(600);var one=[sends(p),says(p)].join();type(p,'k-sentdate','2027-08-02');p.runTimers(600);var two=[sends(p),says(p)].join();type(p,'k-sentdate','2026-12-02');p.runTimers(600);p.run('closeCommModal()');
+  var got=[one,two,[sends(p),says(p)].join()].join(' ');return got==='0,1 0,2 1,2'||got;
+});
+attempt('W9 a sent card marked replied, an old card, a new one marked sent on the line\'s word, and one that came in from outside: nothing is said of a send that counts',function(){
+  var p=asNew('sent');p.run("state.comms[0].sentDate='2026-12-01'");moved(p,'c0','2026-12-01','replied');var bad=[];if(says(p)||sends(p)!==1)bad.push('sent');
+  p=open();moved(p,'k1','','replied');if(says(p))bad.push('old');
+  p=asNew();moved(p,'c0','','sent');moved(p,'c0',rec(p,'c0').sentDate,'replied');if(says(p)||sends(p)!==1)bad.push('sent first');
+  p=asNew();p.run("state.comms[0].direction='inbound'");moved(p,'c0','','replied');if(says(p))bad.push('inbound');
+  return !bad.length||bad.join();
+});
+
 // --- Q: went quiet --------------------------------------------------------------------------
 attempt('Q1 the ARCHIVE button marks a sent card quiet, and not a planned one, whatever its day',function(){
   var p=open();p.run("state.comms.find(function(c){return c.id==='k3';}).sentDate='2026-12-01';archiveComm('k3');archiveComm('k2')");

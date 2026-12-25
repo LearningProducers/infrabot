@@ -211,10 +211,17 @@ def derive_sent(comm, history):
         if day and not (on_next and status != "sent" and begins and ends and begins > ends):
             return day
         return local_date(live.get("timestamp"))
+    if history_is_whole(comm, rows):
+        # No sent row stands. A reply says that something was sent, and so does a
+        # card first logged as quiet or closed: the day on the card is that send's,
+        # unless it is later than the reply or that first row.
+        said = [r for r in rows if r.get("status") == "replied"][-1:] or [
+            r for r in rows[:1] if r.get("status") in ("ghosted", "dead")]
+        begins = starts.astimezone() if starts else instant(given)
+        ends = instant(said[0].get("timestamp")) if said else None
+        return day if said and not (begins and ends and begins > ends) else ""
     if back:
         return ""
-    if history_is_whole(comm, rows):  # no sent row: a send only when it was logged late
-        return day if all(r.get("status") in ("replied", "ghosted", "dead") for r in rows) else ""
     if not day or status in ("sent", "replied"):
         return day
     if status not in ("ghosted", "dead"):
