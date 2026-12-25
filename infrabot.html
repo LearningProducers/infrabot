@@ -536,8 +536,8 @@
 ║      carries historyWhole, since every move writes its row. With no sent     ║
 ║      row and no reply it was never sent, whatever its day. A card with no    ║
 ║      mark counts as before and gets none. The page and reconcile.py keep     ║
-║      the one rule. tests/send_cases.json, tests/real_sends_check.js, W1-W9.  ║
-║  L 10408– 10767  wireEvents + DOMContentLoaded boot                          ║
+║      the one rule. tests/send_cases.json, tests/real_sends_check.js, W1-W11. ║
+║  L 10408– 10770  wireEvents + DOMContentLoaded boot                          ║
 ║                                                                              ║
 ║  ── DOCTRINE LOCK ───────────────────────────────────────────────────        ║
 ║  · L ranges computed by tests/file_map_check.js --write on every ship        ║
@@ -10491,13 +10491,16 @@ function wireEvents(){
     el.value=k.status||'draft';toast('NEVER SENT · MARK IT SENT FIRST','err');
   });
   // v0.23.14: a new card marked replied counts by its sent row, or by a day typed that is not ahead. With
-  // neither, the form says so, when the status is picked and when the day is changed.
+  // neither, the form says so, when the status is picked and when the day is changed. So it does for one
+  // that carries a day and is closed with no send and no reply.
   ['k-status','k-sentdate'].forEach(id=>g(id).addEventListener('change',()=>{
-    if(g('k-status').value!=='replied'||g('k-direction').value==='inbound')return;
-    const k=state.comms.find(x=>x.id===editingCommId)||{status:'replied',historyWhole:true,statusHistory:[{status:'replied',timestamp:new Date().toISOString()}]};
+    const to=g('k-status').value,day=g('k-sentdate').value;
+    if((to!=='replied'&&!(to==='dead'&&day))||g('k-direction').value==='inbound')return;
+    const k=state.comms.find(x=>x.id===editingCommId)||{status:to,historyWhole:true,statusHistory:[{status:to,timestamp:new Date().toISOString()}]};
     if(!k.historyWhole)return;
-    const as=Object.assign(JSON.parse(JSON.stringify(k)),{sentDate:g('k-sentdate').value});setCommStatus(as,'replied');
-    if(!sentRecord(as))toast('NO SEND DAY · MARK IT SENT TO COUNT IT','amber');
+    const as=Object.assign(JSON.parse(JSON.stringify(k)),{sentDate:day});setCommStatus(as,to);
+    if(sentRecord(as)||(to==='dead'&&as.statusHistory.some(e=>e&&e.status==='replied')))return;
+    toast((to==='dead'?'NEVER SENT':'NO SEND DAY')+' · MARK IT SENT TO COUNT IT','amber');
   }));
   // v0.5.2 COMM SEARCH: the box and its results live outside comms-body (static
   // HTML), so they get their own wiring; a result row carries the card id.

@@ -155,6 +155,22 @@ attempt('W9 a sent card marked replied, an old card, a new one marked sent on th
   return !bad.length||bad.join();
 });
 
+function never(p){return p.toasts.filter(function(t){return t==='NEVER SENT · MARK IT SENT TO COUNT IT';}).length;}
+attempt('W10 a new card with a day and no send, closed: it does not count, it is closed, and the form says so in one line, once',function(){
+  var bad=[];['draft','scheduled'].forEach(function(from){['2026-12-02','2027-08-02'].forEach(function(day){var p=asNew(from);moved(p,'c0',day,'dead');var got=[sends(p),never(p),says(p),rec(p,'c0').status].join();if(got!=='0,1,0,dead')bad.push(from+' '+day+' '+got);});});
+  var p=asNew();p.run("openCommModal('c0')");type(p,'k-status','dead');p.runTimers(600);var first=never(p);type(p,'k-sentdate','2026-12-02');p.runTimers(600);p.run('closeCommModal()');if(first!==0||never(p)!==1)bad.push('the day after: '+first+' '+never(p));
+  return !bad.length||bad.join('; ');
+});
+attempt('W11 nothing is said when a card closes with no day, was sent, was answered, is from before, came in from outside, or is logged late in its first sitting',function(){
+  var bad=[],p=asNew();moved(p,'c0','','dead');if(never(p))bad.push('no day');
+  p=asNew('sent');moved(p,'c0','2026-12-01','dead');if(never(p)||sends(p)!==1)bad.push('sent');
+  p=asNew();moved(p,'c0','2027-08-02','replied');moved(p,'c0','2027-08-02','dead');if(never(p))bad.push('answered');
+  p=open();moved(p,'k1','2026-12-02','dead');if(never(p))bad.push('from before');
+  p=asNew();p.run("state.comms[0].direction='inbound'");moved(p,'c0','2026-12-02','dead');if(never(p))bad.push('inbound');
+  p=open();p.run('openCommModal()');type(p,'k-title','Logged late');p.runTimers(600);type(p,'k-sentdate','2026-11-02');type(p,'k-status','dead');p.runTimers(600);p.run('closeCommModal()');if(never(p))bad.push('logged late');
+  return !bad.length||bad.join(', ');
+});
+
 // --- Q: went quiet --------------------------------------------------------------------------
 attempt('Q1 the ARCHIVE button marks a sent card quiet, and not a planned one, whatever its day',function(){
   var p=open();p.run("state.comms.find(function(c){return c.id==='k3';}).sentDate='2026-12-01';archiveComm('k3');archiveComm('k2')");
