@@ -485,6 +485,20 @@ async function agree(list){
       return got.every(function(d){return d===typed;})&&row('network','p1').notes==='A note'&&a.asks()+b.asks()===''||got.join()+' '+a.asks();
     });
   })(held);
+  // An answer that comes late leaves an older record beside the book. A tab that has read further takes nothing from it.
+  for(var what of ['send day','text'])await (async function(what){
+    await attempt('L6 a '+what+' changed twice elsewhere, and between the two another tab\'s late answer left its older record: the newer one stands, with no line',async function(){
+      two=await pages(1);a=two[0];await a.open();await a.save();b=browser(a.storage);await b.open();await b.save();await a.read();await a.save();
+      var field=what==='text'?'trail':'sentDate',old=what==='text'?'first':'2026-01-10',newer=what==='text'?'second':'2026-01-12';
+      var put=function(v){return elsewhere(function(s){var c=find(s,'comms','k1'),t=later();if(field==='sentDate'&&c.status!=='sent'){c.status='sent';c.statusHistory.push({status:'sent',timestamp:t});}c[field]=v;c.updatedAt=t;});};
+      b.run("openContactModal('p1')");b.type('c-notes','A note');b.page.runTimers(600);b.hold=function(m,n){return m==='POST'&&n==='/state';};b.page.runTimers();await b.quiet();if(!b.parked.length)return 'no save was out';
+      a.run("openCommModal('k3')");a.type('k-hook','Any edit');a.run('closeCommModal()');await a.save();
+      await put(old);await a.read();if(a.rec('comms','k1')[field]!==old)return 'the first change was not read';
+      b.parked.shift()();await b.quiet();var left=JSON.parse(a.storage.get('earthinfra_sync_base_v01')).took,at=a.run('_stateRev');if(!left||left.rev>=at)return 'no older record was left';
+      a.run('joinStoredBook()');await put(newer);await a.read();await a.save();
+      var got=[a.rec('comms','k1')[field],row('comms','k1')[field],a.asks()].join('|');return got===newer+'|'+newer+'|'||got;
+    });
+  })(what);
   await attempt('L4 answers that keep coming late do not keep the page asking for ever',async function(){
     [a]=await pages(1);var gets=0,real=a.fetch;a.page.run('var fetch_=fetch');
     a.hold=function(m,n){if(!ASKS(m,n))return false;gets++;return true;};a.run('refetchServerState()');await a.quiet();
