@@ -152,7 +152,9 @@ empty, the tab keeps them, puts them back in the file, and shows one line that
 stays until you answer: THE STATE FILE LEFT OUT N RECORDS, with KEEP THEM and
 DELETE THEM. So another program that means to delete three or more records
 will see them come back until you press DELETE THEM, and so will a second
-browser that still holds an old copy.
+browser that still holds an old copy. WIPE ALL DATA is undone the same way:
+a second browser that still holds an old copy puts the book back, and the
+line shows in that browser alone.
 
 Network calls, all of them: Groq's API, only when you use the crew; and
 GitHub, only when the launcher fast-forwards a clean `main` checkout to the
@@ -542,7 +544,8 @@ Every check in `tests/` runs standalone from the repo root against the real
   only the state file kept is still there after a reload. A state file that
   suddenly leaves out many records no longer deletes them: they are kept, and
   one line asks, KEEP THEM or DELETE THEM. A card planned for a later day and
-  marked SENT today takes today, and so does one sent again after an answer;
+  marked SENT today takes today, and so does one that was answered, put back
+  to draft or a plan, and sent again;
   a day you type stays, and a SENT taken back gives the planned day back.
   IMPORT JSON refuses a state export, which would have emptied your insights,
   profile and council threads, and its question counts those too. The day on a
