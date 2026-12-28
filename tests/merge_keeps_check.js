@@ -39,6 +39,16 @@ async function startServer(){
 }
 function file(){return JSON.parse(fs.readFileSync(stateFile,'utf8'));}
 function row(list,id){return file()[list].filter(function(r){return r.id===id;})[0];}
+// The row reconcile.py writes for a card, from the state file as it stands, in a folder of its own.
+function tracked(id){
+  var at=path.join(dir,'tracker');fs.rmSync(at,{recursive:true,force:true});fs.mkdirSync(path.join(at,'exports'),{recursive:true});
+  ['reconcile.py','tracker.csv'].forEach(function(n){fs.copyFileSync(path.join(root,n),path.join(at,n));});
+  fs.copyFileSync(stateFile,path.join(at,'exports','infrabot_state_2026-01-01.json'));
+  var env=Object.assign({},process.env);delete env.LPI_EXPORT_DIR;
+  var r=require('child_process').spawnSync('python3',['-B',path.join(at,'reconcile.py')],{cwd:at,env:env,encoding:'utf8'});if(r.status!==0)throw new Error('reconcile.py: '+r.stderr);
+  var rows=fs.readFileSync(path.join(at,'tracker.csv'),'utf8').trim().split(/\r?\n/).map(function(l){return l.split(',');}),out={};
+  (rows.filter(function(r){return r[0]===id;})[0]||[]).forEach(function(v,i){out[rows[0][i]]=v;});return out;
+}
 // Another program's write, by the rules the README gives an agent: told 409, it reads again.
 async function elsewhere(change,again){
   var s=await (await fetch(base+'/state')).json(),rev=s.rev;delete s.rev;change(s);
@@ -454,6 +464,21 @@ async function agree(list){
     [a]=await pages(1);var early=fs.readFileSync(stateFile);await elsewhere(function(s){s.comms.push({id:'after',title:'After the copy',status:'draft',updatedAt:later()});});await elsewhere(function(s){s.note='x';});await a.read();
     if(!a.rec('comms','after'))return 'the page never read it';fs.writeFileSync(stateFile,early);await a.read();return !a.rec('comms','after')&&a.run('_stateRev')===file().rev||'revision '+a.run('_stateRev')+' of '+file().rev;
   });
+  // Two tabs that hold one book in the same text: the other tab's save carries a card marked SENT here, and only
+  // then is its day typed here. The day typed is the one on the card, in the file and in the tracker.
+  for(var held of [false,true])await (async function(held){
+    await attempt('L5 a send day typed here after the other tab\'s save took the card to the file as sent today'+(held?', and before that save\'s answer came':'')+': the typed day stays, with no line',async function(){
+      two=await pages(1);a=two[0];await a.open();await a.save();b=browser(a.storage);await b.open();await b.save();await a.read();await a.save();
+      a.run("openCommModal('k2')");a.type('k-hook','Any edit');a.run('closeCommModal()');b.run("openContactModal('p1')");b.type('c-notes','A note');b.page.runTimers(600);await a.save();
+      a.run("openCommModal('k1')");a.type('k-status','sent');a.run('flushAutosaveNow()');var today=a.rec('comms','k1').sentDate,typed='2026-01-15';
+      if(held){b.hold=function(m,n){return m==='POST'&&n==='/state'&&file().comms.some(function(c){return c.id==='k1'&&c.status==='sent';});};}
+      b.page.runTimers();await b.quiet();if(row('comms','k1').sentDate!==today||(held&&!b.parked.length))return 'the other tab did not take it to the file: '+row('comms','k1').sentDate;
+      a.type('k-sentdate',typed);a.run('closeCommModal()');if(held){b.parked.shift()();await b.quiet();}
+      await a.save();await b.save();var got=[a.rec('comms','k1').sentDate,row('comms','k1').sentDate];
+      await a.open();await a.save();await b.open();await b.save();await a.read();got.push(a.rec('comms','k1').sentDate,b.rec('comms','k1').sentDate,row('comms','k1').sentDate,tracked('k1')['App Sent']);
+      return got.every(function(d){return d===typed;})&&row('network','p1').notes==='A note'&&a.asks()+b.asks()===''||got.join()+' '+a.asks();
+    });
+  })(held);
   await attempt('L4 answers that keep coming late do not keep the page asking for ever',async function(){
     [a]=await pages(1);var gets=0,real=a.fetch;a.page.run('var fetch_=fetch');
     a.hold=function(m,n){if(!ASKS(m,n))return false;gets++;return true;};a.run('refetchServerState()');await a.quiet();

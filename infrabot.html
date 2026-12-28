@@ -9260,6 +9260,16 @@ function takenByFile(carried){
   // Kept beside the stored book only while that is still this page's own.
   try{book=localStorage.getItem(STATE_KEY)||'';if(textMark(book)===_syncBook)keepSyncBase(book);}catch(_){}
 }
+// When another tab has written the book since the save went out, the fingerprints
+// are left beside it all the same, under the mark of the book they are from, for
+// a tab that built on it. sent: that mark, '' when the save was made from no stored book.
+function leaveForTabs(sent){
+  try{
+    if(!sent||textMark(localStorage.getItem(STATE_KEY)||'')===_syncBook)return;
+    var kept=JSON.parse(localStorage.getItem(SYNC_BASE_KEY));
+    if(isRecord(kept)){kept.took={book:sent,seen:syncBase().seen,rev:_stateRev};localStorage.setItem(SYNC_BASE_KEY,JSON.stringify(kept));}
+  }catch(_){}
+}
 // Answers true when the file took this page's state.
 function syncStateToServer(isRetry){
   if(_stateEndpointAlive===false||typeof fetch!=='function')return Promise.resolve(false);
@@ -9270,11 +9280,11 @@ function syncStateToServer(isRetry){
   try{
     // v0.23.6: what this request carries is what the file has once it is
     // accepted; a record made while it is out is not in it.
-    var body=buildStateSyncPayload(),carried=JSON.parse(body).state;
+    var body=buildStateSyncPayload(),carried=JSON.parse(body).state,sent=JSON.stringify(state)===_bookText?textMark(_bookText):'';
     return fetch(STATE_ENDPOINT_PATH,{method:'POST',headers:{'Content-Type':'application/json'},body:body})
       .then(function(res){
         if(res&&res.ok){
-          return res.json().then(function(j){if(j&&typeof j.rev==='number'){_stateRev=j.rev;takenByFile(carried);}},function(){}).then(function(){fileAnswered(true);return true;});
+          return res.json().then(function(j){if(j&&typeof j.rev==='number'){_stateRev=j.rev;takenByFile(carried);leaveForTabs(sent);}},function(){}).then(function(){fileAnswered(true);return true;});
         }
         if(res&&res.status===409){
           fileAnswered(false);
@@ -9330,6 +9340,9 @@ function recordTouch(r){
 // programs write the file as they always have. Without fingerprints (a first
 // launch, storage another version wrote) the newer record wins, as before.
 var _syncBase=null,_syncBook=''; // _syncBook: the mark of the stored book this page last read or wrote
+var _baseText=''; // the fingerprints as stored, as this page last read or wrote them
+var _bookMarks=[]; // the marks of the books this page has read or written, the newest last
+function knowBook(mark){if(!_bookMarks.includes(mark))_bookMarks=_bookMarks.concat(mark).slice(-50);}
 const MERGE_ROWS=['history','touches','sources','support','met','metAt','coHosts'];
 const MERGE_STORY={ // state: the field the newest row sets; rows: its history; date: the day that goes with it
   comms:{state:'status',rows:'statusHistory',date:'sentDate',also:[]},
@@ -9343,16 +9356,18 @@ function openSyncBase(){
   _syncBase={seen:{},gone:{}};
   try{
     _bookText=localStorage.getItem(STATE_KEY)||'';
-    _syncBook=textMark(_bookText);
-    const b=JSON.parse(localStorage.getItem(SYNC_BASE_KEY));
+    _syncBook=textMark(_bookText);knowBook(_syncBook);
+    _baseText=localStorage.getItem(SYNC_BASE_KEY)||'';
+    const b=JSON.parse(_baseText);
     if(isRecord(b)&&isRecord(b.gone))_syncBase.gone=b.gone;
     if(isRecord(b)&&isRecord(b.seen)&&b.book===_syncBook)_syncBase.seen=b.seen;
   }catch(_){}
 }
 function syncBase(){if(!_syncBase)openSyncBase();return _syncBase;}
 function keepSyncBase(book){
-  const b=syncBase();_syncBook=textMark(book);
-  try{localStorage.setItem(SYNC_BASE_KEY,JSON.stringify({book:_syncBook,seen:b.seen,gone:b.gone,rev:_stateRev}));}
+  const b=syncBase();_syncBook=textMark(book);knowBook(_syncBook);
+  const text=JSON.stringify({book:_syncBook,seen:b.seen,gone:b.gone,rev:_stateRev});
+  try{localStorage.setItem(SYNC_BASE_KEY,text);_baseText=text;}
   catch(_){try{localStorage.removeItem(SYNC_BASE_KEY);}catch(__){}}
 }
 function textMark(t){let h=5381,k=52711;for(let i=0;i<t.length;i++){const c=t.charCodeAt(i);h=Math.imul(h,33)^c;k=Math.imul(k,31)+c|0;}return (h>>>0).toString(36)+(k>>>0).toString(36);}
@@ -9388,8 +9403,10 @@ function aboutId(r,held){
 const BOOK_LISTS=FILE_LISTS.concat(['insights','worldClocks','posts']);
 function bookAsRead(){try{_bookText=localStorage.getItem(STATE_KEY)||'';}catch(_){}} // this tab's book takes its place on purpose
 function joinStoredBook(){
-  let raw='';try{raw=localStorage.getItem(STATE_KEY)||'';}catch(_){return;}
-  if(!raw||raw===_bookText)return;
+  let raw='',base='';try{raw=localStorage.getItem(STATE_KEY)||'';base=localStorage.getItem(SYNC_BASE_KEY)||'';}catch(_){return;}
+  if(!raw)return;
+  // The same book may stand beside newer fingerprints: another tab stored them when its save of that book reached the file.
+  if(raw===_bookText){if(base!==_baseText)adoptSyncBase(raw);return;}
   let theirs,was;
   try{theirs=JSON.parse(raw);was=JSON.parse(_bookText||'{}');}catch(_){return;}
   if(!isRecord(theirs)||!isRecord(was)||!Array.isArray(theirs.comms)||!Array.isArray(theirs.network))return;
@@ -9449,13 +9466,19 @@ function joinThreads(theirs,was){
   });
 }
 // What the other tab knew of the state file: the later revision with its
-// fingerprints, and every deletion the file has not taken.
+// fingerprints, and every deletion the file has not taken. took: the same from a
+// save whose answer came after another tab had written the book; good here when
+// this page has read or written the book that save was made from.
 function adoptSyncBase(raw){
   try{
-    const b=JSON.parse(localStorage.getItem(SYNC_BASE_KEY));
+    _baseText=localStorage.getItem(SYNC_BASE_KEY)||'';
+    const b=JSON.parse(_baseText);
+    knowBook(textMark(raw));
     if(!isRecord(b)||b.book!==textMark(raw))return;
     if(isRecord(b.gone))Object.keys(b.gone).forEach(k=>{if(!syncBase().gone[k])syncBase().gone[k]=b.gone[k];});
     if(isRecord(b.seen)&&typeof b.rev==='number'&&b.rev>_stateRev){syncBase().seen=b.seen;_stateRev=b.rev;const ids=loadSyncedIds();if(ids)_syncedIds=ids;}
+    const t=b.took;
+    if(isRecord(t)&&isRecord(t.seen)&&typeof t.rev==='number'&&t.rev>_stateRev&&_bookMarks.includes(t.book)){syncBase().seen=t.seen;_stateRev=t.rev;const ids=loadSyncedIds();if(ids)_syncedIds=ids;}
   }catch(_){}
   Object.keys(syncBase().gone).forEach(k=>{const at=k.indexOf(':'),rows=state[k.slice(0,at)];if(Array.isArray(rows)&&rows.some(r=>r.id===k.slice(at+1)))delete syncBase().gone[k];});
 }
