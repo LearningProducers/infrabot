@@ -2211,6 +2211,7 @@ let liveClockTimer=null;
 let editingContactId=null;
 let editingCommId=null;
 let editingInsightId=null;
+let _dayTyped=false; // the day in the card form's SENT DATE was typed in this sitting
 let councilContext=null;
 
 function freshState(){
@@ -2661,11 +2662,8 @@ function runAutosave(surfaceKey){
     if(!rec)return nothingNew(surfaceKey); // record vanished, don't recreate from a stale form
     autosaveApplyFields(surfaceKey,cfg,rec,vals);
     rec.updatedAt=new Date().toISOString();
-    // v0.23.9: a send taken back clears the day in the form as on the card.
-    const dayGone=surfaceKey==='comm'&&!rec.sentDate&&!!vals['k-sentdate'];
-    if(dayGone)g('k-sentdate').value='';
     saveState();
-    _lastAutosaveSnapshot=dayGone?autosaveSnapshot(surfaceKey):snap;
+    _lastAutosaveSnapshot=surfaceKey==='comm'?autosaveSnapshot(surfaceKey):snap; // the page may have moved the day
     formSaved(surfaceKey);
     return 'wrote';
   }
@@ -2716,7 +2714,9 @@ function autosaveApplyFields(surfaceKey,cfg,rec,vals){
     rec.sentDate=vals['k-sentdate']||'';
     // v0.23.2 THE COMM STATUS ACT (#59): the status moves through setCommStatus, so a flip to SENT
     // in the form appends its history entry and stamps a sent date, and the stamp shows in the field.
-    if(setCommStatus(rec,vals['k-status'])&&rec.sentDate&&!vals['k-sentdate']){const el=g('k-sentdate');if(el)el.value=rec.sentDate;}
+    // v0.23.16: any day the page puts on the card or takes off it shows in the field, or the close would write the old one back.
+    setCommStatus(rec,vals['k-status'],null,_dayTyped);
+    if(rec.sentDate!==(vals['k-sentdate']||'')){const el=g('k-sentdate');if(el)el.value=rec.sentDate;_dayTyped=false;}
   }else if(surfaceKey==='contact'){
     rec.name=(vals['c-name']||'').trim();
     rec.company=(vals['c-company']||'').trim();
@@ -5587,10 +5587,17 @@ function renderComms(){
 // statusHistory entry when the status differs from the last one, sets the status
 // and updatedAt, and stamps sentDate (the home-zone date) on a card that is SENT
 // with none. Returns whether anything moved.
-function setCommStatus(k,status,when){
+// v0.23.16 A PLANNED DAY IS NOT THE SEND DAY. A draft or a plan that is marked SENT
+// takes today when the day on it is still ahead, or is the day of an earlier send
+// that stood (it was answered, went quiet or was closed, and the card came back).
+// The day it had is kept on the row (had), and comes back when the send is taken
+// back. keepDay: a person set the day, in this sitting or by choosing it in a
+// merge question, and it stays whatever it is.
+function setCommStatus(k,status,when,keepDay){
   const st=String(status||'');
   if(!st)return false;
   if(!Array.isArray(k.statusHistory))k.statusHistory=[];
+  const planned=k.status==='draft'||k.status==='scheduled';
   beforeMove(k,st);
   const lastEntry=k.statusHistory.length?k.statusHistory[k.statusHistory.length-1]:null;
   const last=lastEntry?lastEntry.status:null;
@@ -5604,11 +5611,15 @@ function setCommStatus(k,status,when){
   // that was answered, went quiet or was closed first.
   let given=null;
   for(let i=k.statusHistory.length-1;i>=0&&k.statusHistory[i]&&k.statusHistory[i].status==='sent';i--)if(k.statusHistory[i].dated)given=k.statusHistory[i];
-  if((st==='draft'||st==='scheduled')&&given&&k.sentDate===homeDate(new Date(given.timestamp))){k.sentDate='';moved=true;}
-  let row=null;
+  if((st==='draft'||st==='scheduled')&&!keepDay&&given&&k.sentDate===homeDate(new Date(given.timestamp))){k.sentDate=given.had||'';moved=true;}
+  let row=null,had='';
+  if(st==='sent'&&planned&&!keepDay&&/^\d{4}-\d{2}-\d{2}/.test(k.sentDate)){
+    const day=k.sentDate.slice(0,10),before=sendWalk(k.statusHistory).last,at=before?new Date(before.timestamp):null;
+    if(day>homeDate(new Date(ts))||(at&&!isNaN(at)&&day<=homeDate(at))){had=k.sentDate;k.sentDate='';}
+  }
   if(st!==last){row={status:st,timestamp:ts};k.statusHistory.push(row);moved=true;}
   if(k.status!==st){k.status=st;moved=true;}
-  if(st==='sent'&&!k.sentDate){k.sentDate=homeDate(new Date(sentAt));if(row)row.dated=true;moved=true;}
+  if(st==='sent'&&!k.sentDate){k.sentDate=homeDate(new Date(had?ts:sentAt));if(row){row.dated=true;if(had)row.had=had;}moved=true;}
   if(moved)k.updatedAt=ts;
   return moved;
 }
@@ -5756,18 +5767,19 @@ function renderReportsPanel(){
 // row's instant), so the .txt report prints the date the count was bucketed by;
 // fmtDate below prints a bare date as itself.
 function sendWalk(rows){
-  let live=null,stood=null,end='',ever=false,next=false,prev='';
+  let live=null,stood=null,end='',ever=false,next=false,prev='',newest=null,last=null;
   rows.forEach(e=>{
     const s=e?e.status:'';
-    if(s==='sent'){ever=true;next=false;if(!live)live=e;}
+    if(s==='sent'){ever=true;next=false;newest=e;if(!live)live=e;}
     else if(s==='draft'||s==='scheduled'){next=true;if(prev==='sent')live=stood;}
-    else if(s==='replied'||s==='ghosted'||s==='dead'){if(prev==='sent'&&!stood){stood=live;end=e.timestamp;}}
+    else if(s==='replied'||s==='ghosted'||s==='dead'){if(prev==='sent'){last=newest;if(!stood){stood=live;end=e.timestamp;}}}
     else return;
     prev=s;
   });
   // live: the send that counts. end: when it was answered, went quiet or was
-  // closed. next: the card is on its next message, not sent yet.
-  return {live:live,end:end,ever:ever,next:next};
+  // closed. next: the card is on its next message, not sent yet. last: the latest
+  // send that was answered, went quiet or was closed.
+  return {live:live,end:end,ever:ever,next:next,last:last};
 }
 // v0.23.14 A WHOLE HISTORY. A card made from this version on carries historyWhole:
 // every move it makes writes its row, so with no sent row and no reply it was
@@ -6813,6 +6825,7 @@ function openCommModal(commId){
   g('btn-delete-comm').classList.toggle('hidden',!isEdit);
   g('btn-copy-comm').classList.toggle('hidden',!isEdit);
   _isRestoringFields=true; // suppress autosave while we populate fields (CW isRestoring guard)
+  _dayTyped=false; // a new sitting
   if(isEdit){
     const k=state.comms.find(x=>x.id===commId);if(!k){_isRestoringFields=false;return;}
     g('k-title').value=k.title||'';
@@ -6979,7 +6992,7 @@ function commitCommRecord(){
       // v0.23.2 (#59): the fields land, then the status moves through setCommStatus, the one act that
       // appends the history entry on a change and stamps a sent date on a card sent with none.
       Object.assign(k,data,{status:k.status});
-      setCommStatus(k,data.status);
+      setCommStatus(k,data.status,null,_dayTyped);
       k.updatedAt=new Date().toISOString();
       committed=true;
     }
@@ -9572,7 +9585,7 @@ function renderMergeAsks(){
 }
 // The other story put in place: a new act, by the one road each record has.
 function tellStory(list,rec,to){
-  if(list==='comms'){rec.sentDate=to.date;setCommStatus(rec,to.state);}
+  if(list==='comms'){rec.sentDate=to.date;setCommStatus(rec,to.state,null,!!to.date);}
   if(list==='network')setPersonTier(rec,to.state);
   if(list==='events')setEventStatus(rec,to.state);
   if(list==='artifacts'){setArtifactStatus(rec,to.state);if(to.date)rec.delivered=to.date;}
@@ -9692,7 +9705,7 @@ function refreshOpenForms(before){
     const was=form.show(before[f]),now=form.show(rec);
     Object.keys(now).forEach(id=>{
       if(was[id]===now[id]||!g(id))return;
-      g(id).value=now[id];
+      g(id).value=now[id];if(id==='k-sentdate')_dayTyped=false;
       if(fsKind==='comm-edit'&&fsEditTargetId===id&&g('fs-edit-textarea'))g('fs-edit-textarea').value=now[id];
       refreshTextLinks(id);
     });
@@ -10607,6 +10620,7 @@ function wireEvents(){
   // v4.0.1 — expand body to fullscreen edit
   g('btn-expand-body').addEventListener('click',openCommBodyEdit);
   g('k-city').addEventListener('input',updateCityHint);
+  ['input','change'].forEach(ev=>g('k-sentdate').addEventListener(ev,()=>{_dayTyped=!!g('k-sentdate').value;}));
   // v0.23.9: WENT QUIET takes a sent card. An outreach being logged for the first
   // time may be logged as quiet, with its day.
   g('k-status').addEventListener('change',()=>{

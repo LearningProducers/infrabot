@@ -88,7 +88,7 @@ G.confirm=function(){confirmAsked++;return true;};
 G.prompt=function(){promptAsked++;return promptAnswer;};
 ['saveState','renderComms','renderOverview','renderMapPins','scheduleAutosave','setAutosaveState',
  'flushAutosaveNow','scheduledPromptDraftSave'].forEach(function(n){G[n]=function(){};});
-G._isRestoringFields=false;
+G._isRestoringFields=false;G._dayTyped=false;
 G.state={comms:[],profile:{homeTz:'America/Chicago'}};
 
 var DAY=86400000,NOW=Date.now();

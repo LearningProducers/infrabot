@@ -171,6 +171,73 @@ attempt('W11 nothing is said when a card closes with no day, was sent, was answe
   return !bad.length||bad.join(', ');
 });
 
+// --- P: a planned day is not the send day (v0.23.16) ---------------------------------------
+// Marked SENT from a draft or a plan, a card takes today when its day is still ahead, or is the day of an earlier
+// send that stood. A day typed in this sitting stays, whatever it is; so does every other day.
+function day(p,n){return p.run('homeDate(new Date(Date.now()+'+n+'*86400000))');}
+function past(status,n){return {status:status,timestamp:new Date(Date.now()-n*86400000).toISOString()};}
+function plan(p,status,dayOn,rows){return p.run("(function(){var k=state.comms.find(function(c){return c.id==='k1';});k.status='"+status+"';k.sentDate='"+dayOn+"';k.statusHistory="+JSON.stringify(rows)+";saveState();renderComms();})()");}
+function mark(p,to,wait){p.run("openCommModal('k1')");type(p,'k-status',to);if(wait)p.runTimers(600);}
+function since(p){p.run("switchTab('comms');setCommsView('pipeline')");var m=/(-?\d+)D SINCE SENT/.exec(p.el('comms-body').textContent.split('Card k1')[1]||'');return m?m[1]:'none';}
+var ROUND=[past('draft',40),past('sent',30),past('replied',20),past('draft',10)];
+[['scheduled',true],['scheduled',false],['draft',true]].forEach(function(how){
+  attempt('P1 '+(how[0]==='draft'?'a draft with a day':'a card scheduled for')+' eight days ahead, marked SENT today'+(how[1]?'':' and closed at once')+': today, in the form and on the card, and no day below zero',function(){
+    var p=open();plan(p,how[0],day(p,8),[past('draft',3)].concat(how[0]==='draft'?[]:[past('scheduled',2)]));mark(p,'sent',how[1]);var shown=p.el('k-sentdate').value;p.run('closeCommModal()');
+    var r=rec(p,'k1');return r.sentDate===day(p,0)&&(!how[1]||shown===day(p,0))&&r.status==='sent'&&since(p)==='0'||JSON.stringify([r.sentDate,shown,since(p)]);
+  });
+});
+attempt('P2 sent 30 days ago, answered, put back to draft and SENT again today: today',function(){
+  var p=open();plan(p,'draft',day(p,-30),ROUND);mark(p,'sent',true);var shown=p.el('k-sentdate').value;p.run('closeCommModal()');var r=rec(p,'k1');return r.sentDate===day(p,0)&&shown===r.sentDate&&since(p)==='0'||JSON.stringify([r.sentDate,shown,since(p)]);
+});
+['ghosted','dead'].forEach(function(end){attempt('P2 the same when that send '+(end==='ghosted'?'went quiet':'was closed'),function(){
+  var p=open();plan(p,'scheduled',day(p,-30),[past('draft',40),past('sent',30),past(end,20),past('scheduled',10)]);mark(p,'sent',true);p.run('closeCommModal()');return rec(p,'k1').sentDate===day(p,0)||rec(p,'k1').sentDate;
+});});
+attempt('P2 a third round: the day of the second send, not only of the first, is an earlier send\'s',function(){
+  var p=open();plan(p,'draft',day(p,-9),[past('draft',40),past('sent',30),past('replied',20),past('draft',12),past('sent',9),past('replied',5),past('draft',2)]);mark(p,'sent',true);p.run('closeCommModal()');return rec(p,'k1').sentDate===day(p,0)||rec(p,'k1').sentDate;
+});
+attempt('P3 planned two days ago and marked SENT late: the planned day stays',function(){
+  var p=open();plan(p,'scheduled',day(p,-2),[past('draft',9),past('scheduled',8)]);mark(p,'sent',true);p.run('closeCommModal()');return rec(p,'k1').sentDate===day(p,-2)&&since(p)==='2'||rec(p,'k1').sentDate;
+});
+attempt('P3 the same for the next message of a card that was answered: a plan later than that send stays',function(){
+  var p=open();plan(p,'scheduled',day(p,-2),ROUND.concat([past('scheduled',8)]));mark(p,'sent',true);p.run('closeCommModal()');return rec(p,'k1').sentDate===day(p,-2)||rec(p,'k1').sentDate;
+});
+attempt('P3 a send taken back is no earlier send: the planned day of before it stays',function(){
+  var p=open();plan(p,'scheduled',day(p,-6),[past('draft',9),past('sent',5),past('scheduled',4)]);mark(p,'sent',true);p.run('closeCommModal()');return rec(p,'k1').sentDate===day(p,-6)||rec(p,'k1').sentDate;
+});
+[5,-5].forEach(function(n){['before','after'].forEach(function(when){attempt('P4 a day typed in this sitting '+when+' SENT is chosen, '+(n>0?'ahead':'past')+': it stays',function(){
+  var p=open();plan(p,'draft',n>0?day(p,8):day(p,-30),n>0?[past('draft',3)]:ROUND);p.run("openCommModal('k1')");
+  if(when==='before')type(p,'k-sentdate',day(p,n-28));if(when==='before'){p.runTimers(600);type(p,'k-sentdate',day(p,n));p.runTimers(600);}
+  type(p,'k-status','sent');p.runTimers(600);if(when==='after'){type(p,'k-sentdate',day(p,n));p.runTimers(600);}
+  var shown=p.el('k-sentdate').value;p.run('closeCommModal()');return rec(p,'k1').sentDate===day(p,n)&&shown===day(p,n)||rec(p,'k1').sentDate+' '+shown;
+});});});
+attempt('P4 the planned day itself, typed again after SENT put today there: it stays',function(){
+  var p=open();plan(p,'scheduled',day(p,8),[past('scheduled',3)]);mark(p,'sent',true);type(p,'k-sentdate',day(p,8));p.run('closeCommModal()');return rec(p,'k1').sentDate===day(p,8)||rec(p,'k1').sentDate;
+});
+attempt('P5 a day typed in an earlier sitting stays: for a draft not ahead, and for a sent card any day',function(){
+  var p=open();plan(p,'draft','',[past('draft',9)]);p.run("openCommModal('k1')");type(p,'k-sentdate',day(p,-3));p.run('closeCommModal()');mark(p,'sent',true);p.run('closeCommModal()');var one=rec(p,'k1').sentDate;
+  p.run("openCommModal('k1')");type(p,'k-sentdate',day(p,4));p.run('closeCommModal()');p.run("openCommModal('k1')");type(p,'k-hook','Another sitting');p.run('closeCommModal()');return one===day(p,-3)&&rec(p,'k1').sentDate===day(p,4)||one+' '+rec(p,'k1').sentDate;
+});
+[9,-30].forEach(function(n){attempt('P6 the other version chosen in a merge question keeps its own day, '+(n>0?'ahead':'an earlier send\'s'),function(){
+  var p=open();plan(p,'draft',day(p,1),ROUND);p.run("askField('comms',state.comms.find(function(c){return c.id==='k1';}),'status',{state:'draft',date:'"+day(p,1)+"'},{state:'sent',date:'"+day(p,n)+"'})");
+  p.el('merge-asks').querySelector('[data-act="ask-other"]').click();var r=rec(p,'k1');return r.status==='sent'&&r.sentDate===day(p,n)||r.status+' '+r.sentDate;
+});});
+['draft','scheduled'].forEach(function(to){attempt('P7 SENT pressed by mistake and taken back to '+to+' in the same sitting: the planned day is back, in the form too, and again after a second try',function(){
+  var p=open(),n=sends(p);plan(p,'scheduled',day(p,8),[past('draft',3),past('scheduled',2)]);mark(p,'sent',true);var at=p.el('k-sentdate').value;type(p,'k-status',to);p.runTimers(600);var back=p.el('k-sentdate').value;
+  type(p,'k-status','sent');p.runTimers(600);var twice=p.el('k-sentdate').value;type(p,'k-status',to);p.run('closeCommModal()');var r=rec(p,'k1');
+  return at===day(p,0)&&back===day(p,8)&&twice===day(p,0)&&r.sentDate===day(p,8)&&r.status===to&&sends(p)===n||JSON.stringify([at,back,twice,r.sentDate,r.status,sends(p)-n]);
+});});
+attempt('P7 the same for a second message: the first send\'s day is back, and the card counts on it as before',function(){
+  var p=open();plan(p,'draft',day(p,-30),ROUND);var was=p.run('JSON.stringify(sentRecord(state.comms.find(function(c){return c.id==="k1";})))');mark(p,'sent',true);type(p,'k-status','draft');p.run('closeCommModal()');
+  return rec(p,'k1').sentDate===day(p,-30)&&p.run('JSON.stringify(sentRecord(state.comms.find(function(c){return c.id==="k1";})))')===was||rec(p,'k1').sentDate;
+});
+attempt('P7 a day typed after SENT put today there, and SENT then taken back: the typed day stays',function(){
+  var p=open();plan(p,'scheduled',day(p,8),[past('scheduled',2)]);mark(p,'sent',true);type(p,'k-sentdate',day(p,3));p.runTimers(600);type(p,'k-status','draft');p.run('closeCommModal()');return rec(p,'k1').sentDate===day(p,3)||rec(p,'k1').sentDate;
+});
+attempt('P8 a new card given a day ahead and marked SENT in one sitting keeps it; a card already SENT is left alone when its form closes',function(){
+  var p=open();p.run('openCommModal()');type(p,'k-title','New one');type(p,'k-sentdate',day(p,8));p.runTimers(600);type(p,'k-status','sent');p.run('closeCommModal()');var one=JSON.parse(p.run('JSON.stringify(state.comms[state.comms.length-1])')).sentDate;
+  plan(p,'sent',day(p,8),[past('draft',3),past('sent',2)]);p.run("openCommModal('k1')");type(p,'k-hook','Typed');p.run('closeCommModal()');return one===day(p,8)&&rec(p,'k1').sentDate===day(p,8)||one+' '+rec(p,'k1').sentDate;
+});
+
 // --- Q: went quiet --------------------------------------------------------------------------
 attempt('Q1 the ARCHIVE button marks a sent card quiet, and not a planned one, whatever its day',function(){
   var p=open();p.run("state.comms.find(function(c){return c.id==='k3';}).sentDate='2026-12-01';archiveComm('k3');archiveComm('k2')");
