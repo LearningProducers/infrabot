@@ -3,7 +3,7 @@
 infrabot is a single-file HTML console for outreach, built so your AI agent
 does the researching and drafting and you do the sending. It runs on your
 machine: one HTML file, one small Python server, no build step, no
-dependencies beyond Python 3 and a browser. This README describes v0.23.15.
+dependencies beyond Python 3 and a browser. This README describes v0.23.16.
 
 ## What it does
 
@@ -537,6 +537,17 @@ Every check in `tests/` runs standalone from the repo root against the real
   settles: when you leave a field and there is nothing new to save, the
   form's word is the last write's, SAVED or NOT SAVED. It no longer stays
   on SAVING. A form whose record was deleted in another tab says NOT SAVED.
+- **v0.23.16.** Nothing lost, and the real send day. A send date typed in
+  one tab is no longer replaced by today when another tab saves. Text that
+  only the state file kept is still there after a reload. A state file that
+  suddenly leaves out many records no longer deletes them: they are kept, and
+  one line asks, KEEP THEM or DELETE THEM. A card planned for a later day and
+  marked SENT today takes today, and so does one sent again after an answer;
+  a day you type stays, and a SENT taken back gives the planned day back.
+  IMPORT JSON refuses a state export, which would have emptied your insights,
+  profile and council threads, and its question counts those too. The day on a
+  card reads SENT only when the card went out on it, else PLANNED or SEND.
+  `serve.py` sends frame headers.
 
 ## Licenses
 
