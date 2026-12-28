@@ -114,7 +114,9 @@ the list is refused at import and counted in the toast, is never shown, and
 stays on the file as it was.
 
 **Data.** The settings drawer has EXPORT JSON (the whole state), IMPORT JSON
-(a full replace), IMPORT DRAFTS (adds draft cards from a text file of
+(a full replace; it refuses a state export, which holds only part of the
+book and goes in through IMPORT STATE), IMPORT DRAFTS (adds draft cards
+from a text file of
 prospect blocks, never replaces), STATUS MIRROR (a text summary of your
 SENT and SCHEDULED decisions), and WIPE ALL DATA.
 

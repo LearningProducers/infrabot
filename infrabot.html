@@ -10294,13 +10294,17 @@ function backupProblem(b){
 }
 function backupTally(b){
   const n=(list,one,many)=>{const c=(b[list]||[]).length;return c+' '+(c===1?one:many);};
-  return n('comms','card','cards')+', '+n('network','person','people')+', '+n('calls','call','calls');
+  const threads=Object.values(isRecord(b.councilHistory)?b.councilHistory:{}).filter(t=>Array.isArray(t)&&t.length).length;
+  return n('comms','card','cards')+', '+n('network','person','people')+', '+n('calls','call','calls')+', '+n('insights','insight','insights')+', '+threads+' council thread'+(threads===1?'':'s');
 }
 function importJson(file){
   const reader=new FileReader();
   reader.onload=e=>{
     let parsed;
     try{parsed=JSON.parse(e.target.result);}catch(err){toast('INVALID JSON','err');return;}
+    // v0.23.16: a state export carries schemaVersion and no appVersion. It holds no insights, profile or council
+    // threads, so in the book's place it would empty them. A backup is not told by its profile, which may be damaged.
+    if(isRecord(parsed)&&'schemaVersion' in parsed&&!('appVersion' in parsed)){toast('THIS IS A STATE EXPORT · USE IMPORT STATE','err');return;}
     parsed=mendBackup(parsed);
     const problem=backupProblem(parsed);
     if(problem){toast('NOT IMPORTED · '+problem,'err');return;}

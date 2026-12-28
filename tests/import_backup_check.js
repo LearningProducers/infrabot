@@ -12,7 +12,8 @@
 // app cannot open in each list, the message naming the list and the row; rows
 // an agent wrote with no ID, or a number for one, through the page's own
 // export and back, every button on its own record and every link followed;
-// a refused file followed by a reload that opens; today's export, a backup in
+// a refused file followed by a reload that opens; a state export, refused
+// with the button it belongs to; today's export, a backup in
 // the shape of v0.4.7 and an empty book that all import and open again after
 // a reload; the counts in the question; the stored key and the blocked hosts
 // kept; NO leaves the book alone; and that every record the check accepts,
@@ -152,7 +153,25 @@ attempt('I3 an even older backup, with no insights, crew, posts or clocks, impor
 attempt('I4 the backup of an empty book imports',function(){var b=older();b.comms=[];b.network=[];return imports(b).again.run('state.comms.length+state.network.length')===0;});
 attempt('I5 the question keeps its sentence and shows the counts now and in the file',function(){
   var r=imports(older());
-  return r.p.confirms.join('|')==='Replace ALL current data with imported file?\n\nNow: 5 cards, 2 people, 3 calls\nIn the file: 2 cards, 1 person, 0 calls'||r.p.confirms.join('|');
+  return r.p.confirms.join('|')==='Replace ALL current data with imported file?\n\nNow: 5 cards, 2 people, 3 calls, 2 insights, 1 council thread\nIn the file: 2 cards, 1 person, 0 calls, 0 insights, 0 council threads'||r.p.confirms.join('|');
+});
+// v0.23.16: a state export holds the six lists of the state file and nothing else of the book.
+var EXPORT=/^THIS IS A STATE EXPORT · USE IMPORT STATE$/;
+attempt('E1 the page\'s own state export is refused, and nothing changes',function(){
+  var p=openBook(full());return refused(p.run('buildStateExport()'),EXPORT);
+});
+attempt('E2 the state file itself, with its rev, and an export of an earlier schema are refused the same way',function(){
+  var x=JSON.parse(openBook(full()).run('buildStateExport()')),early={schemaVersion:1,comms:x.comms,network:x.network},a=refused(JSON.stringify(Object.assign({rev:7},x)),EXPORT);
+  return a===true?refused(JSON.stringify(early),EXPORT):a;
+});
+attempt('E3 a backup is told by its appVersion: one with no profile, one with a damaged profile, and one that carries a schemaVersion too all import, insights and threads with them',function(){
+  var bad=[];[function(b){delete b.profile;},function(b){b.profile=7;},function(b){b.schemaVersion=3;}].forEach(function(f,i){
+    var b=stub.book();f(b);var got=imports(b).again.run('state.insights.length+" "+Object.keys(state.councilHistory).length');if(got!=='2 1')bad.push(i+': '+got);
+  });return !bad.length||bad.join();
+});
+attempt('E4 the question counts a thread that holds a turn, and says one insight as one',function(){
+  var b=older();b.insights=[{id:'i1',title:'One'}];b.councilHistory={'comm:k1':[{prompt:'x',responses:[]}],'comm:k2':[],founder:[{prompt:'y',responses:[]}]};
+  var q=imports(b).p.confirms.join('|');return /In the file: 2 cards, 1 person, 0 calls, 1 insight, 2 council threads$/.test(q)||q;
 });
 attempt('I6 the stored key and the blocked hosts stay; a key in the file wins, as before',function(){
   var a=imports(older()),got=a.again.run('state.groqKey+"|"+state.blockedHosts.map(function(b){return b.name;}).join()');
