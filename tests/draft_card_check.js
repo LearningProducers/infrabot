@@ -63,7 +63,8 @@ var SCRIPT_ARGS=IS_NODE?process.argv.slice(2):(typeof arguments!=='undefined'?Ar
   var ge=eval;
   ['esc','URL_TOKEN_RE'].forEach(function(n){ge(extractVar(html,n));});
   ge('var draftCursorId=null,draftCursorIdx=0;');
-  ['linkHref','linkHtml','urlTokenParts','linkedTextHtml','hookHtml','_dEscapeRe','normalizeSources','parseSourceLines','sourceLineText','sourceLinesText','sourcesBlockText','sourcesRowsHtml','sourcesHtml','draftsSorted','draftCursorAt','stepDraft','claimPlacements','claimSourceHtml','draftBodyHtml','looseSourcesHtml','renderDraftOne'].forEach(function(n){ge(extractFn(html,n));});
+  ['linkHref','linkHtml','urlTokenParts','linkedTextHtml','hookHtml','_dEscapeRe','normalizeSources','parseSourceLines','sourceLineText','sourceLinesText','sourcesBlockText','sourcesRowsHtml','sourcesHtml','draftsSorted','draftCursorAt','stepDraft','claimPlacements','claimSourceHtml','draftBodyHtml','looseSourcesHtml','renderDraftOne','localYearMonth','homeDate','sendWalk','historyIsWhole','sentRecord','dayHeading'].forEach(function(n){ge(extractFn(html,n));});
+  glob.homeTzNow=function(){return 'America/Chicago';};
   glob.renderComms=function(){rendered++;};
 
   var failures=0,checks=0;
@@ -142,7 +143,7 @@ var SCRIPT_ARGS=IS_NODE?process.argv.slice(2):(typeof arguments!=='undefined'?Ar
   var onlyBody=draft('id_fix_d','Body Rows Only · Bo Body','2026-01-01T09:00:00.000Z',{sources:[rows[1]],body:BODY});
   check('V9 a card whose every row has a sentence shows no UNSOURCED HOOK mark', renderDraftOne([onlyBody]).indexOf('UNSOURCED HOOK')===-1, '');
 
-  check('V10 a draft holding a date shows it in a Sent section, as the grid card does; one without shows none', renderDraftOne([draft('id_fix_e','Dated \u00b7 Dee Dated','2026-01-01T08:00:00.000Z',{sentDate:'2026-02-03'})]).indexOf('card-section-h">Sent</div><div class="card-section-body call-mono">2026-02-03<')!==-1&&h.indexOf('card-section-h">Sent<')===-1, '');
+  check('V10 a draft holding a date that was never sent shows it in a Send section, as the grid card does; one without shows none', renderDraftOne([draft('id_fix_e','Dated \u00b7 Dee Dated','2026-01-01T08:00:00.000Z',{sentDate:'2026-02-03'})]).indexOf('card-section-h">Send</div><div class="card-section-body call-mono">2026-02-03<')!==-1&&!/card-section-h">(Sent|Send|Planned)</.test(h), '');
 
   // --- C: the cursor ------------------------------------------------------------
   ge('draftCursorId=null;draftCursorIdx=0;');
@@ -175,6 +176,36 @@ var SCRIPT_ARGS=IS_NODE?process.argv.slice(2):(typeof arguments!=='undefined'?Ar
   check('S5 the form\'s Sources label teaches the place on the page and the pipes', html.indexOf('where on the page to the paragraph; for a body claim add || and the body sentence it supports')!==-1, '');
   check('S6 the Network tab\'s call view is untouched by name', extractFn(html,'renderCallsView').indexOf('draft')===-1&&extractFn(html,'renderCallCard').indexOf('draft')===-1, '');
   check('S7 the stored key for the place on the page is still section', extractFn(html,'normalizeSources').indexOf('section:String(s.section==null')!==-1&&extractFn(html,'normalizeSources').indexOf('location')===-1, '');
+
+  // --- D: the heading over the day (v0.23.16), in the whole page --------------------
+  // SENT only when the card went out on that day, whatever its status is now.
+  if(isNode){
+    var stub=require('./page_stub.js'),ago=function(n){return new Date(Date.now()-n*86400000).toISOString();};
+    var row=function(st,n){return {status:st,timestamp:ago(n)};};
+    var book=stub.book();book.commsView='drafts';book.profile.homeTz='America/Chicago';
+    var store=new Map();store.set('earthinfra_state_v01',JSON.stringify(book));
+    var page=stub.open(html,{storage:store,noDots:true});page.run('buildMap=renderMapPins');
+    var home=function(n){return page.run('homeDate(new Date(Date.now()+'+n+'*86400000))');};
+    var answered=[row('draft',9),row('sent',8),row('replied',6)];
+    [['a draft never sent, with a day','draft',home(3),[row('draft',9)],'Send'],
+     ['a draft whose day has passed','draft',home(-3),[row('draft',9)],'Send'],
+     ['a draft that was sent, answered and brought back keeps its real send day','draft',home(-8),answered.concat([row('draft',2)]),'Sent'],
+     ['the same card given a day for its next message','draft',home(4),answered.concat([row('draft',2)]),'Send'],
+     ['a draft whose send was taken back','draft',home(-8),[row('draft',9),row('sent',8),row('draft',7)],'Send'],
+     ['a scheduled card','scheduled',home(3),[row('draft',9),row('scheduled',8)],'Planned'],
+     ['a scheduled card whose day has passed','scheduled',home(-1),[row('draft',9),row('scheduled',8)],'Planned'],
+     ['a card answered and scheduled for its next message','scheduled',home(4),answered.concat([row('scheduled',2)]),'Planned'],
+     ['a sent card','sent',home(-2),[row('draft',9),row('sent',2)],'Sent'],
+     ['a sent card that was answered','replied',home(-8),answered,'Sent'],
+     ['a sent card that went quiet','ghosted',home(-8),[row('draft',9),row('sent',8),row('ghosted',0)],'Sent'],
+     ['a planned card closed before its day','dead',home(3),[row('draft',9),row('scheduled',8),row('dead',0)],'Send']
+    ].forEach(function(c,i){
+      var k=Object.assign({},stub.book().comms[0],{id:'day'+i,title:'Day card '+i,status:c[1],sentDate:c[2],createdAt:ago(9),updatedAt:ago(0),statusHistory:c[3]});
+      page.run('state.comms=['+JSON.stringify(k)+"];switchTab('comms');setCommsView(getCommBucket(state.comms[0]))");
+      var heads=page.el('comms-body').querySelectorAll('.card-section').filter(function(x){return x.textContent.indexOf(c[2])>=0&&x.textContent.length<30;}).map(function(x){return x.querySelector('.card-section-h').textContent;});
+      check('D'+(i+1)+' '+c[0]+': '+c[4].toUpperCase(), heads.join()===c[4], heads.join()||'no heading: '+page.el('comms-body').textContent.slice(0,120));
+    });
+  }
 
   out('draft_card_check: '+checks+' checks, '+failures+' failure(s)');
   if(failures){if(isNode)process.exit(1);throw new Error('draft_card_check FAILED');}
