@@ -138,6 +138,7 @@ check("A8 HEAD on the state answers with its size and no body",
 # --- Host: this server's own address ------------------------------------------
 OTHER = "other.invalid"
 HOSTS = [("another name", OTHER), ("another name with this port", "%s:%d" % (OTHER, PORT)), ("another port", "127.0.0.1:%d" % (PORT + 1)),
+         ("this address with more after it, and this port", "127.0.0.1.%s:%d" % (OTHER, PORT)),
          ("no port", "127.0.0.1"), ("none", None), ("two", [HERE, OTHER])]
 for label, host in HOSTS:
     refused("H1 GET /state, Host: " + label, 403, "GET", "/state", host=host)

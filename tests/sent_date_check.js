@@ -11,7 +11,8 @@
 //
 // What it pins:
 //   S1  a draft flipped to SENT in the form appends a 'sent' history entry,
-//       stamps sentDate (the home day) and shows it in the SENT DATE field
+//       stamps sentDate (the home day) and shows it in the SENT DATE field, on a
+//       clock fixed late in the evening, when the UTC day is already the next
 //   S2  the case of 2026-12-03: a draft from October flipped to SENT today is
 //       not moved to WENT QUIET by the sweep that runs at the next launch
 //   S3  a send older than AUTO_ARCHIVE_DAYS still goes quiet, flagged auto
@@ -114,15 +115,23 @@ function run(name,fn){
   try{fn();}catch(e){check(name,false,'threw: '+e.message);}
 }
 if(missing.length)console.log('not in this page: '+missing.join(', '));
+// A fixed evening: 22:30 at home in Chicago on 9 June, already 10 June in UTC. While fn
+// runs the page's clock stands there, so a stamp that takes the UTC day fails at any hour.
+var EVENING=Date.parse('2026-06-10T03:30:00.000Z');
+function inTheEvening(fn){
+  var Real=Date;
+  G.Date=class extends Real{constructor(){if(arguments.length)super(...arguments);else super(EVENING);}static now(){return EVENING;}};
+  try{fn();}finally{G.Date=Real;}
+}
 
 // S1: the form flips a draft to SENT.
 run('S1',function(){
   var k=card('s1','draft',[['draft',40]]);
   el('k-sentdate').value='';
-  autosaveApplyFields('comm',{},k,vals(k,{'k-status':'sent'}));
+  inTheEvening(function(){autosaveApplyFields('comm',{},k,vals(k,{'k-status':'sent'}));});
   var last=k.statusHistory[k.statusHistory.length-1];
-  check('S1 a form flip to SENT appends a sent entry',last&&last.status==='sent'&&NOW-Date.parse(last.timestamp)<60000,JSON.stringify(last));
-  check('S1 the flip stamps sentDate with the home day',k.sentDate===homeDay(Date.now()),'sentDate='+JSON.stringify(k.sentDate));
+  check('S1 a form flip to SENT appends a sent entry',last&&last.status==='sent'&&Date.parse(last.timestamp)===EVENING,JSON.stringify(last));
+  check('S1 the flip stamps sentDate with the home day, late in the evening too',k.sentDate==='2026-06-09'&&homeDay(EVENING)==='2026-06-09','sentDate='+JSON.stringify(k.sentDate));
   check('S1 the SENT DATE field shows the stamp',els['k-sentdate'].value===k.sentDate&&k.sentDate!=='','field='+JSON.stringify(els['k-sentdate'].value));
 });
 
