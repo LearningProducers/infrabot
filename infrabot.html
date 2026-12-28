@@ -9257,8 +9257,9 @@ function takenByFile(carried){
   saveSyncedIds(ids);
   b.seen=marks;
   Object.keys(b.gone).forEach(function(k){if(!marks[k])delete b.gone[k];});
-  // Kept beside the stored book only while that is still this page's own.
-  try{book=localStorage.getItem(STATE_KEY)||'';if(textMark(book)===_syncBook)keepSyncBase(book);}catch(_){}
+  // Kept beside the stored book only while that is still this page's own, and only when the store kept
+  // the last save: beside an older book they would make its old text the change, and the file's new text the past.
+  try{book=localStorage.getItem(STATE_KEY)||'';if(_saveOk&&textMark(book)===_syncBook)keepSyncBase(book);}catch(_){}
 }
 // When another tab has written the book since the save went out, the fingerprints
 // are left beside it all the same, under the mark of the book they are from, for
