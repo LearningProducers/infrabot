@@ -144,6 +144,14 @@ storage; when the server returns, each record syncs by whichever copy is
 newer, and a record the server file no longer carries is dropped from the
 tab unless the tab created it in the meantime or has it open for editing.
 
+A file that leaves out many records at once is asked about first. When a read
+would drop three records or more, or two or more from a list the file carries
+empty, the tab keeps them, puts them back in the file, and shows one line that
+stays until you answer: THE STATE FILE LEFT OUT N RECORDS, with KEEP THEM and
+DELETE THEM. So another program that means to delete three or more records
+will see them come back until you press DELETE THEM, and so will a second
+browser that still holds an old copy.
+
 Network calls, all of them: Groq's API, only when you use the crew; and
 GitHub, only when the launcher fast-forwards a clean `main` checkout to the
 newest build before serving (it says so in one line when it cannot, and
@@ -212,7 +220,9 @@ writer has held the file for five seconds: do the same. Every accepted write
 first copies the prior file under `state/backups/`. A state file that is not
 whole is never replaced: both calls answer 500 and say why, and a copy of it
 is kept under `state/backups/`. A list the body leaves out stays as the file
-has it; an empty list empties it. Change only the records you mean to change,
+has it; an empty list empties it (an open tab asks first, above, when that
+or any other write leaves out many records). Change only the records you
+mean to change,
 keep every other key as read, and stamp each changed record's `updatedAt`
 with the current time.
 

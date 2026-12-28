@@ -353,8 +353,14 @@ async function agree(list){
       if(a.get('state.'+list+'.length')!==n)return 'the page holds '+a.get('state.'+list+'.length')+' of '+n;
       await a.save();return (file()[list]||[]).length===n||'the file has '+(file()[list]||[]).length;
     });
-    await attempt('M2 '+list+': there and empty, it empties here, as before',async function(){
-      [a]=await pages(1);await elsewhere(function(s){s[list]=[];});await a.read();return a.get('state.'+list+'.length')===0;
+    // v0.23.16: a list of two or more that arrives empty is kept first and asked about; a list of one goes, as before.
+    if(start()[list].length>1)await attempt('M2 '+list+': there and empty, two or more held here: they are kept, go back in the file, and one line asks',async function(){
+      [a]=await pages(1);var n=a.get('state.'+list+'.length');await elsewhere(function(s){s[list]=[];});await a.read();var at=a.get('state.'+list+'.length');await a.save();
+      return n>1&&at===n&&a.get('state.'+list+'.length')===n&&file()[list].length===n&&a.asks().indexOf('THE STATE FILE LEFT OUT '+n+' RECORDS.')===0||[n,at,file()[list].length,a.asks()].join();
+    });
+    await attempt('M2 '+list+': there and empty, one held here: it empties here, as before',async function(){
+      [a]=await pages(1);a.run("state."+list+".slice(1).forEach(function(r){markGone('"+list+"',r.id);});state."+list+"=state."+list+".slice(0,1);saveState()");await a.save();
+      if(file()[list].length!==1)return 'the file holds '+file()[list].length;await elsewhere(function(s){s[list]=[];});await a.read();return a.get('state.'+list+'.length')===0&&a.asks()===''||a.asks();
     });
   })(list);
 

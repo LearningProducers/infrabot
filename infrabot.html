@@ -1708,6 +1708,8 @@ const LOCK_KEY='earthinfra_lock_v01';
 const SYNCED_IDS_KEY='earthinfra_synced_ids_v01'; // v0.10.0: the sync ledger, ids only
 const SYNC_BASE_KEY='earthinfra_sync_base_v01'; // v0.23.6: what the file last had, as fingerprints, and the deletions it has not taken
 const MERGE_ASKS_KEY='earthinfra_merge_asks_v01'; // v0.23.6: the lines a merge puts to the person
+const LEFT_OUT_KEY='earthinfra_left_out_v01'; // the records a short file left out, kept here until the person answers: list and ID, nothing else
+const LET_GO_KEY='earthinfra_let_go_v01'; // the ones DELETE THEM let go: never kept a second time
 const PASS_KEY='earthinfra_pass_v01'; // RETIRED v0.2.5 (password gate removed): no code reads or writes this key anymore. The string stays as a data anchor per the rule above; never rename, reuse, or delete it.
 
 // v2.2: SINGLE SOURCE OF TRUTH for the prior-draft cap. Applied at THREE sites:
@@ -2375,6 +2377,7 @@ function saveState(){
   // saveState still commits every keystroke locally; the download now fires at boot only
   // (launchApp), so a session mutates in silence and the next launch exports the truth.
   _saveOk=ok;_saveSeq++;
+  followLeftOut();
   noteKept(ok,second,_saveSeq);
   return ok;
 }
@@ -9563,7 +9566,7 @@ function mergeText(field,v,list){
 }
 function renderMergeAsks(){
   const box=g('merge-asks');if(!box)return;
-  box.innerHTML=mergeAsks().map(x=>x.text
+  box.innerHTML=leftOutLine()+mergeAsks().map(x=>x.text
     ?`<div class="merge-ask"><div>${esc(x.text)}</div><button class="btn muted sm" data-act="ask-seen" data-key="${esc(x.key)}">OK</button></div>`
     :`<div class="merge-ask"><div>${esc(x.name)}: ${esc(x.list==='calls'&&x.field==='status'?'STAGE':String(x.field).toUpperCase())} was changed here and elsewhere. Which one stays?<div>In place now:</div><div class="merge-text">${esc(mergeText(x.field,x.mine,x.list))}</div><div>The other:</div><div class="merge-text">${esc(mergeText(x.field,x.theirs,x.list))}</div></div><button class="btn muted sm" data-act="ask-mine" data-key="${esc(x.key)}">KEEP THIS</button><button class="btn muted sm" data-act="ask-other" data-key="${esc(x.key)}">USE THE OTHER</button></div>`).join('');
 }
@@ -9576,6 +9579,7 @@ function tellStory(list,rec,to){
   if(list==='calls'){if(to.state==='closed')closeCall(rec);else reopenCall(rec);}
 }
 function answerMergeAsk(act,key){
+  if(key==='left-out'){answerLeftOut(act);return;}
   const x=mergeAsks().find(a=>a.key===key);if(!x)return;
   if(act==='ask-other'){
     flushAutosaveNow();
@@ -9589,6 +9593,77 @@ function answerMergeAsk(act,key){
     }
   }
   setMergeAsks(mergeAsks().filter(a=>a.key!==key));
+}
+// KEEP FIRST, ASK AFTER. A file that suddenly lacks many records is more often
+// a program's mistake than a wish. When a merge would drop LEFT_OUT_MANY records
+// or more, or LEFT_OUT_EMPTIED or more of a list that arrives empty, their IDs
+// come off the sync ledger first: they ride along like new ones, the next save
+// puts them back in the file, and one line asks. Each entry is a list and an ID,
+// 'comms:id_1'. What the browser refuses to store is held until the tab closes.
+const LEFT_OUT_MANY=3,LEFT_OUT_EMPTIED=2;
+let _leftOutHeld=[],_letGoHeld=[],_leftOutShown=0;
+function readIdSet(key,held){
+  let a=[];try{a=JSON.parse(localStorage.getItem(key));}catch(_){}
+  return Array.from(new Set((Array.isArray(a)?a:[]).filter(x=>typeof x==='string').concat(held)));
+}
+// Returns what has to be held in memory: nothing, or all of it when the store refused.
+function writeIdSet(key,ids){
+  try{
+    if(!ids.length){localStorage.removeItem(key);return [];}
+    const text=JSON.stringify(ids);localStorage.setItem(key,text);
+    return localStorage.getItem(key)===text?[]:ids;
+  }catch(_){return ids;}
+}
+function leftOut(){return readIdSet(LEFT_OUT_KEY,_leftOutHeld);}
+function setLeftOut(ids){_leftOutHeld=writeIdSet(LEFT_OUT_KEY,ids);}
+function letGo(){return readIdSet(LET_GO_KEY,_letGoHeld);}
+function setLetGo(ids){_letGoHeld=writeIdSet(LET_GO_KEY,ids);}
+// The ones still in the page, each with its record.
+function leftOutHere(){
+  return leftOut().map(key=>{const at=key.indexOf(':'),list=key.slice(0,at),id=key.slice(at+1);return {key:key,list:list,id:id,rec:((state&&state[list])||[]).find(r=>r&&r.id===id)};}).filter(x=>x.rec);
+}
+// Before a merge. What it would drop is measured as mergeRecordSlice does: on the
+// ledger, not in the file, not open in a form, not edited here since.
+function keepLeftOut(file){
+  if(!_syncedIds)return;
+  const open={comms:editingCommId,network:editingContactId,events:editingEventId,artifacts:editingArtifactId,calls:editingCallId},gone=new Set(letGo()),out=[];
+  let emptied=false;
+  FILE_LISTS.forEach(list=>{
+    if(!Array.isArray(file[list]))return;
+    const carried=new Set(file[list].map(r=>r.id));
+    const drops=(state[list]||[]).filter(r=>{
+      const key=list+':'+r.id,was=syncBase().seen[key];
+      return !carried.has(r.id)&&_syncedIds[r.id]&&r.id!==open[list]&&!(was&&editedSince(r,was))&&!gone.has(key);
+    });
+    if(!file[list].length&&drops.length>=LEFT_OUT_EMPTIED)emptied=true;
+    drops.forEach(r=>out.push({key:list+':'+r.id,id:r.id}));
+  });
+  if(!emptied&&out.length<LEFT_OUT_MANY)return;
+  out.forEach(x=>{delete _syncedIds[x.id];});
+  setLeftOut(leftOut().concat(out.map(x=>x.key)));
+}
+function leftOutLine(){
+  const n=_leftOutShown=leftOutHere().length;
+  return n?`<div class="merge-ask"><div>THE STATE FILE LEFT OUT ${n} RECORD${n===1?'':'S'}. ${n===1?'It was':'They were'} kept.</div><button class="btn muted sm" data-act="left-keep" data-key="left-out">KEEP THEM</button><button class="btn muted sm" data-act="left-delete" data-key="left-out">DELETE THEM</button></div>`:'';
+}
+// After any save: the line follows a record deleted by hand, and an answer given in another tab.
+function followLeftOut(){if(leftOutHere().length!==_leftOutShown)renderMergeAsks();}
+// Both answers read the stored set again: an old line in a second tab acts on nothing.
+function answerLeftOut(act){
+  if(act==='left-keep'){setLeftOut([]);renderMergeAsks();return;}
+  flushAutosaveNow();joinStoredBook();
+  const asked=leftOutHere();
+  if(!asked.length){renderMergeAsks();return;}
+  const names=asked.slice(0,30).map(x=>mergeName(x.list,x.rec)),more=asked.length-names.length;
+  if(!confirm('Delete '+(asked.length===1?'this record':'these '+asked.length+' records')+'? Cannot be undone.\n\n'+names.join('\n')+(more?'\nand '+more+' more':'')))return;
+  const still=new Set(leftOut()),go=asked.filter(x=>still.has(x.key)),ids=list=>new Set(go.filter(x=>x.list===list).map(x=>x.id)),now=new Date().toISOString();
+  FILE_LISTS.forEach(list=>{const gone=ids(list);if(gone.size)state[list]=state[list].filter(r=>!gone.has(r.id));gone.forEach(id=>markGone(list,id));});
+  const people=ids('network');
+  eventsList().forEach(e=>{if(Array.isArray(e.met)&&e.met.some(id=>people.has(id))){e.met=e.met.filter(id=>!people.has(id));e.updatedAt=now;}});
+  if(ids('events').size)syncMetLinks(now);
+  setLetGo(letGo().concat(go.map(x=>x.key)));setLeftOut([]);
+  saveState();renderAll();renderMapPins();renderBlockedHosts();renderMergeAsks();
+  if(go.length)toast(go.length+' RECORD'+(go.length===1?'':'S')+' DELETED','amber');
 }
 // A deletion's mark: kept with its instant until the file no longer has the record.
 function markGone(list,id){syncBase().gone[list+':'+id]={at:new Date().toISOString()};}
@@ -9773,6 +9848,7 @@ function mergeServerState(file){
     // it: the page keeps its own, and the sync it owes sends them back.
     var sent=function(list,held){if(Array.isArray(file[list]))return file[list];if(held.length)owed=true;return held.slice();};
     var take=function(res){if(res.localWon)owed=true;dropped=dropped.concat(res.dropped||[]);return res.records;};
+    keepLeftOut(file);
     state.comms=take(mergeRecordSlice(state.comms,file.comms,editingCommId,_syncedIds,on('comms')));
     state.network=take(mergeRecordSlice(state.network,file.network,editingContactId,_syncedIds,on('network')));
     state.network.forEach(function(c){normalizePerson(c);});
@@ -10448,7 +10524,7 @@ function fetchDossierOnLoad(){
 function wipeAll(){
   if(!confirm('WIPE ALL DATA?'))return;
   if(!confirm('Final confirmation. Wipe everything?'))return;
-  localStorage.removeItem(STATE_KEY);localStorage.removeItem(BACKUP_KEY);localStorage.removeItem(LOCK_KEY);localStorage.removeItem(SYNCED_IDS_KEY);_syncedIds=null;localStorage.removeItem(SYNC_BASE_KEY);localStorage.removeItem(MERGE_ASKS_KEY);_syncBase={seen:{},gone:{}};renderMergeAsks();
+  localStorage.removeItem(STATE_KEY);localStorage.removeItem(BACKUP_KEY);localStorage.removeItem(LOCK_KEY);localStorage.removeItem(SYNCED_IDS_KEY);_syncedIds=null;localStorage.removeItem(SYNC_BASE_KEY);localStorage.removeItem(MERGE_ASKS_KEY);setLeftOut([]);setLetGo([]);_syncBase={seen:{},gone:{}};renderMergeAsks();
   state=freshState();saveState();closeDrawer();renderAll();
   toast('DATA WIPED','amber');
 }
