@@ -13,6 +13,9 @@
 // Optional first argument: a path to a different infrabot.html to measure.
 // Exit 0 on pass; exit 1 on any failure.
 
+// The book here lives in Chicago, and the page counts days from midnight on the computer's own clock:
+// for a person at their own computer the two are one zone, so the check takes Chicago's too.
+process.env.TZ='America/Chicago';
 var fs=require('fs'),path=require('path'),stub=require('./page_stub.js');
 var html=fs.readFileSync(process.argv[2]||path.join(__dirname,'..','infrabot.html'),'utf8');
 var CASES=JSON.parse(fs.readFileSync(path.join(__dirname,'send_cases.json'),'utf8'));
