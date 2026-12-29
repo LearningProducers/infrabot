@@ -226,6 +226,17 @@ var DELETE={comms:"editingCommId='#';deleteComm()",network:"editingContactId='#'
     [a]=await browsers(1);var was=a.run('JSON.stringify(FILE_LISTS.map(function(l){return state[l];}))'),mark=new Date().toISOString();rewrite(function(s){s.wipedAt=mark;});a.page.toasts.length=0;await a.read();await a.save();
     return a.run('JSON.stringify(FILE_LISTS.map(function(l){return state[l];}))')===was&&a.get('state.wipedAt||null')===mark&&a.line()===''&&!/DROPPED/.test(a.page.toasts.join())||[a.ids(),a.get('state.wipedAt||null'),a.line(),a.page.toasts.join()].join(' ');
   });
+  await attempt('M6 a wipe in one browser, then IMPORT JSON in a second that has not read the file since: the backup stands in both and in the file',async function(){
+    [a,b]=await browsers(2);all=b.ids();var copy=b.run('JSON.stringify(state)');a.run('wipeAll()');await a.save();b.page.pick('import-file',copy);await b.save();var at=b.ids();await settle();
+    return [at,a.ids(),b.ids(),ids(file())].every(function(x){return x===all;})&&a.line()+b.line()===''||[at,a.ids(),b.ids(),ids(file())].join('  ')+' '+b.page.toasts.join();
+  });
+  for(var off of [false,true])await (async function(off){
+    await attempt('M7 a wipe '+(off?'while serve.py is stopped':'whose page closes before its save')+', the book put back by an import in the other browser, and the first opens again: the backup stands',async function(){
+      [a,b]=await browsers(2);all=b.ids();var copy=b.run('JSON.stringify(state)'),live=base;a.run('wipeAll()');if(off){base='http://127.0.0.1:1';await a.save();base=live;}
+      b.page.pick('import-file',copy);await b.save();await a.open();await a.save();await settle();
+      return [a.ids(),b.ids(),ids(file())].every(function(x){return x===all;})&&a.line()+b.line()===''||[a.ids(),b.ids(),ids(file())].join('  ')+' '+b.page.toasts.join();
+    });
+  })(off);
 
   // --- R: the browser's room, and a wipe ---------------------------------------------------------
   await attempt('R1 a browser that refuses to store the set: the line is up until the tab closes, and its buttons work',async function(){

@@ -9395,7 +9395,7 @@ function openSyncBase(){
     _syncBook=textMark(_bookText);knowBook(_syncBook);
     _baseText=localStorage.getItem(SYNC_BASE_KEY)||'';
     const b=JSON.parse(_baseText);
-    if(isRecord(b)&&isRecord(b.gone))_syncBase.gone=b.gone;
+    if(isRecord(b)&&isRecord(b.gone))Object.keys(b.gone).forEach(k=>{if(!(b.gone[k]||{}).wipe)_syncBase.gone[k]=b.gone[k];}); // a wipe's marks end with its page: a book put back since stays
     if(isRecord(b)&&isRecord(b.seen)&&b.book===_syncBook)_syncBase.seen=b.seen;
   }catch(_){}
 }
@@ -10345,7 +10345,7 @@ function importJson(file){
     // rows this book held before, as one list; a blocked host's open rooms
     // the file brings in are skipped, and none renders.
     state.blockedHosts=unionBlockedHosts(priorBlocks,parsed.blockedHosts);applyBlockToEvents();
-    bookAsRead();saveState();renderAll();toast('IMPORTED','green');
+    saveSyncedIds({});bookAsRead();saveState();renderAll();toast('IMPORTED','green'); // new here, all of it: a file that lacks a record drops none
   };
   reader.readAsText(file);
 }
@@ -10567,7 +10567,7 @@ function wipeAll(){
   if(!confirm('WIPE ALL DATA?'))return;
   if(!confirm('Final confirmation. Wipe everything?'))return;
   localStorage.removeItem(STATE_KEY);localStorage.removeItem(BACKUP_KEY);localStorage.removeItem(LOCK_KEY);localStorage.removeItem(SYNCED_IDS_KEY);_syncedIds=null;localStorage.removeItem(SYNC_BASE_KEY);localStorage.removeItem(MERGE_ASKS_KEY);setLeftOut([]);setLetGo([]);_syncBase={seen:{},gone:{}};renderMergeAsks();
-  FILE_LISTS.forEach(l=>(state[l]||[]).forEach(r=>markGone(l,r.id)));state=freshState();state.wipedAt=new Date().toISOString();saveState();closeDrawer();renderAll(); // each deletion marked: a save refused as stale takes nothing back
+  FILE_LISTS.forEach(l=>(state[l]||[]).forEach(r=>{markGone(l,r.id);syncBase().gone[l+':'+r.id].wipe=1;}));state=freshState();state.wipedAt=new Date().toISOString();saveState();closeDrawer();renderAll(); // each deletion marked: a save refused as stale takes nothing back
   toast('DATA WIPED','amber');
 }
 

@@ -163,6 +163,12 @@ stays. A record that browser made or changed and had not yet saved comes back,
 and its insights, profile and council threads stay, since the state file never
 carries those.
 
+A backup put back with IMPORT JSON after a wipe stays, in whichever browser you
+import it. A wipe holds once its save has reached the state file. Until then,
+closing or reloading the page that wiped takes the wipe back. So if `serve.py`
+was stopped when you wiped, close Infrabot in that browser before you import a
+backup in another one: left open, its save removes the backup too.
+
 Network calls, all of them: Groq's API, only when you use the crew; and
 GitHub, only when the launcher fast-forwards a clean `main` checkout to the
 newest build before serving (it says so in one line when it cannot, and
@@ -560,7 +566,7 @@ Every check in `tests/` runs standalone from the repo root against the real
   `serve.py` sends frame headers.
 - **v0.23.17.** A wipe holds. WIPE ALL DATA in one browser is no longer undone
   by a second browser that still holds an old copy: that browser lets the old
-  records go, says how many, and asks nothing.
+  records go, says how many, and asks nothing. A backup imported after a wipe stays.
 
 ## Licenses
 
