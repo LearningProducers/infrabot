@@ -9633,7 +9633,7 @@ function answerMergeAsk(act,key){
 // puts them back in the file, and one line asks. Each entry is a list and an ID,
 // 'comms:id_1'. What the browser refuses to store is held until the tab closes.
 const LEFT_OUT_MANY=3,LEFT_OUT_EMPTIED=2;
-let _leftOutHeld=[],_letGoHeld=[],_leftOutShown=0;
+let _leftOutHeld=[],_letGoHeld=[],_leftOutShown=0,_leftOutAsked=[]; // _leftOutAsked: what the line on the screen stands for
 function readIdSet(key,held){
   let a=[];try{a=JSON.parse(localStorage.getItem(key));}catch(_){}
   return Array.from(new Set((Array.isArray(a)?a:[]).filter(x=>typeof x==='string').concat(held)));
@@ -9681,14 +9681,14 @@ function keepLeftOut(file){
   setLeftOut(leftOut().concat(out.map(x=>x.key)));
 }
 function leftOutLine(){
-  const n=_leftOutShown=leftOutHere().length;
+  const n=_leftOutShown=leftOutHere().length;_leftOutAsked=leftOut();
   return n?`<div class="merge-ask"><div>THE STATE FILE LEFT OUT ${n} RECORD${n===1?'':'S'}. ${n===1?'It was':'They were'} kept.</div><button class="btn muted sm" data-act="left-keep" data-key="left-out">KEEP THEM</button><button class="btn muted sm" data-act="left-delete" data-key="left-out">DELETE THEM</button></div>`:'';
 }
 // After any save: the line follows a record deleted by hand, and an answer given in another tab.
 function followLeftOut(){if(leftOutHere().length!==_leftOutShown)renderMergeAsks();}
 // Both answers read the stored set again: an old line in a second tab acts on nothing.
 function answerLeftOut(act){
-  if(act==='left-keep'){setLeftOut([]);renderMergeAsks();return;}
+  if(act==='left-keep'){setLeftOut(leftOut().filter(k=>!_leftOutAsked.includes(k)));renderMergeAsks();return;} // what another tab added since is asked about next
   flushAutosaveNow();joinStoredBook();
   const asked=leftOutHere();
   if(!asked.length){renderMergeAsks();return;}
