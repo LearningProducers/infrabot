@@ -3,7 +3,7 @@
 infrabot is a single-file HTML console for outreach, built so your AI agent
 does the researching and drafting and you do the sending. It runs on your
 machine: one HTML file, one small Python server, no build step, no
-dependencies beyond Python 3 and a browser. This README describes v0.23.16.
+dependencies beyond Python 3 and a browser. This README describes v0.23.17.
 
 ## What it does
 
@@ -152,9 +152,22 @@ empty, the tab keeps them, puts them back in the file, and shows one line that
 stays until you answer: THE STATE FILE LEFT OUT N RECORDS, with KEEP THEM and
 DELETE THEM. So another program that means to delete three or more records
 will see them come back until you press DELETE THEM, and so will a second
-browser that still holds an old copy. WIPE ALL DATA is undone the same way:
-a second browser that still holds an old copy puts the book back, and the
-line shows in that browser alone.
+browser that still holds an old copy.
+
+WIPE ALL DATA holds in a second browser too. The state file keeps the instant
+of the wipe (`wipedAt`), and a browser that reads a later one than its own lets
+its old copy go: the cards, people, rooms, artifacts, calls and blocked hosts
+the file no longer has. So a wipe made by mistake empties the second browser's
+copy as well. The server's own backup of the file, under `state/backups/`,
+stays. A record that browser made or changed and had not yet saved comes back,
+and its insights, profile and council threads stay, since the state file never
+carries those.
+
+A backup put back with IMPORT JSON after a wipe stays, in whichever browser you
+import it. A wipe holds once its save has reached the state file. Until then,
+closing or reloading the page that wiped takes the wipe back. So if `serve.py`
+was stopped when you wiped, close Infrabot in that browser before you import a
+backup in another one: left open, its save removes the backup too.
 
 Network calls, all of them: Groq's API, only when you use the crew; and
 GitHub, only when the launcher fast-forwards a clean `main` checkout to the
@@ -551,6 +564,9 @@ Every check in `tests/` runs standalone from the repo root against the real
   profile and council threads, and its question counts those too. The day on a
   card reads SENT only when the card went out on it, else PLANNED or SEND.
   `serve.py` sends frame headers.
+- **v0.23.17.** A wipe holds. WIPE ALL DATA in one browser is no longer undone
+  by a second browser that still holds an old copy: that browser lets the old
+  records go, says how many, and asks nothing. A backup imported after a wipe stays.
 
 ## Licenses
 
