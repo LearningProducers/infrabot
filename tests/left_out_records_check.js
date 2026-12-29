@@ -2,7 +2,7 @@
 // Another program writes the state file with most of the records missing. The
 // page keeps them, puts them back in the file, and shows one line that stays
 // until the person answers: KEEP THEM or DELETE THEM. A smaller drop, and a
-// deletion made in another tab, work as before.
+// deletion made in another tab, work as before. A wipe is told by its mark.
 //
 // Runs the REAL serve.py on a spare port in a throwaway folder, and whole
 // pages through tests/page_stub.js talking to it: one tab, two tabs on one
@@ -184,6 +184,47 @@ var DELETE={comms:"editingCommId='#';deleteComm()",network:"editingContactId='#'
   await attempt('B2 KEEP THEM in the other browser instead: both keep them, and nothing goes round',async function(){
     [a,b]=await browsers(2);all=a.ids();rewrite(short);await a.read();await a.save();a.press('DELETE THEM');await a.save();await settle();b.press('KEEP THEM');await settle();var rev=file().rev;await settle();
     return a.ids()===all&&b.ids()===all&&ids(file())===all&&a.line()+b.line()===''&&file().rev===rev||[a.ids(),b.ids(),a.line(),b.line(),file().rev-rev].join('  ');
+  });
+
+  // --- M: a wipe, told from a broken file by its mark (v0.23.17) ----------------------------------
+  var STAMP=/^\d{4}-\d\d-\d\dT[\d:.]+Z$/,none='|||||';
+  await attempt('M1 WIPE ALL DATA in one browser: the other lets its old records go and says how many; both and the file stay empty, with no line',async function(){
+    [a,b]=await browsers(2);var n=b.run('Object.keys(allStateIds()).length');a.run('wipeAll()');await a.save();b.page.toasts.length=0;await b.read();var said=b.page.toasts.join();await settle();
+    var got=[a.ids(),b.ids(),ids(file()),a.stored(KEY),b.stored(KEY)];return got.every(function(x){return x===none;})&&a.line()+b.line()===''&&said.indexOf(n+' RECORDS DROPPED')>=0&&STAMP.test(file().wipedAt)||got.join('  ')+' '+b.line()+' said: '+said;
+  });
+  await attempt('M2 a wipe in one tab, a new card made and saved in the other, and then a second browser opens with its old copy: the old records stay gone, the new card is everywhere',async function(){
+    [a,b]=await browsers(2);var tab=browser(a.storage);await tab.open();await tab.save();a.run('wipeAll()');await a.save();
+    tab.run('openCommModal()');tab.type('k-title','Made after the wipe');tab.run('closeCommModal()');await tab.save();var id=file().comms.map(function(c){return c.id;}).join();
+    await b.open();await b.save();await settle();await tab.read();var got=[a.ids(),tab.ids(),b.ids(),ids(file())];
+    return id!==''&&got.every(function(x){return x===id+none;})&&a.line()+b.line()+tab.line()===''&&STAMP.test(file().wipedAt)||'the new card '+id+': '+got.join('  ')+' '+b.line();
+  });
+  await attempt('M3 the mark is used once: new records, and then a short file with the same mark, an earlier one, none, no date, or one ahead of the clock: kept, and the line asks, each time',async function(){
+    [a,b]=await browsers(2);a.run('wipeAll()');await a.save();await b.read();
+    ['One','Two','Three','Four'].forEach(function(t){a.run('openCommModal()');a.type('k-title',t);a.run('closeCommModal()');});await a.save();await b.read();await b.save();all=b.ids();
+    var mark=file().wipedAt,bad=[];if(!STAMP.test(mark)||file().comms.length!==4||all!==ids(file()))return 'before the short files: '+mark+' '+all;
+    var marks={same:mark,earlier:new Date(Date.parse(mark)-60000).toISOString(),none:undefined,'no date':'soon 7',ahead:new Date(Date.now()+3600000).toISOString()};
+    for(var k of Object.keys(marks)){
+      rewrite(function(s){s.comms=s.comms.slice(0,1);s.wipedAt=marks[k];});if(k==='earlier')await b.open();else await b.read();var at=b.ids();await b.save();
+      if(at!==all||ids(file())!==all||b.line()!==LINE(3)||file().wipedAt!==mark)bad.push(k+': '+at+' '+b.line()+' '+file().wipedAt);else b.press('KEEP THEM');
+    }
+    return !bad.length||bad.join(' / ');
+  });
+  await attempt('M3 the same in a browser that was never wiped: a word, a number or an instant ahead is no mark',async function(){
+    [a]=await browsers(1);all=a.ids();var bad=[];
+    for(var m of ['soon 7',7,new Date(Date.now()+3600000).toISOString()]){rewrite(function(s){short(s);s.wipedAt=m;});await a.read();await a.save();if(a.ids()!==all||ids(file())!==all||a.line()!==LINE(6)||'wipedAt' in file())bad.push(m+': '+a.ids()+' '+a.line());else a.press('KEEP THEM');}
+    return !bad.length||bad.join(' / ');
+  });
+  for(var other of ['a second browser','a second tab'])await (async function(other){
+    await attempt('M5 '+other+' saves before the wipe reaches the file, and the first has not read it: the wipe still holds',async function(){
+      [a,b]=await browsers(2);if(other==='a second tab'){b=browser(a.storage);await b.open();await b.save();}await a.read();
+      b.run("openCommModal('k2')");b.type('k-hook','Saved just before');b.run('closeCommModal()');a.run('wipeAll()');await b.save();if(file().comms.length!==4)return 'the other save did not reach the file';
+      await a.save();var at=ids(file());await settle();await a.open();await b.open();await settle();
+      return [at,a.ids(),b.ids(),ids(file())].every(function(x){return x===none;})&&a.line()+b.line()===''||[at,a.ids(),b.ids(),ids(file())].join('  ');
+    });
+  })(other);
+  await attempt('M4 a later mark on a file that still holds every record: no record changes, and there is no line',async function(){
+    [a]=await browsers(1);var was=a.run('JSON.stringify(FILE_LISTS.map(function(l){return state[l];}))'),mark=new Date().toISOString();rewrite(function(s){s.wipedAt=mark;});a.page.toasts.length=0;await a.read();await a.save();
+    return a.run('JSON.stringify(FILE_LISTS.map(function(l){return state[l];}))')===was&&a.get('state.wipedAt||null')===mark&&a.line()===''&&!/DROPPED/.test(a.page.toasts.join())||[a.ids(),a.get('state.wipedAt||null'),a.line(),a.page.toasts.join()].join(' ');
   });
 
   // --- R: the browser's room, and a wipe ---------------------------------------------------------

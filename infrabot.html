@@ -2,7 +2,7 @@
 <!--
 ╔══════════════════════════════════════════════════════════════════════════════╗
 ║  INFRABOT — FILE MAP                                                       ║
-║  v0.23.16 (NOTHING LOST, REAL SEND DAYS) 26-12-28                            ║
+║  v0.23.17 (A WIPE HOLDS) 26-12-29                                            ║
 ╠══════════════════════════════════════════════════════════════════════════════╣
 ║                                                                              ║
 ║  Single-file static HTML. Section line ranges below act as a TOC             ║
@@ -11,81 +11,81 @@
 ║  rewrites them; a stale range or a missing anchor fails the check).          ║
 ║                                                                              ║
 ║  ── HEAD ────────────────────────────────────────────────────────────        ║
-║  L     1–  592  DOCTYPE, FILE MAP comment, <html><head>, meta, title         ║
+║  L     1–  593  DOCTYPE, FILE MAP comment, <html><head>, meta, title         ║
 ║                                                                              ║
 ║  ── CSS ─────────────────────────────────────────────────────────────        ║
-║  L   594–  620  :root, CSS variables, fonts, reset, body                     ║
-║  L   621–  678  SHELL — app shell, header, top bar, tabs, main               ║
-║  L   679–  721  *** v3.3 MAP — 1800x900, hover-magnify, city popup           ║
-║  L   722–  739  CLOCKS — live clock grid                                     ║
-║  L   740–  833  CARDS — contact card, comm card, status pills                ║
-║  L   834–  860  TRIAGE BAR (v3.0) — DRAFTS/PIPELINE/ARCHIVE/REPORTS          ║
-║  L   861–  870  REPORTS PANEL (v3.0) — monthly accordion                     ║
-║  L   871–  876  EMPTY: state placeholder                                     ║
-║  L   877–  900  MODAL — bg, box, header, footer                              ║
-║  L   901–  916  DRAWER — settings drawer + backdrop                          ║
-║  L   917–  922  COUNCIL: stream items (legacy reused)                        ║
-║  L   923–  933  TOAST: notification                                          ║
-║  L   934– 1009  STATS: grid + profile block                                  ║
-║  L  1010– 1032  CREW BLOCK — Groq key row, council slots                     ║
-║  L  1033– 1054  INLINE COUNCIL SURFACE — ctx strip, resp grid                ║
-║  L  1055– 1060  Per-response copy button (v1.2)                              ║
-║  L  1061– 1080  MEMORY INSPECTOR (v1.3)                                      ║
-║  L  1081– 1087  v1.4: Foundation context source blocks                       ║
-║  L  1088– 1172  FULLSCREEN OVERLAY for response boxes                        ║
-║  L  1173– 1199  INSIGHT VAULT                                                ║
+║  L   595–  621  :root, CSS variables, fonts, reset, body                     ║
+║  L   622–  679  SHELL — app shell, header, top bar, tabs, main               ║
+║  L   680–  722  *** v3.3 MAP — 1800x900, hover-magnify, city popup           ║
+║  L   723–  740  CLOCKS — live clock grid                                     ║
+║  L   741–  834  CARDS — contact card, comm card, status pills                ║
+║  L   835–  861  TRIAGE BAR (v3.0) — DRAFTS/PIPELINE/ARCHIVE/REPORTS          ║
+║  L   862–  871  REPORTS PANEL (v3.0) — monthly accordion                     ║
+║  L   872–  877  EMPTY: state placeholder                                     ║
+║  L   878–  901  MODAL — bg, box, header, footer                              ║
+║  L   902–  917  DRAWER — settings drawer + backdrop                          ║
+║  L   918–  923  COUNCIL: stream items (legacy reused)                        ║
+║  L   924–  934  TOAST: notification                                          ║
+║  L   935– 1010  STATS: grid + profile block                                  ║
+║  L  1011– 1033  CREW BLOCK — Groq key row, council slots                     ║
+║  L  1034– 1055  INLINE COUNCIL SURFACE — ctx strip, resp grid                ║
+║  L  1056– 1061  Per-response copy button (v1.2)                              ║
+║  L  1062– 1081  MEMORY INSPECTOR (v1.3)                                      ║
+║  L  1082– 1088  v1.4: Foundation context source blocks                       ║
+║  L  1089– 1173  FULLSCREEN OVERLAY for response boxes                        ║
+║  L  1174– 1200  INSIGHT VAULT                                                ║
 ║                                                                              ║
 ║  ── HTML BODY ───────────────────────────────────────────────────────        ║
-║  L  1204– 1222  APP: shell — header, brand, top clock, settings              ║
-║  L  1223– 1233  TABS: nav — OVERVIEW/NETWORK/COMMS/VAULT                     ║
-║  L  1234– 1272  TAB-OVERVIEW — map, clocks, by month, today, profile         ║
-║  L  1273– 1282  TAB-NETWORK — contacts list                                  ║
-║  L  1283– 1376  TAB-COMMS — crew block (Groq) + comms list                   ║
-║  L  1377– 1391  TAB-VAULT — insights                                         ║
-║  L  1392– 1521  MODAL-CONTACT — add/edit contact                             ║
-║  L  1522– 1562  MODAL-COMM — add/edit communication                          ║
-║  L  1563– 1584  MODAL-PROFILE — edit your profile                            ║
-║  L  1585– 1599  MODAL-CLOCK — add world clock                                ║
-║  L  1600– 1615  MODAL-INSIGHT — add/edit insight                             ║
-║  L  1616– 1649  DRAWER — profile, data, version footer                       ║
-║  L  1650– 1669  FS-OVERLAY — fullscreen response viewer                      ║
-║  L  1670– 1681  MODAL-MEM — memory inspector                                 ║
-║  L  1682– 1688  *** MODAL-CITY (v3.3) — city pin popup ***                   ║
-║  L  1689– 1690  TOAST: container                                             ║
+║  L  1205– 1223  APP: shell — header, brand, top clock, settings              ║
+║  L  1224– 1234  TABS: nav — OVERVIEW/NETWORK/COMMS/VAULT                     ║
+║  L  1235– 1273  TAB-OVERVIEW — map, clocks, by month, today, profile         ║
+║  L  1274– 1283  TAB-NETWORK — contacts list                                  ║
+║  L  1284– 1377  TAB-COMMS — crew block (Groq) + comms list                   ║
+║  L  1378– 1392  TAB-VAULT — insights                                         ║
+║  L  1393– 1522  MODAL-CONTACT — add/edit contact                             ║
+║  L  1523– 1563  MODAL-COMM — add/edit communication                          ║
+║  L  1564– 1585  MODAL-PROFILE — edit your profile                            ║
+║  L  1586– 1600  MODAL-CLOCK — add world clock                                ║
+║  L  1601– 1616  MODAL-INSIGHT — add/edit insight                             ║
+║  L  1617– 1650  DRAWER — profile, data, version footer                       ║
+║  L  1651– 1670  FS-OVERLAY — fullscreen response viewer                      ║
+║  L  1671– 1682  MODAL-MEM — memory inspector                                 ║
+║  L  1683– 1689  *** MODAL-CITY (v3.3) — city pin popup ***                   ║
+║  L  1690– 1691  TOAST: container                                             ║
 ║                                                                              ║
 ║  ── JS ──────────────────────────────────────────────────────────────        ║
-║  L  1693– 1907  APP_VERSION + constants: *_KEY, MAX_PRIOR_DRAFTS, TZ         ║
-║  L  1908– 2187  COUNCIL_SYSTEM_BASE doctrine + buildSystemPrompt             ║
-║  L  2188– 2226  g, esc, uid, toast helpers + state globals                   ║
-║  L  2227– 2858  freshState, loadState (migrations), saveState                ║
-║  L  2859– 3084  fmtClockHMS, fmtTzShort, fmtDateShort (clock formatters)     ║
-║  L  3085– 3126  launchApp (gate flow removed in v0.2.5)                      ║
-║  L  3127– 3172  populateTimezoneSelects, startLiveClock (live clock loop)    ║
-║  L  3173– 4936  switchTab, renderAll, renderOverview, renderNetwork          ║
-║  L  4937– 5058  getCommBucket + age helpers, setCommsView                    ║
-║  L  5059– 5431  AUTO_ARCHIVE_DAYS + autoArchiveStaleComms (v3.2)             ║
-║  L  5432– 5677  renderComms — full status/triage rendering                   ║
-║  L  5678– 5713  archiveComm + reviveComm                                     ║
-║  L  5714– 5906  renderReportsPanel + computeMonthStats                       ║
-║  L  5907– 6124  *** v3.3 downloadMonthReport — slim format ***               ║
-║  L  6125– 6398  MAP_W: map data — MAP_W/H, projection, polys, coords         ║
-║  L  6399– 6449  resolveStateFallback, resolveCity, pointInPolygon            ║
-║  L  6450– 6730  *** v3.3 buildMap: map render — pin builders ***             ║
-║  L  6731– 6882  showModal, hideModal, contact CRUD, logTouch, openComm       ║
-║  L  6883– 6950  *** openCityPopup (v3.3) + updateCityHint ***                ║
-║  L  6951– 7243  commitCommRecord, closeCommModal, deleteComm,                ║
+║  L  1694– 1908  APP_VERSION + constants: *_KEY, MAX_PRIOR_DRAFTS, TZ         ║
+║  L  1909– 2188  COUNCIL_SYSTEM_BASE doctrine + buildSystemPrompt             ║
+║  L  2189– 2227  g, esc, uid, toast helpers + state globals                   ║
+║  L  2228– 2859  freshState, loadState (migrations), saveState                ║
+║  L  2860– 3085  fmtClockHMS, fmtTzShort, fmtDateShort (clock formatters)     ║
+║  L  3086– 3127  launchApp (gate flow removed in v0.2.5)                      ║
+║  L  3128– 3173  populateTimezoneSelects, startLiveClock (live clock loop)    ║
+║  L  3174– 4937  switchTab, renderAll, renderOverview, renderNetwork          ║
+║  L  4938– 5059  getCommBucket + age helpers, setCommsView                    ║
+║  L  5060– 5432  AUTO_ARCHIVE_DAYS + autoArchiveStaleComms (v3.2)             ║
+║  L  5433– 5678  renderComms — full status/triage rendering                   ║
+║  L  5679– 5714  archiveComm + reviveComm                                     ║
+║  L  5715– 5907  renderReportsPanel + computeMonthStats                       ║
+║  L  5908– 6125  *** v3.3 downloadMonthReport — slim format ***               ║
+║  L  6126– 6399  MAP_W: map data — MAP_W/H, projection, polys, coords         ║
+║  L  6400– 6450  resolveStateFallback, resolveCity, pointInPolygon            ║
+║  L  6451– 6731  *** v3.3 buildMap: map render — pin builders ***             ║
+║  L  6732– 6883  showModal, hideModal, contact CRUD, logTouch, openComm       ║
+║  L  6884– 6951  *** openCityPopup (v3.3) + updateCityHint ***                ║
+║  L  6952– 7244  commitCommRecord, closeCommModal, deleteComm,                ║
 ║                 commPlainText / COPY ALL helpers                             ║
 ║                 + councilTranscriptText / downloadCouncilTranscript (v4.1.0) ║
-║  L  7244– 7358  *** INSIGHT VAULT *** — render/open/save/delete              ║
-║  L  7359– 7389  saveProfile + clock save/remove                              ║
-║  L  7390– 7543  openCouncil, closeCouncil, refreshUI, renderStream           ║
-║  L  7544– 7781  buildCouncilContext (system+profile+body+intel)              ║
-║  L  7782– 8036  callGroq, fireSlot, clearCouncilHistory, wipeMem             ║
-║  L  8037– 8455  TTS (Web Speech) + Memory Inspector modal                    ║
-║  L  8456– 8819  EXPAND TO FULLSCREEN OVERLAY — open/close/render/size        ║
-║  L  8820– 8831  initCrewBlock, drawer toggle, crew status                    ║
-║  L  8832– 8877  saveGroqKey, clearGroqKey                                    ║
-║  L  8878– 10566  exportAll, importJson, wipeAll                              ║
+║  L  7245– 7359  *** INSIGHT VAULT *** — render/open/save/delete              ║
+║  L  7360– 7390  saveProfile + clock save/remove                              ║
+║  L  7391– 7544  openCouncil, closeCouncil, refreshUI, renderStream           ║
+║  L  7545– 7782  buildCouncilContext (system+profile+body+intel)              ║
+║  L  7783– 8037  callGroq, fireSlot, clearCouncilHistory, wipeMem             ║
+║  L  8038– 8456  TTS (Web Speech) + Memory Inspector modal                    ║
+║  L  8457– 8820  EXPAND TO FULLSCREEN OVERLAY — open/close/render/size        ║
+║  L  8821– 8832  initCrewBlock, drawer toggle, crew status                    ║
+║  L  8833– 8878  saveGroqKey, clearGroqKey                                    ║
+║  L  8879– 10573  exportAll, importJson, wipeAll                              ║
 ║  ·  v4.7.0 READ LOOP: parseDossierText + additiveImportComms +              ║
 ║      importDraftsFile + fetchDossierOnLoad (before wipeAll; grep by name)    ║
 ║  ·  v0.2.0 STATUS MIRROR: buildStatusMirror + exportStatusMirror            ║
@@ -552,7 +552,8 @@
 ║      (setCommStatus). IMPORT JSON refuses a state export. A day reads SENT   ║
 ║      only when the card went out on it (dayHeading).                         ║
 ║      tests/left_out_records_check.js, and rows in eight other checks.        ║
-║  L 10567– 10930  wireEvents + DOMContentLoaded boot                          ║
+║  ·  v0.23.17 A WIPE HOLDS: the file carries its instant (wipedAt, takeWipe). ║
+║  L 10574– 10937  wireEvents + DOMContentLoaded boot                          ║
 ║                                                                              ║
 ║  ── DOCTRINE LOCK ───────────────────────────────────────────────────        ║
 ║  · L ranges computed by tests/file_map_check.js --write on every ship        ║
@@ -1215,7 +1216,7 @@ textarea{font-family:var(--sans);font-size:14px;line-height:1.6;resize:vertical;
       <span class="city" id="top-clock-city">HOME · CHICAGO</span>
     </div>
     <div class="top-actions">
-      <span class="version-pill" title="INFRABOT build">v0.23.16</span>
+      <span class="version-pill" title="INFRABOT build">v0.23.17</span>
       <button class="icon-btn" id="btn-drawer">⚙ <span class="drawer-label-full">SETTINGS</span></button>
     </div>
   </header>
@@ -1643,7 +1644,7 @@ textarea{font-family:var(--sans);font-size:14px;line-height:1.6;resize:vertical;
   </div>
 
   <div class="drawer-block" style="border-bottom:none">
-    <p class="tiny dim mono">INFRABOT v0.23.16 · LPI · Single-user · In-person first · Email last</p>
+    <p class="tiny dim mono">INFRABOT v0.23.17 · LPI · Single-user · In-person first · Email last</p>
   </div>
 </div>
 
@@ -1690,7 +1691,7 @@ textarea{font-family:var(--sans);font-size:14px;line-height:1.6;resize:vertical;
 
 <script>
 'use strict';
-const APP_VERSION='infrabot-v0.23.16';
+const APP_VERSION='infrabot-v0.23.17';
 // v0.2.3 HUMANIZED STATUS LABELS (display layer ONLY). The stored status
 // VALUES ('ghosted','dead') are permanent data anchors, same law as the
 // earthinfra_* storage keys (see D-NAME guard): statusHistory, the mirror
@@ -9257,7 +9258,7 @@ var _lastStateRefetchMs=0;
 function buildStateSyncPayload(){
   // ONE canon serializer (buildStateExport, key-sorted, clock-free,
   // names-only); the sync payload wraps the same bytes with the base rev.
-  return '{"baseRev":'+_stateRev+',"state":'+buildStateExport()+'}';
+  return '{"baseRev":'+_stateRev+',"state":'+(state.wipedAt?'{"wipedAt":'+JSON.stringify(state.wipedAt)+',':'{')+buildStateExport().slice(1)+'}';
 }
 function scheduleStateSync(){
   if(_isMergingServerState)return; // a merge is not new authorship
@@ -9476,7 +9477,7 @@ function joinStoredBook(){
     Object.keys(Object.assign({},w,t)).forEach(k=>{if(JSON.stringify(m[k])===JSON.stringify(w[k])&&JSON.stringify(t[k])!==JSON.stringify(w[k])){if(t[k]===undefined)delete m[k];else m[k]=t[k];}});
   });
   ['groqKey','commsView'].forEach(k=>{if(state[k]===was[k]&&theirs[k]!==undefined)state[k]=theirs[k];});
-  joinThreads(theirs.councilHistory,was.councilHistory);
+  joinThreads(theirs.councilHistory,was.councilHistory);takeWipe(theirs);
   adoptSyncBase(raw);
   asked.forEach(q=>{const r=state[q[0]].find(x=>x.id===q[1]);if(r)askField(q[0],r,q[2],q[3],q[4]);});
   refreshOpenForms(before);
@@ -9652,6 +9653,12 @@ function setLetGo(ids){_letGoHeld=writeIdSet(LET_GO_KEY,ids);}
 // The ones still in the page, each with its record.
 function leftOutHere(){
   return leftOut().map(key=>{const at=key.indexOf(':'),list=key.slice(0,at),id=key.slice(at+1);return {key:key,list:list,id:id,rec:((state&&state[list])||[]).find(r=>r&&r.id===id)};}).filter(x=>x.rec);
+}
+// v0.23.17 A WIPE HOLDS. WIPE ALL DATA leaves its instant in the file, wipedAt. A later one than this browser's, not
+// ahead of its clock and written as the page writes it, is taken once, and that one read may drop what the file lacks.
+function takeWipe(from){
+  const at=Date.parse(from.wipedAt),later=at>(Date.parse(state.wipedAt)||0)&&at<=Date.now()&&new Date(at).toISOString()===from.wipedAt;
+  if(later)state.wipedAt=from.wipedAt;return later;
 }
 // Before a merge. What it would drop is measured as mergeRecordSlice does: on the
 // ledger, not in the file, not open in a form, not edited here since.
@@ -9879,7 +9886,7 @@ function mergeServerState(file){
     // it: the page keeps its own, and the sync it owes sends them back.
     var sent=function(list,held){if(Array.isArray(file[list]))return file[list];if(held.length)owed=true;return held.slice();};
     var take=function(res){if(res.localWon)owed=true;dropped=dropped.concat(res.dropped||[]);return res.records;};
-    keepLeftOut(file);
+    if(!takeWipe(file))keepLeftOut(file);
     state.comms=take(mergeRecordSlice(state.comms,file.comms,editingCommId,_syncedIds,on('comms')));
     state.network=take(mergeRecordSlice(state.network,file.network,editingContactId,_syncedIds,on('network')));
     state.network.forEach(function(c){normalizePerson(c);});
@@ -10560,7 +10567,7 @@ function wipeAll(){
   if(!confirm('WIPE ALL DATA?'))return;
   if(!confirm('Final confirmation. Wipe everything?'))return;
   localStorage.removeItem(STATE_KEY);localStorage.removeItem(BACKUP_KEY);localStorage.removeItem(LOCK_KEY);localStorage.removeItem(SYNCED_IDS_KEY);_syncedIds=null;localStorage.removeItem(SYNC_BASE_KEY);localStorage.removeItem(MERGE_ASKS_KEY);setLeftOut([]);setLetGo([]);_syncBase={seen:{},gone:{}};renderMergeAsks();
-  state=freshState();saveState();closeDrawer();renderAll();
+  FILE_LISTS.forEach(l=>(state[l]||[]).forEach(r=>markGone(l,r.id)));state=freshState();state.wipedAt=new Date().toISOString();saveState();closeDrawer();renderAll(); // each deletion marked: a save refused as stale takes nothing back
   toast('DATA WIPED','amber');
 }
 
