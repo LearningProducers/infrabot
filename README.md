@@ -3,7 +3,7 @@
 infrabot is a single-file HTML console for outreach, built so your AI agent
 does the researching and drafting and you do the sending. It runs on your
 machine: one HTML file, one small Python server, no build step, no
-dependencies beyond Python 3 and a browser. This README describes v0.23.17.
+dependencies beyond Python 3 and a browser. This README describes v0.23.18.
 
 ## What it does
 
@@ -152,7 +152,11 @@ empty, the tab keeps them, puts them back in the file, and shows one line that
 stays until you answer: THE STATE FILE LEFT OUT N RECORDS, with KEEP THEM and
 DELETE THEM. So another program that means to delete three or more records
 will see them come back until you press DELETE THEM, and so will a second
-browser that still holds an old copy.
+browser that still holds an old copy. With two tabs open, KEEP THEM answers for
+the records its own line counted, and any the other tab kept since are asked
+about next. One case is still open: if the other tab keeps more records while
+the question DELETE THEM asks is on the screen, and you say yes, those stay but
+are not asked about.
 
 WIPE ALL DATA holds in a second browser too. The state file keeps the instant
 of the wipe (`wipedAt`), and a browser that reads a later one than its own lets
@@ -567,6 +571,10 @@ Every check in `tests/` runs standalone from the repo root against the real
 - **v0.23.17.** A wipe holds. WIPE ALL DATA in one browser is no longer undone
   by a second browser that still holds an old copy: that browser lets the old
   records go, says how many, and asks nothing. A backup imported after a wipe stays.
+- **v0.23.18.** A kept question. With two tabs open, KEEP THEM in one tab also
+  took away the line about records the other tab had kept since, and nobody had
+  answered it. Those are now asked about next. The records themselves were
+  never lost.
 
 ## Licenses
 
