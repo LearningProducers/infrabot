@@ -9682,7 +9682,7 @@ function keepLeftOut(file){
   setLeftOut(leftOut().concat(out.map(x=>x.key)));
 }
 function leftOutLine(){
-  const n=_leftOutShown=leftOutHere().length;_leftOutAsked=leftOut();
+  const n=_leftOutShown=leftOutHere().length;_leftOutAsked=leftOutHere().map(x=>x.key);
   return n?`<div class="merge-ask"><div>THE STATE FILE LEFT OUT ${n} RECORD${n===1?'':'S'}. ${n===1?'It was':'They were'} kept.</div><button class="btn muted sm" data-act="left-keep" data-key="left-out">KEEP THEM</button><button class="btn muted sm" data-act="left-delete" data-key="left-out">DELETE THEM</button></div>`:'';
 }
 // After any save: the line follows a record deleted by hand, and an answer given in another tab.

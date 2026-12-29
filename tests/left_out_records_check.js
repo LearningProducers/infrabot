@@ -185,6 +185,12 @@ var DELETE={comms:"editingCommId='#';deleteComm()",network:"editingContactId='#'
       return a.line()+b.line()===''&&[a.ids(),b.ids(),ids(file())].every(function(x){return x===all;})||[a.line(),b.line(),a.ids(),b.ids(),ids(file())].join(' / ');
     });
   })(saved);
+  await attempt('T3 the other tab kept three cards this one has not read, and OK on another line draws the box again: KEEP THEM leaves their question',async function(){
+    [a]=await browsers(1);b=browser(a.storage);await b.open();await b.save();await a.read();await a.save();rewrite(three);await a.read();a.run("tellMerge('Another line.')");await a.save();await b.read();await b.save();
+    ['One','Two','Three'].forEach(function(t){b.run('openCommModal()');b.type('k-title',t);b.run('closeCommModal()');});await b.save();all=b.ids();
+    rewrite(function(s){s.comms=s.comms.filter(function(c){return /^k/.test(c.id);});});await b.read();await b.save();a.press('OK');var up=[a.line(),b.line()];a.press('KEEP THEM');await b.save();await b.read();await a.read();up.push(a.line(),b.line());
+    return up.join()===[LINE(3),LINE(6),LINE(3),LINE(3)].join()&&[a.ids(),b.ids(),ids(file())].every(function(x){return x===all;})||JSON.stringify(up);
+  });
 
   // --- B: two browsers ----------------------------------------------------------------------
   var settle=async function(){for(var i=0;i<4;i++){await a.read();await a.save();await b.read();await b.save();}};
