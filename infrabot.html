@@ -5134,7 +5134,7 @@ function commSearchStatus(c){
   if(s==='draft')return word;
   if(s==='scheduled')return c.sentDate?word+' FOR '+c.sentDate:word;
   const sr=sentRecord(c);
-  const sentOn=sr?commSearchDate(sr.when):'';
+  const sentOn=sr?commSearchDate(sr.latest||sr.when):'';
   if(s==='sent')return sentOn?word+' '+sentOn:word+', DATE NOT ON RECORD';
   return sentOn?word+' (SENT '+sentOn+')':word;
 }
@@ -5599,7 +5599,7 @@ function renderComms(){
 // statusHistory entry when the status differs from the last one, sets the status
 // and updatedAt, and stamps sentDate (the home-zone date) on a card that is SENT
 // with none. Returns whether anything moved.
-// v0.23.16 A PLANNED DAY IS NOT THE SEND DAY. A draft or a plan that is marked SENT
+// v0.23.16 A PLANNED DAY IS NOT THE SEND DAY. A card that is marked SENT (v0.23.19: from any status)
 // takes today when the day on it is still ahead, or is the day of an earlier send
 // that stood (it was answered, went quiet or was closed, and the card came back).
 // The day it had is kept on the row (had), and comes back when the send is taken
@@ -5625,9 +5625,9 @@ function setCommStatus(k,status,when,keepDay){
   for(let i=k.statusHistory.length-1;i>=0&&k.statusHistory[i]&&k.statusHistory[i].status==='sent';i--)if(k.statusHistory[i].dated)given=k.statusHistory[i];
   if((st==='draft'||st==='scheduled')&&!keepDay&&given&&k.sentDate===homeDate(new Date(given.timestamp))){k.sentDate=given.had||'';moved=true;}
   let row=null,had='';
-  if(st==='sent'&&planned&&!keepDay&&/^\d{4}-\d{2}-\d{2}/.test(k.sentDate)){
+  if(st==='sent'&&k.status!=='sent'&&!keepDay&&/^\d{4}-\d{2}-\d{2}/.test(k.sentDate)){
     const day=k.sentDate.slice(0,10),before=sendWalk(k.statusHistory).last,at=before?new Date(before.timestamp):null;
-    if(day>homeDate(new Date(ts))||(at&&!isNaN(at)&&day<=homeDate(at))){had=k.sentDate;k.sentDate='';}
+    if((planned&&day>homeDate(new Date(ts)))||(at&&!isNaN(at)&&day<=homeDate(at))){had=k.sentDate;k.sentDate='';}
   }
   if(st!==last){row={status:st,timestamp:ts};k.statusHistory.push(row);moved=true;}
   if(k.status!==st){k.status=st;moved=true;}
@@ -5702,7 +5702,7 @@ function reviveComm(id){
   const dm=/^(\d{4})-(\d{2})-(\d{2})$/.exec(day),dd=dm?new Date(+dm[1],+dm[2]-1,+dm[3]):null;
   if(!dm||dd.getFullYear()!==+dm[1]||dd.getMonth()!==+dm[2]-1||dd.getDate()!==+dm[3]){toast('SENT DATE MUST BE A REAL DAY, YYYY-MM-DD · NOT REVIVED','err');return;}
   k.sentDate=day;
-  setCommStatus(k,'sent');
+  setCommStatus(k,'sent',null,true); // the day named here stays
   k.updatedAt=new Date().toISOString();
   saveState();renderComms();renderOverview();renderMapPins();
   toast('REVIVED TO PIPELINE','green');
@@ -5779,19 +5779,19 @@ function renderReportsPanel(){
 // row's instant), so the .txt report prints the date the count was bucketed by;
 // fmtDate below prints a bare date as itself.
 function sendWalk(rows){
-  let live=null,stood=null,end='',ever=false,next=false,prev='',newest=null,last=null;
+  let live=null,stood=null,end='',ever=false,next=false,prev='',newest=null,last=null,again=[],kept=0;
   rows.forEach(e=>{
     const s=e?e.status:'';
-    if(s==='sent'){ever=true;next=false;newest=e;if(!live)live=e;}
-    else if(s==='draft'||s==='scheduled'){next=true;if(prev==='sent')live=stood;}
-    else if(s==='replied'||s==='ghosted'||s==='dead'){if(prev==='sent'){last=newest;if(!stood){stood=live;end=e.timestamp;}}}
+    if(s==='sent'){ever=true;next=false;newest=e;if(!live)live=e;else if(stood)again.push(e);}
+    else if(s==='draft'||s==='scheduled'){next=true;if(prev==='sent'){live=stood;again.length=kept;}}
+    else if(s==='replied'||s==='ghosted'||s==='dead'){if(prev==='sent'){last=newest;kept=again.length;if(!stood){stood=live;end=e.timestamp;}}}
     else return;
     prev=s;
   });
   // live: the send that counts. end: when it was answered, went quiet or was
   // closed. next: the card is on its next message, not sent yet. last: the latest
-  // send that was answered, went quiet or was closed.
-  return {live:live,end:end,ever:ever,next:next,last:last};
+  // send that was answered, went quiet or was closed. again: the sent rows after the end that were not taken back.
+  return {live:live,end:end,ever:ever,next:next,last:last,again:again};
 }
 // v0.23.14 A WHOLE HISTORY. A card made from this version on carries historyWhole:
 // every move it makes writes its row, so with no sent row and no reply it was
@@ -5815,12 +5815,14 @@ function beforeMove(k,st){
 function sentRecord(c){
   if(!c)return null;
   const s=String(c.status||'').toLowerCase(),rows=(Array.isArray(c.statusHistory)?c.statusHistory:[]).filter(e=>e&&typeof e==='object');
-  const back=s==='draft'||s==='scheduled',{live,end,ever,next}=sendWalk(back?rows.concat({status:s}):rows);
+  const back=s==='draft'||s==='scheduled',{live,end,ever,next,again}=sendWalk(back?rows.concat({status:s}):rows);
   const day=localYearMonth(c.sentDate),onDay=day?{ym:day,when:c.sentDate}:null;
   const d=/^(\d{4})-(\d{2})-(\d{2})$/.exec(String(c.sentDate).trim()),starts=d?new Date(+d[1],+d[2]-1,+d[3]).getTime():Date.parse(c.sentDate);
   if(live){
-    if(onDay&&!(next&&s!=='sent'&&starts>Date.parse(end)))return onDay;
-    const ym=localYearMonth(live.timestamp);return ym?{ym:ym,when:live.timestamp}:null;
+    // v0.23.19: the day on the card is a later send's when it is after the first one's end, or is a later row's own day.
+    if(onDay&&!((next||again.length)&&starts>Date.parse(end))&&!again.some(e=>commSearchDate(e.timestamp)===c.sentDate))return onDay;
+    const had=(again[0]||{}).had,when=/^\d{4}-\d{2}-\d{2}$/.test(had)&&Date.parse(had)<=Date.parse(end)?had:live.timestamp,ym=localYearMonth(when);
+    return ym?{ym:ym,when:when,latest:!onDay||(next&&s!=='sent')?'':c.sentDate}:null; // latest: the day of the latest send, the one on the card
   }
   if(c.historyWhole===true&&historyIsWhole(c)){
     // No sent row stands. A reply says that something was sent, and so does a card first logged as quiet
@@ -5843,7 +5845,7 @@ function sentRecord(c){
 // any other.
 function dayHeading(k){
   const day=v=>/^\d{4}-\d{2}-\d{2}$/.test(v)||isNaN(Date.parse(v))?String(v):homeDate(new Date(v)),went=sentRecord(k); // a bare day is itself, an instant its home day
-  return went&&day(went.when)===day(k.sentDate)?'Sent':k.status==='scheduled'?'Planned':'Send';
+  return went&&day(went.latest||went.when)===day(k.sentDate)?'Sent':k.status==='scheduled'?'Planned':'Send';
 }
 
 // standingArchiveEntries: the ghosted or dead entries no later sent entry
@@ -5961,7 +5963,7 @@ function downloadMonthReport(yearMonth){
     out.push('  Channel:   '+(c.channel||'').toUpperCase());
     out.push('  Target:    '+(c.target||'-'));
     out.push('  City:      '+(c.city||'-'));
-    if(c.sentDate)out.push('  Sent date: '+c.sentDate);
+    if(c.sentDate)out.push('  Sent date: '+(sentRecord(c).latest?fmtDate(sentRecord(c).when):c.sentDate));
     normalizeSources(c.sources).forEach(s=>out.push('  Source:    '+sourceLineText(s)));
     out.push('  Status:    '+(c.status||'').toUpperCase());
     if(extra)extra.forEach(line=>out.push('  '+line));

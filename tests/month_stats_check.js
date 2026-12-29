@@ -116,7 +116,7 @@ var SCRIPT_ARGS=IS_NODE?process.argv.slice(2):(typeof arguments!=='undefined'?Ar
   var ge=eval;
   ['CALL_STATUSES','CALL_DISPOSITIONS','CALL_STAGE_LABELS','CALL_TERMINAL'].forEach(function(n){ge(extractVar(html,n));}); // v0.22.0: the dial helpers ride along
   ['callsList','normalizeSupport','normalizeAttempts','lastAttempt','legacyDialAt','callDialed','callStage','normalizeCall','calledAt','callCommItems','callAttemptItems','callsInMonth'].forEach(function(n){ge(extractFn(html,n));});
-  ['localYearMonth','computeMonthStats'].forEach(function(n){ge(extractFn(html,n));});
+  ['localYearMonth','commSearchDate','computeMonthStats'].forEach(function(n){ge(extractFn(html,n));});
   ['sendWalk','historyIsWhole','sentRecord','standingArchiveEntries'].forEach(function(n){
     if(html.indexOf('function '+n+'(')>=0){ge(extractFn(html,n));}
     else{expect('infrabot.html defines '+n,false,true);ge('function '+n+'(c){return n==="sentRecord"?null:[];}'.replace('n===','"'+n+'"==='));}

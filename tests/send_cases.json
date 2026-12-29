@@ -1494,5 +1494,25 @@
    }
   ],
   "day": "2026-03-05"
+ },
+ {
+  "what": "a later send row whose time does not read",
+  "status": "sent",
+  "sentDate": "2026-03-05",
+  "statusHistory": [
+   {
+    "status": "sent",
+    "timestamp": "2026-03-05T18:00:00.000Z"
+   },
+   {
+    "status": "replied",
+    "timestamp": "2026-03-08T18:00:00.000Z"
+   },
+   {
+    "status": "sent",
+    "timestamp": "soon"
+   }
+  ],
+  "day": "2026-03-05"
  }
 ]
