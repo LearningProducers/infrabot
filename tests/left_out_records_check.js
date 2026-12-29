@@ -174,6 +174,18 @@ var DELETE={comms:"editingCommId='#';deleteComm()",network:"editingContactId='#'
     });
   })(first,then);
 
+  // A second short file while the first question is up: KEEP THEM takes away only what its line stood for.
+  var more=function(s){s.network=[];},three=function(s){s.comms=s.comms.slice(0,1);};
+  for(var saved of [false,true])await (async function(saved){
+    await attempt('T2 KEEP THEM on a line about three, after the other tab '+(saved?'saved':'read')+' a second short file: the next three are still asked about, in both tabs',async function(){
+      [a]=await browsers(1);all=a.ids();b=browser(a.storage);await b.open();await b.save();await a.read();await a.save();rewrite(three);await a.read();await a.save();await b.read();await b.save();
+      rewrite(more);await b.read();if(saved)await b.save();if(a.line()!==LINE(3)||b.line()!==LINE(6))return 'the lines: '+a.line()+' / '+b.line();
+      a.press('KEEP THEM');var at=a.line();await a.save();await b.save();await a.read();await b.read();var up=[at,a.line(),b.line()];
+      if(!up.every(function(x){return x===LINE(3);}))return 'after the answer, the lines: '+JSON.stringify(up);a.press('KEEP THEM');await a.save();await b.read();await b.save();
+      return a.line()+b.line()===''&&[a.ids(),b.ids(),ids(file())].every(function(x){return x===all;})||[a.line(),b.line(),a.ids(),b.ids(),ids(file())].join(' / ');
+    });
+  })(saved);
+
   // --- B: two browsers ----------------------------------------------------------------------
   var settle=async function(){for(var i=0;i<4;i++){await a.read();await a.save();await b.read();await b.save();}};
   await attempt('B1 DELETE THEM in one browser: the other still holds them, puts them back and asks; DELETE THEM there ends it, everywhere',async function(){
