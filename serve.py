@@ -315,6 +315,9 @@ class InfrabotHandler(SimpleHTTPRequestHandler):
         # static GET path, the JSON paths and the error paths all finish
         # through end_headers, so nothing this server sends escapes it.
         self.send_header("Cache-Control", "no-store")
+        # v0.23.16: sends frame headers.
+        self.send_header("X-Frame-Options", "DENY")
+        self.send_header("Content-Security-Policy", "frame-ancestors 'none'")
         super().end_headers()
 
     def log_message(self, fmt, *args):

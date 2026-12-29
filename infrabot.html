@@ -2,7 +2,7 @@
 <!--
 ╔══════════════════════════════════════════════════════════════════════════════╗
 ║  INFRABOT — FILE MAP                                                       ║
-║  v0.23.15 (EVERY FIELD IS KEPT) 26-12-25                                     ║
+║  v0.23.16 (NOTHING LOST, REAL SEND DAYS) 26-12-28                            ║
 ╠══════════════════════════════════════════════════════════════════════════════╣
 ║                                                                              ║
 ║  Single-file static HTML. Section line ranges below act as a TOC             ║
@@ -11,81 +11,81 @@
 ║  rewrites them; a stale range or a missing anchor fails the check).          ║
 ║                                                                              ║
 ║  ── HEAD ────────────────────────────────────────────────────────────        ║
-║  L     1–  582  DOCTYPE, FILE MAP comment, <html><head>, meta, title         ║
+║  L     1–  592  DOCTYPE, FILE MAP comment, <html><head>, meta, title         ║
 ║                                                                              ║
 ║  ── CSS ─────────────────────────────────────────────────────────────        ║
-║  L   584–  610  :root, CSS variables, fonts, reset, body                     ║
-║  L   611–  668  SHELL — app shell, header, top bar, tabs, main               ║
-║  L   669–  711  *** v3.3 MAP — 1800x900, hover-magnify, city popup           ║
-║  L   712–  729  CLOCKS — live clock grid                                     ║
-║  L   730–  823  CARDS — contact card, comm card, status pills                ║
-║  L   824–  850  TRIAGE BAR (v3.0) — DRAFTS/PIPELINE/ARCHIVE/REPORTS          ║
-║  L   851–  860  REPORTS PANEL (v3.0) — monthly accordion                     ║
-║  L   861–  866  EMPTY: state placeholder                                     ║
-║  L   867–  890  MODAL — bg, box, header, footer                              ║
-║  L   891–  906  DRAWER — settings drawer + backdrop                          ║
-║  L   907–  912  COUNCIL: stream items (legacy reused)                        ║
-║  L   913–  923  TOAST: notification                                          ║
-║  L   924–  999  STATS: grid + profile block                                  ║
-║  L  1000– 1022  CREW BLOCK — Groq key row, council slots                     ║
-║  L  1023– 1044  INLINE COUNCIL SURFACE — ctx strip, resp grid                ║
-║  L  1045– 1050  Per-response copy button (v1.2)                              ║
-║  L  1051– 1070  MEMORY INSPECTOR (v1.3)                                      ║
-║  L  1071– 1077  v1.4: Foundation context source blocks                       ║
-║  L  1078– 1162  FULLSCREEN OVERLAY for response boxes                        ║
-║  L  1163– 1189  INSIGHT VAULT                                                ║
+║  L   594–  620  :root, CSS variables, fonts, reset, body                     ║
+║  L   621–  678  SHELL — app shell, header, top bar, tabs, main               ║
+║  L   679–  721  *** v3.3 MAP — 1800x900, hover-magnify, city popup           ║
+║  L   722–  739  CLOCKS — live clock grid                                     ║
+║  L   740–  833  CARDS — contact card, comm card, status pills                ║
+║  L   834–  860  TRIAGE BAR (v3.0) — DRAFTS/PIPELINE/ARCHIVE/REPORTS          ║
+║  L   861–  870  REPORTS PANEL (v3.0) — monthly accordion                     ║
+║  L   871–  876  EMPTY: state placeholder                                     ║
+║  L   877–  900  MODAL — bg, box, header, footer                              ║
+║  L   901–  916  DRAWER — settings drawer + backdrop                          ║
+║  L   917–  922  COUNCIL: stream items (legacy reused)                        ║
+║  L   923–  933  TOAST: notification                                          ║
+║  L   934– 1009  STATS: grid + profile block                                  ║
+║  L  1010– 1032  CREW BLOCK — Groq key row, council slots                     ║
+║  L  1033– 1054  INLINE COUNCIL SURFACE — ctx strip, resp grid                ║
+║  L  1055– 1060  Per-response copy button (v1.2)                              ║
+║  L  1061– 1080  MEMORY INSPECTOR (v1.3)                                      ║
+║  L  1081– 1087  v1.4: Foundation context source blocks                       ║
+║  L  1088– 1172  FULLSCREEN OVERLAY for response boxes                        ║
+║  L  1173– 1199  INSIGHT VAULT                                                ║
 ║                                                                              ║
 ║  ── HTML BODY ───────────────────────────────────────────────────────        ║
-║  L  1194– 1212  APP: shell — header, brand, top clock, settings              ║
-║  L  1213– 1223  TABS: nav — OVERVIEW/NETWORK/COMMS/VAULT                     ║
-║  L  1224– 1262  TAB-OVERVIEW — map, clocks, by month, today, profile         ║
-║  L  1263– 1272  TAB-NETWORK — contacts list                                  ║
-║  L  1273– 1366  TAB-COMMS — crew block (Groq) + comms list                   ║
-║  L  1367– 1381  TAB-VAULT — insights                                         ║
-║  L  1382– 1511  MODAL-CONTACT — add/edit contact                             ║
-║  L  1512– 1552  MODAL-COMM — add/edit communication                          ║
-║  L  1553– 1574  MODAL-PROFILE — edit your profile                            ║
-║  L  1575– 1589  MODAL-CLOCK — add world clock                                ║
-║  L  1590– 1605  MODAL-INSIGHT — add/edit insight                             ║
-║  L  1606– 1639  DRAWER — profile, data, version footer                       ║
-║  L  1640– 1659  FS-OVERLAY — fullscreen response viewer                      ║
-║  L  1660– 1671  MODAL-MEM — memory inspector                                 ║
-║  L  1672– 1678  *** MODAL-CITY (v3.3) — city pin popup ***                   ║
-║  L  1679– 1680  TOAST: container                                             ║
+║  L  1204– 1222  APP: shell — header, brand, top clock, settings              ║
+║  L  1223– 1233  TABS: nav — OVERVIEW/NETWORK/COMMS/VAULT                     ║
+║  L  1234– 1272  TAB-OVERVIEW — map, clocks, by month, today, profile         ║
+║  L  1273– 1282  TAB-NETWORK — contacts list                                  ║
+║  L  1283– 1376  TAB-COMMS — crew block (Groq) + comms list                   ║
+║  L  1377– 1391  TAB-VAULT — insights                                         ║
+║  L  1392– 1521  MODAL-CONTACT — add/edit contact                             ║
+║  L  1522– 1562  MODAL-COMM — add/edit communication                          ║
+║  L  1563– 1584  MODAL-PROFILE — edit your profile                            ║
+║  L  1585– 1599  MODAL-CLOCK — add world clock                                ║
+║  L  1600– 1615  MODAL-INSIGHT — add/edit insight                             ║
+║  L  1616– 1649  DRAWER — profile, data, version footer                       ║
+║  L  1650– 1669  FS-OVERLAY — fullscreen response viewer                      ║
+║  L  1670– 1681  MODAL-MEM — memory inspector                                 ║
+║  L  1682– 1688  *** MODAL-CITY (v3.3) — city pin popup ***                   ║
+║  L  1689– 1690  TOAST: container                                             ║
 ║                                                                              ║
 ║  ── JS ──────────────────────────────────────────────────────────────        ║
-║  L  1683– 1895  APP_VERSION + constants: *_KEY, MAX_PRIOR_DRAFTS, TZ         ║
-║  L  1896– 2175  COUNCIL_SYSTEM_BASE doctrine + buildSystemPrompt             ║
-║  L  2176– 2213  g, esc, uid, toast helpers + state globals                   ║
-║  L  2214– 2845  freshState, loadState (migrations), saveState                ║
-║  L  2846– 3071  fmtClockHMS, fmtTzShort, fmtDateShort (clock formatters)     ║
-║  L  3072– 3113  launchApp (gate flow removed in v0.2.5)                      ║
-║  L  3114– 3159  populateTimezoneSelects, startLiveClock (live clock loop)    ║
-║  L  3160– 4923  switchTab, renderAll, renderOverview, renderNetwork          ║
-║  L  4924– 5045  getCommBucket + age helpers, setCommsView                    ║
-║  L  5046– 5418  AUTO_ARCHIVE_DAYS + autoArchiveStaleComms (v3.2)             ║
-║  L  5419– 5653  renderComms — full status/triage rendering                   ║
-║  L  5654– 5689  archiveComm + reviveComm                                     ║
-║  L  5690– 5873  renderReportsPanel + computeMonthStats                       ║
-║  L  5874– 6091  *** v3.3 downloadMonthReport — slim format ***               ║
-║  L  6092– 6365  MAP_W: map data — MAP_W/H, projection, polys, coords         ║
-║  L  6366– 6416  resolveStateFallback, resolveCity, pointInPolygon            ║
-║  L  6417– 6697  *** v3.3 buildMap: map render — pin builders ***             ║
-║  L  6698– 6848  showModal, hideModal, contact CRUD, logTouch, openComm       ║
-║  L  6849– 6916  *** openCityPopup (v3.3) + updateCityHint ***                ║
-║  L  6917– 7209  commitCommRecord, closeCommModal, deleteComm,                ║
+║  L  1693– 1907  APP_VERSION + constants: *_KEY, MAX_PRIOR_DRAFTS, TZ         ║
+║  L  1908– 2187  COUNCIL_SYSTEM_BASE doctrine + buildSystemPrompt             ║
+║  L  2188– 2226  g, esc, uid, toast helpers + state globals                   ║
+║  L  2227– 2858  freshState, loadState (migrations), saveState                ║
+║  L  2859– 3084  fmtClockHMS, fmtTzShort, fmtDateShort (clock formatters)     ║
+║  L  3085– 3126  launchApp (gate flow removed in v0.2.5)                      ║
+║  L  3127– 3172  populateTimezoneSelects, startLiveClock (live clock loop)    ║
+║  L  3173– 4936  switchTab, renderAll, renderOverview, renderNetwork          ║
+║  L  4937– 5058  getCommBucket + age helpers, setCommsView                    ║
+║  L  5059– 5431  AUTO_ARCHIVE_DAYS + autoArchiveStaleComms (v3.2)             ║
+║  L  5432– 5677  renderComms — full status/triage rendering                   ║
+║  L  5678– 5713  archiveComm + reviveComm                                     ║
+║  L  5714– 5906  renderReportsPanel + computeMonthStats                       ║
+║  L  5907– 6124  *** v3.3 downloadMonthReport — slim format ***               ║
+║  L  6125– 6398  MAP_W: map data — MAP_W/H, projection, polys, coords         ║
+║  L  6399– 6449  resolveStateFallback, resolveCity, pointInPolygon            ║
+║  L  6450– 6730  *** v3.3 buildMap: map render — pin builders ***             ║
+║  L  6731– 6882  showModal, hideModal, contact CRUD, logTouch, openComm       ║
+║  L  6883– 6950  *** openCityPopup (v3.3) + updateCityHint ***                ║
+║  L  6951– 7243  commitCommRecord, closeCommModal, deleteComm,                ║
 ║                 commPlainText / COPY ALL helpers                             ║
 ║                 + councilTranscriptText / downloadCouncilTranscript (v4.1.0) ║
-║  L  7210– 7324  *** INSIGHT VAULT *** — render/open/save/delete              ║
-║  L  7325– 7355  saveProfile + clock save/remove                              ║
-║  L  7356– 7509  openCouncil, closeCouncil, refreshUI, renderStream           ║
-║  L  7510– 7747  buildCouncilContext (system+profile+body+intel)              ║
-║  L  7748– 8002  callGroq, fireSlot, clearCouncilHistory, wipeMem             ║
-║  L  8003– 8421  TTS (Web Speech) + Memory Inspector modal                    ║
-║  L  8422– 8785  EXPAND TO FULLSCREEN OVERLAY — open/close/render/size        ║
-║  L  8786– 8797  initCrewBlock, drawer toggle, crew status                    ║
-║  L  8798– 8843  saveGroqKey, clearGroqKey                                    ║
-║  L  8844– 10431  exportAll, importJson, wipeAll                              ║
+║  L  7244– 7358  *** INSIGHT VAULT *** — render/open/save/delete              ║
+║  L  7359– 7389  saveProfile + clock save/remove                              ║
+║  L  7390– 7543  openCouncil, closeCouncil, refreshUI, renderStream           ║
+║  L  7544– 7781  buildCouncilContext (system+profile+body+intel)              ║
+║  L  7782– 8036  callGroq, fireSlot, clearCouncilHistory, wipeMem             ║
+║  L  8037– 8455  TTS (Web Speech) + Memory Inspector modal                    ║
+║  L  8456– 8819  EXPAND TO FULLSCREEN OVERLAY — open/close/render/size        ║
+║  L  8820– 8831  initCrewBlock, drawer toggle, crew status                    ║
+║  L  8832– 8877  saveGroqKey, clearGroqKey                                    ║
+║  L  8878– 10566  exportAll, importJson, wipeAll                              ║
 ║  ·  v4.7.0 READ LOOP: parseDossierText + additiveImportComms +              ║
 ║      importDraftsFile + fetchDossierOnLoad (before wipeAll; grep by name)    ║
 ║  ·  v0.2.0 STATUS MIRROR: buildStatusMirror + exportStatusMirror            ║
@@ -542,7 +542,17 @@
 ║      form. Leaving a field no longer leaves the form's word on SAVING: it    ║
 ║      goes back to the last write's, SAVED or NOT SAVED, or to the one the    ║
 ║      form opened with. tests/saved_kept_check.js, F1, F2 and L1 to L10.      ║
-║  L 10432– 10794  wireEvents + DOMContentLoaded boot                          ║
+║  ·  v0.23.16 NOTHING LOST, REAL SEND DAYS: a day typed in one tab is not     ║
+║      replaced through another tab's save (joinStoredBook reads the stored    ║
+║      fingerprints each time; leaveForTabs). Text only the state file kept    ║
+║      survives a reload. A file that leaves out many records is asked about   ║
+║      first: they stay, and one line waits for KEEP THEM or DELETE THEM       ║
+║      (keepLeftOut). serve.py sends frame headers. Marked SENT, a card takes  ║
+║      today over a day still ahead or an earlier send's; a typed day stays    ║
+║      (setCommStatus). IMPORT JSON refuses a state export. A day reads SENT   ║
+║      only when the card went out on it (dayHeading).                         ║
+║      tests/left_out_records_check.js, and rows in eight other checks.        ║
+║  L 10567– 10930  wireEvents + DOMContentLoaded boot                          ║
 ║                                                                              ║
 ║  ── DOCTRINE LOCK ───────────────────────────────────────────────────        ║
 ║  · L ranges computed by tests/file_map_check.js --write on every ship        ║
@@ -1205,7 +1215,7 @@ textarea{font-family:var(--sans);font-size:14px;line-height:1.6;resize:vertical;
       <span class="city" id="top-clock-city">HOME · CHICAGO</span>
     </div>
     <div class="top-actions">
-      <span class="version-pill" title="INFRABOT build">v0.23.15</span>
+      <span class="version-pill" title="INFRABOT build">v0.23.16</span>
       <button class="icon-btn" id="btn-drawer">⚙ <span class="drawer-label-full">SETTINGS</span></button>
     </div>
   </header>
@@ -1633,7 +1643,7 @@ textarea{font-family:var(--sans);font-size:14px;line-height:1.6;resize:vertical;
   </div>
 
   <div class="drawer-block" style="border-bottom:none">
-    <p class="tiny dim mono">INFRABOT v0.23.15 · LPI · Single-user · In-person first · Email last</p>
+    <p class="tiny dim mono">INFRABOT v0.23.16 · LPI · Single-user · In-person first · Email last</p>
   </div>
 </div>
 
@@ -1680,7 +1690,7 @@ textarea{font-family:var(--sans);font-size:14px;line-height:1.6;resize:vertical;
 
 <script>
 'use strict';
-const APP_VERSION='infrabot-v0.23.15';
+const APP_VERSION='infrabot-v0.23.16';
 // v0.2.3 HUMANIZED STATUS LABELS (display layer ONLY). The stored status
 // VALUES ('ghosted','dead') are permanent data anchors, same law as the
 // earthinfra_* storage keys (see D-NAME guard): statusHistory, the mirror
@@ -1708,6 +1718,8 @@ const LOCK_KEY='earthinfra_lock_v01';
 const SYNCED_IDS_KEY='earthinfra_synced_ids_v01'; // v0.10.0: the sync ledger, ids only
 const SYNC_BASE_KEY='earthinfra_sync_base_v01'; // v0.23.6: what the file last had, as fingerprints, and the deletions it has not taken
 const MERGE_ASKS_KEY='earthinfra_merge_asks_v01'; // v0.23.6: the lines a merge puts to the person
+const LEFT_OUT_KEY='earthinfra_left_out_v01'; // the records a short file left out, kept here until the person answers: list and ID, nothing else
+const LET_GO_KEY='earthinfra_let_go_v01'; // the ones DELETE THEM let go: never kept a second time
 const PASS_KEY='earthinfra_pass_v01'; // RETIRED v0.2.5 (password gate removed): no code reads or writes this key anymore. The string stays as a data anchor per the rule above; never rename, reuse, or delete it.
 
 // v2.2: SINGLE SOURCE OF TRUTH for the prior-draft cap. Applied at THREE sites:
@@ -2209,6 +2221,7 @@ let liveClockTimer=null;
 let editingContactId=null;
 let editingCommId=null;
 let editingInsightId=null;
+let _dayTyped=false; // the day in the card form's SENT DATE was typed in this sitting
 let councilContext=null;
 
 function freshState(){
@@ -2375,6 +2388,7 @@ function saveState(){
   // saveState still commits every keystroke locally; the download now fires at boot only
   // (launchApp), so a session mutates in silence and the next launch exports the truth.
   _saveOk=ok;_saveSeq++;
+  followLeftOut();
   noteKept(ok,second,_saveSeq);
   return ok;
 }
@@ -2658,11 +2672,8 @@ function runAutosave(surfaceKey){
     if(!rec)return nothingNew(surfaceKey); // record vanished, don't recreate from a stale form
     autosaveApplyFields(surfaceKey,cfg,rec,vals);
     rec.updatedAt=new Date().toISOString();
-    // v0.23.9: a send taken back clears the day in the form as on the card.
-    const dayGone=surfaceKey==='comm'&&!rec.sentDate&&!!vals['k-sentdate'];
-    if(dayGone)g('k-sentdate').value='';
     saveState();
-    _lastAutosaveSnapshot=dayGone?autosaveSnapshot(surfaceKey):snap;
+    _lastAutosaveSnapshot=surfaceKey==='comm'?autosaveSnapshot(surfaceKey):snap; // the page may have moved the day
     formSaved(surfaceKey);
     return 'wrote';
   }
@@ -2713,7 +2724,9 @@ function autosaveApplyFields(surfaceKey,cfg,rec,vals){
     rec.sentDate=vals['k-sentdate']||'';
     // v0.23.2 THE COMM STATUS ACT (#59): the status moves through setCommStatus, so a flip to SENT
     // in the form appends its history entry and stamps a sent date, and the stamp shows in the field.
-    if(setCommStatus(rec,vals['k-status'])&&rec.sentDate&&!vals['k-sentdate']){const el=g('k-sentdate');if(el)el.value=rec.sentDate;}
+    // v0.23.16: any day the page puts on the card or takes off it shows in the field, or the close would write the old one back.
+    setCommStatus(rec,vals['k-status'],null,_dayTyped);
+    if(rec.sentDate!==(vals['k-sentdate']||'')){const el=g('k-sentdate');if(el)el.value=rec.sentDate;_dayTyped=false;}
   }else if(surfaceKey==='contact'){
     rec.name=(vals['c-name']||'').trim();
     rec.company=(vals['c-company']||'').trim();
@@ -5338,7 +5351,7 @@ function renderDraftOne(list){
   const subject=k.subject?`<div class="card-section"><div class="card-section-h">Subject</div><div class="card-section-body">${esc(k.subject)}</div></div>`:'';
   const bodyHtml=k.body?`<div class="card-section"><div class="card-section-h">Body</div><div class="card-section-body draft-body">${draftBodyHtml(k.body,k.sources)}</div></div>`:'';
   const nav=`<div class="draft-nav"><button class="btn muted sm" data-act="draft-prev"${i<=0?' disabled':''}>&#x2039; PREVIOUS</button><span class="draft-pos">DRAFT ${i+1} OF ${n}</span><button class="btn muted sm" data-act="draft-next"${i>=n-1?' disabled':''}>NEXT &#x203A;</button></div>`;
-  return nav+`<div class="card-grid calls-grid"><div class="card call-card draft-one${gold?' card-converted':''}"><div class="card-h"><div style="min-width:0;flex:1"><div class="card-name">${star}${esc(k.title||'(untitled)')}</div><div class="card-sub"><span style="color:var(--${dirColor})">${dirLabel}</span> · ${esc(channelLabel||', ')}${k.target?' · '+esc(k.target):''}${k.city?' · '+esc(k.city.toUpperCase()):''}</div></div><div class="card-h-right"><span class="card-status ${esc(k.status)}">${esc(statusDisplay(k.status))}</span></div></div><div class="card-body">${rowClock}${hookHtml(k.hook)}${hookSources}${subject}${bodyHtml}${looseSourcesHtml(k.body,k.sources)}${k.sentDate?`<div class="card-section"><div class="card-section-h">Sent</div><div class="card-section-body call-mono">${esc(k.sentDate)}</div></div>`:''}</div><div class="card-actions"><button class="btn ghost sm" data-act="edit-comm" data-id="${esc(k.id)}">OPEN</button><button class="btn muted sm" data-act="copy-comm" data-id="${esc(k.id)}">COPY ALL</button><button class="btn muted sm" data-act="council-comm" data-id="${esc(k.id)}">COUNCIL</button></div></div></div>`;
+  return nav+`<div class="card-grid calls-grid"><div class="card call-card draft-one${gold?' card-converted':''}"><div class="card-h"><div style="min-width:0;flex:1"><div class="card-name">${star}${esc(k.title||'(untitled)')}</div><div class="card-sub"><span style="color:var(--${dirColor})">${dirLabel}</span> · ${esc(channelLabel||', ')}${k.target?' · '+esc(k.target):''}${k.city?' · '+esc(k.city.toUpperCase()):''}</div></div><div class="card-h-right"><span class="card-status ${esc(k.status)}">${esc(statusDisplay(k.status))}</span></div></div><div class="card-body">${rowClock}${hookHtml(k.hook)}${hookSources}${subject}${bodyHtml}${looseSourcesHtml(k.body,k.sources)}${k.sentDate?`<div class="card-section"><div class="card-section-h">${dayHeading(k)}</div><div class="card-section-body call-mono">${esc(k.sentDate)}</div></div>`:''}</div><div class="card-actions"><button class="btn ghost sm" data-act="edit-comm" data-id="${esc(k.id)}">OPEN</button><button class="btn muted sm" data-act="copy-comm" data-id="${esc(k.id)}">COPY ALL</button><button class="btn muted sm" data-act="council-comm" data-id="${esc(k.id)}">COUNCIL</button></div></div></div>`;
 }
 function normalizeComm(c){
   if(!c||typeof c!=='object')return c;
@@ -5568,7 +5581,7 @@ function renderComms(){
     const ctz=cityToTz(k.city);
     const rowClock=ctz?`<div class="row-clock" data-tz="${esc(ctz)}"><span class="live-dot"></span><span class="clock-time-inline">--<span class="clock-colon">:</span>--</span><span class="clock-tz-inline">--</span><span class="city-label">${esc((k.city||'').toUpperCase())}</span></div>`:'';
 
-    html+=`<div class="card${convClass}"><div class="card-h"><div style="min-width:0;flex:1"><div class="card-name">${convStar}${esc(k.title||'(untitled)')}</div><div class="card-sub"><span style="color:var(--${dirColor})">${dirLabel}</span> · ${esc(channelLabel||', ')}${k.target?' · '+esc(k.target):''}${k.city?' · '+esc(k.city.toUpperCase()):''}</div>${ageHtml}</div><div class="card-h-right"><span class="card-status ${esc(k.status)}">${esc(statusDisplay(k.status))}</span>${stalePill}</div></div><div class="card-body">${rowClock}${hookHtml(k.hook)}${sourcesHtml(k.sources,k.hook)}${k.body?`<div class="card-section"><div class="card-section-h">Body</div><div class="card-section-body" style="white-space:pre-wrap;font-family:var(--mono);font-size:12px;line-height:1.55;max-height:120px;overflow:hidden;position:relative;overflow-wrap:anywhere">${commBodyPreviewHtml(k.body)}</div></div>`:''}${k.sentDate?`<div class="card-section"><div class="card-section-h">Sent</div><div class="card-section-body" style="font-family:var(--mono);font-size:11px">${esc(k.sentDate)}</div></div>`:''}</div><div class="card-actions"><button class="btn ghost sm" data-act="edit-comm" data-id="${esc(k.id)}">OPEN</button><button class="btn muted sm" data-act="copy-comm" data-id="${esc(k.id)}">COPY ALL</button><button class="btn muted sm" data-act="council-comm" data-id="${esc(k.id)}">COUNCIL</button>${extraActions}</div></div>`;
+    html+=`<div class="card${convClass}"><div class="card-h"><div style="min-width:0;flex:1"><div class="card-name">${convStar}${esc(k.title||'(untitled)')}</div><div class="card-sub"><span style="color:var(--${dirColor})">${dirLabel}</span> · ${esc(channelLabel||', ')}${k.target?' · '+esc(k.target):''}${k.city?' · '+esc(k.city.toUpperCase()):''}</div>${ageHtml}</div><div class="card-h-right"><span class="card-status ${esc(k.status)}">${esc(statusDisplay(k.status))}</span>${stalePill}</div></div><div class="card-body">${rowClock}${hookHtml(k.hook)}${sourcesHtml(k.sources,k.hook)}${k.body?`<div class="card-section"><div class="card-section-h">Body</div><div class="card-section-body" style="white-space:pre-wrap;font-family:var(--mono);font-size:12px;line-height:1.55;max-height:120px;overflow:hidden;position:relative;overflow-wrap:anywhere">${commBodyPreviewHtml(k.body)}</div></div>`:''}${k.sentDate?`<div class="card-section"><div class="card-section-h">${dayHeading(k)}</div><div class="card-section-body" style="font-family:var(--mono);font-size:11px">${esc(k.sentDate)}</div></div>`:''}</div><div class="card-actions"><button class="btn ghost sm" data-act="edit-comm" data-id="${esc(k.id)}">OPEN</button><button class="btn muted sm" data-act="copy-comm" data-id="${esc(k.id)}">COPY ALL</button><button class="btn muted sm" data-act="council-comm" data-id="${esc(k.id)}">COUNCIL</button>${extraActions}</div></div>`;
   });
   html+='</div>';
   body.innerHTML=html;
@@ -5584,10 +5597,17 @@ function renderComms(){
 // statusHistory entry when the status differs from the last one, sets the status
 // and updatedAt, and stamps sentDate (the home-zone date) on a card that is SENT
 // with none. Returns whether anything moved.
-function setCommStatus(k,status,when){
+// v0.23.16 A PLANNED DAY IS NOT THE SEND DAY. A draft or a plan that is marked SENT
+// takes today when the day on it is still ahead, or is the day of an earlier send
+// that stood (it was answered, went quiet or was closed, and the card came back).
+// The day it had is kept on the row (had), and comes back when the send is taken
+// back. keepDay: a person set the day, in this sitting or by choosing it in a
+// merge question, and it stays whatever it is.
+function setCommStatus(k,status,when,keepDay){
   const st=String(status||'');
   if(!st)return false;
   if(!Array.isArray(k.statusHistory))k.statusHistory=[];
+  const planned=k.status==='draft'||k.status==='scheduled';
   beforeMove(k,st);
   const lastEntry=k.statusHistory.length?k.statusHistory[k.statusHistory.length-1]:null;
   const last=lastEntry?lastEntry.status:null;
@@ -5601,11 +5621,15 @@ function setCommStatus(k,status,when){
   // that was answered, went quiet or was closed first.
   let given=null;
   for(let i=k.statusHistory.length-1;i>=0&&k.statusHistory[i]&&k.statusHistory[i].status==='sent';i--)if(k.statusHistory[i].dated)given=k.statusHistory[i];
-  if((st==='draft'||st==='scheduled')&&given&&k.sentDate===homeDate(new Date(given.timestamp))){k.sentDate='';moved=true;}
-  let row=null;
+  if((st==='draft'||st==='scheduled')&&!keepDay&&given&&k.sentDate===homeDate(new Date(given.timestamp))){k.sentDate=given.had||'';moved=true;}
+  let row=null,had='';
+  if(st==='sent'&&planned&&!keepDay&&/^\d{4}-\d{2}-\d{2}/.test(k.sentDate)){
+    const day=k.sentDate.slice(0,10),before=sendWalk(k.statusHistory).last,at=before?new Date(before.timestamp):null;
+    if(day>homeDate(new Date(ts))||(at&&!isNaN(at)&&day<=homeDate(at))){had=k.sentDate;k.sentDate='';}
+  }
   if(st!==last){row={status:st,timestamp:ts};k.statusHistory.push(row);moved=true;}
   if(k.status!==st){k.status=st;moved=true;}
-  if(st==='sent'&&!k.sentDate){k.sentDate=homeDate(new Date(sentAt));if(row)row.dated=true;moved=true;}
+  if(st==='sent'&&!k.sentDate){k.sentDate=homeDate(new Date(had?ts:sentAt));if(row){row.dated=true;if(had)row.had=had;}moved=true;}
   if(moved)k.updatedAt=ts;
   return moved;
 }
@@ -5753,18 +5777,19 @@ function renderReportsPanel(){
 // row's instant), so the .txt report prints the date the count was bucketed by;
 // fmtDate below prints a bare date as itself.
 function sendWalk(rows){
-  let live=null,stood=null,end='',ever=false,next=false,prev='';
+  let live=null,stood=null,end='',ever=false,next=false,prev='',newest=null,last=null;
   rows.forEach(e=>{
     const s=e?e.status:'';
-    if(s==='sent'){ever=true;next=false;if(!live)live=e;}
+    if(s==='sent'){ever=true;next=false;newest=e;if(!live)live=e;}
     else if(s==='draft'||s==='scheduled'){next=true;if(prev==='sent')live=stood;}
-    else if(s==='replied'||s==='ghosted'||s==='dead'){if(prev==='sent'&&!stood){stood=live;end=e.timestamp;}}
+    else if(s==='replied'||s==='ghosted'||s==='dead'){if(prev==='sent'){last=newest;if(!stood){stood=live;end=e.timestamp;}}}
     else return;
     prev=s;
   });
   // live: the send that counts. end: when it was answered, went quiet or was
-  // closed. next: the card is on its next message, not sent yet.
-  return {live:live,end:end,ever:ever,next:next};
+  // closed. next: the card is on its next message, not sent yet. last: the latest
+  // send that was answered, went quiet or was closed.
+  return {live:live,end:end,ever:ever,next:next,last:last};
 }
 // v0.23.14 A WHOLE HISTORY. A card made from this version on carries historyWhole:
 // every move it makes writes its row, so with no sent row and no reply it was
@@ -5809,6 +5834,14 @@ function sentRecord(c){
   if(!before||before.status==='replied')return onDay;
   if(before.status!=='draft'||ever)return null;
   return d&&shut&&starts>Date.parse(shut.timestamp)?null:onDay;
+}
+
+// v0.23.16 THE HEADING OVER A CARD'S DAY. Sent when the card went out on that same
+// day, whatever its status is now; else Planned for a scheduled card and Send for
+// any other.
+function dayHeading(k){
+  const day=v=>/^\d{4}-\d{2}-\d{2}$/.test(v)||isNaN(Date.parse(v))?String(v):homeDate(new Date(v)),went=sentRecord(k); // a bare day is itself, an instant its home day
+  return went&&day(went.when)===day(k.sentDate)?'Sent':k.status==='scheduled'?'Planned':'Send';
 }
 
 // standingArchiveEntries: the ghosted or dead entries no later sent entry
@@ -6810,6 +6843,7 @@ function openCommModal(commId){
   g('btn-delete-comm').classList.toggle('hidden',!isEdit);
   g('btn-copy-comm').classList.toggle('hidden',!isEdit);
   _isRestoringFields=true; // suppress autosave while we populate fields (CW isRestoring guard)
+  _dayTyped=false; // a new sitting
   if(isEdit){
     const k=state.comms.find(x=>x.id===commId);if(!k){_isRestoringFields=false;return;}
     g('k-title').value=k.title||'';
@@ -6976,7 +7010,7 @@ function commitCommRecord(){
       // v0.23.2 (#59): the fields land, then the status moves through setCommStatus, the one act that
       // appends the history entry on a change and stamps a sent date on a card sent with none.
       Object.assign(k,data,{status:k.status});
-      setCommStatus(k,data.status);
+      setCommStatus(k,data.status,null,_dayTyped);
       k.updatedAt=new Date().toISOString();
       committed=true;
     }
@@ -9257,8 +9291,19 @@ function takenByFile(carried){
   saveSyncedIds(ids);
   b.seen=marks;
   Object.keys(b.gone).forEach(function(k){if(!marks[k])delete b.gone[k];});
-  // Kept beside the stored book only while that is still this page's own.
-  try{book=localStorage.getItem(STATE_KEY)||'';if(textMark(book)===_syncBook)keepSyncBase(book);}catch(_){}
+  // Kept beside the stored book only while that is still this page's own, and only when the store kept
+  // the last save: beside an older book they would make its old text the change, and the file's new text the past.
+  try{book=localStorage.getItem(STATE_KEY)||'';if(_saveOk&&textMark(book)===_syncBook)keepSyncBase(book);}catch(_){}
+}
+// When another tab has written the book since the save went out, the fingerprints
+// are left beside it all the same, under the mark of the book they are from, for
+// a tab that built on it. sent: that mark, '' when the save was made from no stored book.
+function leaveForTabs(sent){
+  try{
+    if(!sent||textMark(localStorage.getItem(STATE_KEY)||'')===_syncBook)return;
+    var kept=JSON.parse(localStorage.getItem(SYNC_BASE_KEY));
+    if(isRecord(kept)){kept.took={book:sent,seen:syncBase().seen,rev:_stateRev};localStorage.setItem(SYNC_BASE_KEY,JSON.stringify(kept));}
+  }catch(_){}
 }
 // Answers true when the file took this page's state.
 function syncStateToServer(isRetry){
@@ -9270,11 +9315,11 @@ function syncStateToServer(isRetry){
   try{
     // v0.23.6: what this request carries is what the file has once it is
     // accepted; a record made while it is out is not in it.
-    var body=buildStateSyncPayload(),carried=JSON.parse(body).state;
+    var body=buildStateSyncPayload(),carried=JSON.parse(body).state,sent=JSON.stringify(state)===_bookText?textMark(_bookText):'';
     return fetch(STATE_ENDPOINT_PATH,{method:'POST',headers:{'Content-Type':'application/json'},body:body})
       .then(function(res){
         if(res&&res.ok){
-          return res.json().then(function(j){if(j&&typeof j.rev==='number'){_stateRev=j.rev;takenByFile(carried);}},function(){}).then(function(){fileAnswered(true);return true;});
+          return res.json().then(function(j){if(j&&typeof j.rev==='number'){_stateRev=j.rev;takenByFile(carried);leaveForTabs(sent);}},function(){}).then(function(){fileAnswered(true);return true;});
         }
         if(res&&res.status===409){
           fileAnswered(false);
@@ -9330,6 +9375,9 @@ function recordTouch(r){
 // programs write the file as they always have. Without fingerprints (a first
 // launch, storage another version wrote) the newer record wins, as before.
 var _syncBase=null,_syncBook=''; // _syncBook: the mark of the stored book this page last read or wrote
+var _baseText=''; // the fingerprints as stored, as this page last read or wrote them
+var _bookMarks=[]; // the marks of the books this page has read or written, the newest last
+function knowBook(mark){if(!_bookMarks.includes(mark))_bookMarks=_bookMarks.concat(mark).slice(-50);}
 const MERGE_ROWS=['history','touches','sources','support','met','metAt','coHosts'];
 const MERGE_STORY={ // state: the field the newest row sets; rows: its history; date: the day that goes with it
   comms:{state:'status',rows:'statusHistory',date:'sentDate',also:[]},
@@ -9343,16 +9391,18 @@ function openSyncBase(){
   _syncBase={seen:{},gone:{}};
   try{
     _bookText=localStorage.getItem(STATE_KEY)||'';
-    _syncBook=textMark(_bookText);
-    const b=JSON.parse(localStorage.getItem(SYNC_BASE_KEY));
+    _syncBook=textMark(_bookText);knowBook(_syncBook);
+    _baseText=localStorage.getItem(SYNC_BASE_KEY)||'';
+    const b=JSON.parse(_baseText);
     if(isRecord(b)&&isRecord(b.gone))_syncBase.gone=b.gone;
     if(isRecord(b)&&isRecord(b.seen)&&b.book===_syncBook)_syncBase.seen=b.seen;
   }catch(_){}
 }
 function syncBase(){if(!_syncBase)openSyncBase();return _syncBase;}
 function keepSyncBase(book){
-  const b=syncBase();_syncBook=textMark(book);
-  try{localStorage.setItem(SYNC_BASE_KEY,JSON.stringify({book:_syncBook,seen:b.seen,gone:b.gone,rev:_stateRev}));}
+  const b=syncBase();_syncBook=textMark(book);knowBook(_syncBook);
+  const text=JSON.stringify({book:_syncBook,seen:b.seen,gone:b.gone,rev:_stateRev});
+  try{localStorage.setItem(SYNC_BASE_KEY,text);_baseText=text;}
   catch(_){try{localStorage.removeItem(SYNC_BASE_KEY);}catch(__){}}
 }
 function textMark(t){let h=5381,k=52711;for(let i=0;i<t.length;i++){const c=t.charCodeAt(i);h=Math.imul(h,33)^c;k=Math.imul(k,31)+c|0;}return (h>>>0).toString(36)+(k>>>0).toString(36);}
@@ -9388,8 +9438,10 @@ function aboutId(r,held){
 const BOOK_LISTS=FILE_LISTS.concat(['insights','worldClocks','posts']);
 function bookAsRead(){try{_bookText=localStorage.getItem(STATE_KEY)||'';}catch(_){}} // this tab's book takes its place on purpose
 function joinStoredBook(){
-  let raw='';try{raw=localStorage.getItem(STATE_KEY)||'';}catch(_){return;}
-  if(!raw||raw===_bookText)return;
+  let raw='',base='';try{raw=localStorage.getItem(STATE_KEY)||'';base=localStorage.getItem(SYNC_BASE_KEY)||'';}catch(_){return;}
+  if(!raw)return;
+  // The same book may stand beside newer fingerprints: another tab stored them when its save of that book reached the file.
+  if(raw===_bookText){if(base!==_baseText)adoptSyncBase(raw);return;}
   let theirs,was;
   try{theirs=JSON.parse(raw);was=JSON.parse(_bookText||'{}');}catch(_){return;}
   if(!isRecord(theirs)||!isRecord(was)||!Array.isArray(theirs.comms)||!Array.isArray(theirs.network))return;
@@ -9449,13 +9501,19 @@ function joinThreads(theirs,was){
   });
 }
 // What the other tab knew of the state file: the later revision with its
-// fingerprints, and every deletion the file has not taken.
+// fingerprints, and every deletion the file has not taken. took: the same from a
+// save whose answer came after another tab had written the book; good here when
+// this page has read or written the book that save was made from.
 function adoptSyncBase(raw){
   try{
-    const b=JSON.parse(localStorage.getItem(SYNC_BASE_KEY));
+    _baseText=localStorage.getItem(SYNC_BASE_KEY)||'';
+    const b=JSON.parse(_baseText);
+    knowBook(textMark(raw));
     if(!isRecord(b)||b.book!==textMark(raw))return;
     if(isRecord(b.gone))Object.keys(b.gone).forEach(k=>{if(!syncBase().gone[k])syncBase().gone[k]=b.gone[k];});
     if(isRecord(b.seen)&&typeof b.rev==='number'&&b.rev>_stateRev){syncBase().seen=b.seen;_stateRev=b.rev;const ids=loadSyncedIds();if(ids)_syncedIds=ids;}
+    const t=b.took;
+    if(isRecord(t)&&isRecord(t.seen)&&typeof t.rev==='number'&&t.rev>_stateRev&&_bookMarks.includes(t.book)){syncBase().seen=t.seen;_stateRev=t.rev;const ids=loadSyncedIds();if(ids)_syncedIds=ids;}
   }catch(_){}
   Object.keys(syncBase().gone).forEach(k=>{const at=k.indexOf(':'),rows=state[k.slice(0,at)];if(Array.isArray(rows)&&rows.some(r=>r.id===k.slice(at+1)))delete syncBase().gone[k];});
 }
@@ -9539,19 +9597,20 @@ function mergeText(field,v,list){
 }
 function renderMergeAsks(){
   const box=g('merge-asks');if(!box)return;
-  box.innerHTML=mergeAsks().map(x=>x.text
+  box.innerHTML=leftOutLine()+mergeAsks().map(x=>x.text
     ?`<div class="merge-ask"><div>${esc(x.text)}</div><button class="btn muted sm" data-act="ask-seen" data-key="${esc(x.key)}">OK</button></div>`
     :`<div class="merge-ask"><div>${esc(x.name)}: ${esc(x.list==='calls'&&x.field==='status'?'STAGE':String(x.field).toUpperCase())} was changed here and elsewhere. Which one stays?<div>In place now:</div><div class="merge-text">${esc(mergeText(x.field,x.mine,x.list))}</div><div>The other:</div><div class="merge-text">${esc(mergeText(x.field,x.theirs,x.list))}</div></div><button class="btn muted sm" data-act="ask-mine" data-key="${esc(x.key)}">KEEP THIS</button><button class="btn muted sm" data-act="ask-other" data-key="${esc(x.key)}">USE THE OTHER</button></div>`).join('');
 }
 // The other story put in place: a new act, by the one road each record has.
 function tellStory(list,rec,to){
-  if(list==='comms'){rec.sentDate=to.date;setCommStatus(rec,to.state);}
+  if(list==='comms'){rec.sentDate=to.date;setCommStatus(rec,to.state,null,!!to.date);}
   if(list==='network')setPersonTier(rec,to.state);
   if(list==='events')setEventStatus(rec,to.state);
   if(list==='artifacts'){setArtifactStatus(rec,to.state);if(to.date)rec.delivered=to.date;}
   if(list==='calls'){if(to.state==='closed')closeCall(rec);else reopenCall(rec);}
 }
 function answerMergeAsk(act,key){
+  if(key==='left-out'){answerLeftOut(act);return;}
   const x=mergeAsks().find(a=>a.key===key);if(!x)return;
   if(act==='ask-other'){
     flushAutosaveNow();
@@ -9565,6 +9624,77 @@ function answerMergeAsk(act,key){
     }
   }
   setMergeAsks(mergeAsks().filter(a=>a.key!==key));
+}
+// KEEP FIRST, ASK AFTER. A file that suddenly lacks many records is more often
+// a program's mistake than a wish. When a merge would drop LEFT_OUT_MANY records
+// or more, or LEFT_OUT_EMPTIED or more of a list that arrives empty, their IDs
+// come off the sync ledger first: they ride along like new ones, the next save
+// puts them back in the file, and one line asks. Each entry is a list and an ID,
+// 'comms:id_1'. What the browser refuses to store is held until the tab closes.
+const LEFT_OUT_MANY=3,LEFT_OUT_EMPTIED=2;
+let _leftOutHeld=[],_letGoHeld=[],_leftOutShown=0;
+function readIdSet(key,held){
+  let a=[];try{a=JSON.parse(localStorage.getItem(key));}catch(_){}
+  return Array.from(new Set((Array.isArray(a)?a:[]).filter(x=>typeof x==='string').concat(held)));
+}
+// Returns what has to be held in memory: nothing, or all of it when the store refused.
+function writeIdSet(key,ids){
+  try{
+    if(!ids.length){localStorage.removeItem(key);return [];}
+    const text=JSON.stringify(ids);localStorage.setItem(key,text);
+    return localStorage.getItem(key)===text?[]:ids;
+  }catch(_){return ids;}
+}
+function leftOut(){return readIdSet(LEFT_OUT_KEY,_leftOutHeld);}
+function setLeftOut(ids){_leftOutHeld=writeIdSet(LEFT_OUT_KEY,ids);}
+function letGo(){return readIdSet(LET_GO_KEY,_letGoHeld);}
+function setLetGo(ids){_letGoHeld=writeIdSet(LET_GO_KEY,ids);}
+// The ones still in the page, each with its record.
+function leftOutHere(){
+  return leftOut().map(key=>{const at=key.indexOf(':'),list=key.slice(0,at),id=key.slice(at+1);return {key:key,list:list,id:id,rec:((state&&state[list])||[]).find(r=>r&&r.id===id)};}).filter(x=>x.rec);
+}
+// Before a merge. What it would drop is measured as mergeRecordSlice does: on the
+// ledger, not in the file, not open in a form, not edited here since.
+function keepLeftOut(file){
+  if(!_syncedIds)return;
+  const open={comms:editingCommId,network:editingContactId,events:editingEventId,artifacts:editingArtifactId,calls:editingCallId},gone=new Set(letGo()),out=[];
+  let emptied=false;
+  FILE_LISTS.forEach(list=>{
+    if(!Array.isArray(file[list]))return;
+    const carried=new Set(file[list].map(r=>r.id));
+    const drops=(state[list]||[]).filter(r=>{
+      const key=list+':'+r.id,was=syncBase().seen[key];
+      return !carried.has(r.id)&&_syncedIds[r.id]&&r.id!==open[list]&&!(was&&editedSince(r,was))&&!gone.has(key);
+    });
+    if(!file[list].length&&drops.length>=LEFT_OUT_EMPTIED)emptied=true;
+    drops.forEach(r=>out.push({key:list+':'+r.id,id:r.id}));
+  });
+  if(!emptied&&out.length<LEFT_OUT_MANY)return;
+  out.forEach(x=>{delete _syncedIds[x.id];});
+  setLeftOut(leftOut().concat(out.map(x=>x.key)));
+}
+function leftOutLine(){
+  const n=_leftOutShown=leftOutHere().length;
+  return n?`<div class="merge-ask"><div>THE STATE FILE LEFT OUT ${n} RECORD${n===1?'':'S'}. ${n===1?'It was':'They were'} kept.</div><button class="btn muted sm" data-act="left-keep" data-key="left-out">KEEP THEM</button><button class="btn muted sm" data-act="left-delete" data-key="left-out">DELETE THEM</button></div>`:'';
+}
+// After any save: the line follows a record deleted by hand, and an answer given in another tab.
+function followLeftOut(){if(leftOutHere().length!==_leftOutShown)renderMergeAsks();}
+// Both answers read the stored set again: an old line in a second tab acts on nothing.
+function answerLeftOut(act){
+  if(act==='left-keep'){setLeftOut([]);renderMergeAsks();return;}
+  flushAutosaveNow();joinStoredBook();
+  const asked=leftOutHere();
+  if(!asked.length){renderMergeAsks();return;}
+  const names=asked.slice(0,30).map(x=>mergeName(x.list,x.rec)),more=asked.length-names.length;
+  if(!confirm('Delete '+(asked.length===1?'this record':'these '+asked.length+' records')+'? Cannot be undone.\n\n'+names.join('\n')+(more?'\nand '+more+' more':'')))return;
+  const still=new Set(leftOut()),go=asked.filter(x=>still.has(x.key)),ids=list=>new Set(go.filter(x=>x.list===list).map(x=>x.id)),now=new Date().toISOString();
+  FILE_LISTS.forEach(list=>{const gone=ids(list);if(gone.size)state[list]=state[list].filter(r=>!gone.has(r.id));gone.forEach(id=>markGone(list,id));});
+  const people=ids('network');
+  eventsList().forEach(e=>{if(Array.isArray(e.met)&&e.met.some(id=>people.has(id))){e.met=e.met.filter(id=>!people.has(id));e.updatedAt=now;}});
+  if(ids('events').size)syncMetLinks(now);
+  setLetGo(letGo().concat(go.map(x=>x.key)));setLeftOut([]);
+  saveState();renderAll();renderMapPins();renderBlockedHosts();renderMergeAsks();
+  if(go.length)toast(go.length+' RECORD'+(go.length===1?'':'S')+' DELETED','amber');
 }
 // A deletion's mark: kept with its instant until the file no longer has the record.
 function markGone(list,id){syncBase().gone[list+':'+id]={at:new Date().toISOString()};}
@@ -9593,7 +9723,7 @@ function refreshOpenForms(before){
     const was=form.show(before[f]),now=form.show(rec);
     Object.keys(now).forEach(id=>{
       if(was[id]===now[id]||!g(id))return;
-      g(id).value=now[id];
+      g(id).value=now[id];if(id==='k-sentdate')_dayTyped=false;
       if(fsKind==='comm-edit'&&fsEditTargetId===id&&g('fs-edit-textarea'))g('fs-edit-textarea').value=now[id];
       refreshTextLinks(id);
     });
@@ -9749,6 +9879,7 @@ function mergeServerState(file){
     // it: the page keeps its own, and the sync it owes sends them back.
     var sent=function(list,held){if(Array.isArray(file[list]))return file[list];if(held.length)owed=true;return held.slice();};
     var take=function(res){if(res.localWon)owed=true;dropped=dropped.concat(res.dropped||[]);return res.records;};
+    keepLeftOut(file);
     state.comms=take(mergeRecordSlice(state.comms,file.comms,editingCommId,_syncedIds,on('comms')));
     state.network=take(mergeRecordSlice(state.network,file.network,editingContactId,_syncedIds,on('network')));
     state.network.forEach(function(c){normalizePerson(c);});
@@ -10181,13 +10312,17 @@ function backupProblem(b){
 }
 function backupTally(b){
   const n=(list,one,many)=>{const c=(b[list]||[]).length;return c+' '+(c===1?one:many);};
-  return n('comms','card','cards')+', '+n('network','person','people')+', '+n('calls','call','calls');
+  const threads=Object.values(isRecord(b.councilHistory)?b.councilHistory:{}).filter(t=>Array.isArray(t)&&t.length).length;
+  return n('comms','card','cards')+', '+n('network','person','people')+', '+n('calls','call','calls')+', '+n('insights','insight','insights')+', '+threads+' council thread'+(threads===1?'':'s');
 }
 function importJson(file){
   const reader=new FileReader();
   reader.onload=e=>{
     let parsed;
     try{parsed=JSON.parse(e.target.result);}catch(err){toast('INVALID JSON','err');return;}
+    // v0.23.16: a state export carries schemaVersion and no appVersion. It holds no insights, profile or council
+    // threads, so in the book's place it would empty them. A backup is not told by its profile, which may be damaged.
+    if(isRecord(parsed)&&'schemaVersion' in parsed&&!('appVersion' in parsed)){toast('THIS IS A STATE EXPORT · USE IMPORT STATE','err');return;}
     parsed=mendBackup(parsed);
     const problem=backupProblem(parsed);
     if(problem){toast('NOT IMPORTED · '+problem,'err');return;}
@@ -10424,7 +10559,7 @@ function fetchDossierOnLoad(){
 function wipeAll(){
   if(!confirm('WIPE ALL DATA?'))return;
   if(!confirm('Final confirmation. Wipe everything?'))return;
-  localStorage.removeItem(STATE_KEY);localStorage.removeItem(BACKUP_KEY);localStorage.removeItem(LOCK_KEY);localStorage.removeItem(SYNCED_IDS_KEY);_syncedIds=null;localStorage.removeItem(SYNC_BASE_KEY);localStorage.removeItem(MERGE_ASKS_KEY);_syncBase={seen:{},gone:{}};renderMergeAsks();
+  localStorage.removeItem(STATE_KEY);localStorage.removeItem(BACKUP_KEY);localStorage.removeItem(LOCK_KEY);localStorage.removeItem(SYNCED_IDS_KEY);_syncedIds=null;localStorage.removeItem(SYNC_BASE_KEY);localStorage.removeItem(MERGE_ASKS_KEY);setLeftOut([]);setLetGo([]);_syncBase={seen:{},gone:{}};renderMergeAsks();
   state=freshState();saveState();closeDrawer();renderAll();
   toast('DATA WIPED','amber');
 }
@@ -10507,6 +10642,7 @@ function wireEvents(){
   // v4.0.1 — expand body to fullscreen edit
   g('btn-expand-body').addEventListener('click',openCommBodyEdit);
   g('k-city').addEventListener('input',updateCityHint);
+  ['input','change'].forEach(ev=>g('k-sentdate').addEventListener(ev,()=>{_dayTyped=!!g('k-sentdate').value;}));
   // v0.23.9: WENT QUIET takes a sent card. An outreach being logged for the first
   // time may be logged as quiet, with its day.
   g('k-status').addEventListener('change',()=>{

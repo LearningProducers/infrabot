@@ -24,10 +24,11 @@ async function attempt(name,fn){
 var tick=function(){return new Promise(function(r){setImmediate(r);});};
 async function quiet(){for(var i=0;i<12;i++)await tick();}
 
-// The first store. mode: 'takes', 'refuses' (full), or 'drops' (says nothing, keeps nothing).
+// The first store. mode: 'takes', 'refuses' (full), 'full' (no room for a book, room for the small entries),
+// or 'drops' (says nothing, keeps nothing).
 function first(from){
   var m=new Map(from),set=m.set.bind(m);m.mode='takes';
-  m.set=function(k,v){if(m.mode==='refuses')throw new Error('QuotaExceededError');if(m.mode==='takes')set(k,v);return m;};
+  m.set=function(k,v){if(m.mode==='refuses'||(m.mode==='full'&&/_state_/.test(k)))throw new Error('QuotaExceededError');if(m.mode!=='drops')set(k,v);return m;};
   return m;
 }
 // The second store. mode: 'takes', 'aborts', 'holds' (the answer waits for release()), 'shut' (does not open).
@@ -199,6 +200,16 @@ var AUTOSAVE=600; // the form's own wait is under this; the server's is over it
     await silent();p.run("openCommModal('k2')");type(p,'k-hook','One');p.runTimers(AUTOSAVE);await quiet();p.runTimers(3500);await quiet();type(p,'k-hook','Two');p.runTimers(AUTOSAVE);srv.always='down';await wait();
     return label(p,'comm')==='NOT SAVED'||label(p,'comm')+' '+hook();
   });
+  // The stores let go of the book and the state file has the new text; then they work again and the page is opened anew.
+  for(var how of ['full','refuses','drops'])for(var other of ['aborts','takes'])await (async function(how,other){
+    await attempt('K19 the first store '+({full:'has room for all but the book',refuses:'refuses all',drops:'keeps nothing and says nothing'})[how]+', the second '+(other==='takes'?'keeps the book':'fails')+', the state file has the new text: after a reload it is in the page and in the file',async function(){
+      srv=server();idb=second();p=await open(null,idb,srv);p.runTimers();await quiet();var hook=function(q){return q.run("state.comms.find(function(c){return c.id==='k2';}).hook");},there=function(){return srv.state.comms.find(function(c){return c.id==='k2';}).hook;};
+      p=await open(p.ls,idb,srv);p.runTimers();await quiet();p.ls.mode=how;idb.mode=other;
+      p.run("openCommModal('k2')");type(p,'k-hook','Typed while nothing kept it');p.run('closeCommModal()');await quiet();p.runTimers();await quiet();var at=there(),said=line(p);
+      p.ls.mode='takes';q=await open(p.ls,second(idb.kept),srv);q.runTimers();await quiet();q.runTimers();await quiet();
+      return at==='Typed while nothing kept it'&&(other==='takes'?said==='':/^NOT SAVED IN THIS BROWSER/.test(said))&&hook(q)===at&&there()===at&&q.el('merge-asks').textContent===''&&line(q)===''||[at,said.slice(0,30),hook(q),there(),q.el('merge-asks').textContent.slice(0,60)].join(' / ');
+    });
+  })(how,other);
 
   // --- F: every watched field of every form --------------------------------------------------------
   // The page's own list says which fields are watched, so a field or a form added there is measured here.
