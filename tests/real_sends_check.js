@@ -178,7 +178,7 @@ attempt('W11 nothing is said when a card closes with no day, was sent, was answe
 // Marked SENT from a draft or a plan, a card takes today when its day is still ahead, or is the day of an earlier
 // send that stood. A day typed in this sitting stays, whatever it is; so does every other day.
 function day(p,n){return p.run('homeDate(new Date(Date.now()+'+n+'*86400000))');}
-function past(status,n){return {status:status,timestamp:new Date(Date.now()-n*86400000).toISOString()};}
+function past(status,n,auto){return Object.assign({status:status,timestamp:new Date(Date.now()-n*86400000).toISOString()},auto?{auto:true}:{});}
 function plan(p,status,dayOn,rows){return p.run("(function(){var k=state.comms.find(function(c){return c.id==='k1';});k.status='"+status+"';k.sentDate='"+dayOn+"';k.statusHistory="+JSON.stringify(rows)+";saveState();renderComms();})()");}
 function mark(p,to,wait){p.run("openCommModal('k1')");type(p,'k-status',to);if(wait)p.runTimers(600);}
 function since(p){p.run("switchTab('comms');setCommsView('pipeline')");var m=/(-?\d+)D SINCE SENT/.exec(p.el('comms-body').textContent.split('Card k1')[1]||'');return m?m[1]:'none';}
@@ -239,6 +239,34 @@ attempt('P7 a day typed after SENT put today there, and SENT then taken back: th
 attempt('P8 a new card given a day ahead and marked SENT in one sitting keeps it; a card already SENT is left alone when its form closes',function(){
   var p=open();p.run('openCommModal()');type(p,'k-title','New one');type(p,'k-sentdate',day(p,8));p.runTimers(600);type(p,'k-status','sent');p.run('closeCommModal()');var one=JSON.parse(p.run('JSON.stringify(state.comms[state.comms.length-1])')).sentDate;
   plan(p,'sent',day(p,8),[past('draft',3),past('sent',2)]);p.run("openCommModal('k1')");type(p,'k-hook','Typed');p.run('closeCommModal()');return one===day(p,8)&&rec(p,'k1').sentDate===day(p,8)||one+' '+rec(p,'k1').sentDate;
+});
+
+// --- S: a card sent a second time (v0.23.19) --------------------------------------------------
+// It counts in the month of its first send, and the card shows the days since the latest. Five roads, on days that lie in two months.
+function months(p){return p.run("[-70,0].map(function(n){var d=homeDate(new Date(Date.now()+n*86400000)).split('-');return computeMonthStats(+d[0],+d[1]).sent;}).join()");}
+function k1(p,code){return p.run("(function(k){return "+code+";})(state.comms.find(function(c){return c.id==='k1';}))");}
+var TWICE=[past('draft',80),past('sent',70),past('replied',60)],QUIET=[past('draft',80),past('sent',70),past('ghosted',60,true)];
+var ROADS=[
+  ['back to draft, then SENT','draft',-70,TWICE.concat([past('draft',10)]),function(p){mark(p,'sent',true);},0],
+  ['a next message planned for two days ago, then SENT','scheduled',-2,TWICE.concat([past('scheduled',8)]),function(p){mark(p,'sent',true);},-2],
+  ['SENT straight from REPLIED','replied',-70,TWICE,function(p){mark(p,'sent',true);},0],
+  ['quiet, then REVIVE with today','ghosted',-70,QUIET,function(p){p.run("prompt=function(m,d){return d;};reviveComm('k1')");},0],
+  ['back to draft, a day typed, then SENT','draft',-70,TWICE.concat([past('draft',10)]),function(p){p.run("openCommModal('k1')");type(p,'k-sentdate',day(p,-3));type(p,'k-status','sent');p.runTimers(600);},-3]];
+ROADS.forEach(function(w){attempt('S1 '+w[0]+': counted in the first month alone, with the days since the latest send, and SENT on that day in the heading and the search',function(){
+  var p=open([stub.book().comms.filter(function(c){return c.id==='k1';})[0]]);plan(p,w[1],day(p,w[2]),w[3]);w[4](p);p.run('closeCommModal()');var on=day(p,w[5]);
+  var got=[months(p),since(p),rec(p,'k1').sentDate,k1(p,'dayHeading(k)'),k1(p,'commSearchStatus(k)')].join(' ');return got===['1,0',-w[5],on,'Sent','SENT '+on].join(' ')||got;
+});});
+attempt('S2 the second send taken back: the first one\'s day is back on the card, from REPLIED too, and it counts as before',function(){
+  var bad=[];[ROADS[0],ROADS[2]].forEach(function(w){var p=open([stub.book().comms.filter(function(c){return c.id==='k1';})[0]]);plan(p,w[1],day(p,-70),w[3]);mark(p,'sent',true);type(p,'k-status','draft');p.run('closeCommModal()');
+    if(rec(p,'k1').sentDate!==day(p,-70)||months(p)!=='1,0')bad.push(w[0]+' '+rec(p,'k1').sentDate+' '+months(p));});return !bad.length||bad.join('; ');
+});
+attempt('S3 REVIVE keeps a day the person typed, an earlier send\'s too',function(){
+  var p=open();plan(p,'ghosted',day(p,-70),QUIET);p.run("prompt=function(){return homeDate(new Date(Date.now()-75*86400000));};reviveComm('k1')");return rec(p,'k1').sentDate===day(p,-75)||rec(p,'k1').sentDate;
+});
+attempt('S4 the first month\'s file lists it once, with the first send\'s day in both lines',function(){
+  var p=open([stub.book().comms.filter(function(c){return c.id==='k1';})[0]]);plan(p,'draft',day(p,-70),TWICE.concat([past('draft',10)]));mark(p,'sent',true);p.run('closeCommModal()');
+  p.run("var file='';Blob=function(parts){file=parts.join('');};URL={createObjectURL:function(){return '';},revokeObjectURL:function(){}};downloadMonthReport('"+day(p,-70).slice(0,7)+"');");
+  var f=p.run('file'),on=day(p,-70),got=(f.match(/Sent (on \(logged\)|date): .*/g)||[]).join(' | ');return got==='Sent on (logged): '+on+' | Sent date: '+on||got;
 });
 
 // --- Q: went quiet --------------------------------------------------------------------------
