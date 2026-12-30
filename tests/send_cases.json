@@ -1514,5 +1514,12 @@
    }
   ],
   "day": "2026-03-05"
+ },
+ {"what": "a second send taken back, the first day corrected, then sent again: the corrected day",
+  "status": "sent", "sentDate": "2026-03-12", "day": "2026-03-04", "statusHistory": [
+   {"status": "sent", "timestamp": "2026-03-03T18:00:00.000Z"}, {"status": "replied", "timestamp": "2026-03-05T18:00:00.000Z"},
+   {"status": "sent", "timestamp": "2026-03-10T18:00:00.000Z", "dated": true, "had": "2026-03-02"},
+   {"status": "draft", "timestamp": "2026-03-11T18:00:00.000Z"},
+   {"status": "sent", "timestamp": "2026-03-12T18:00:00.000Z", "dated": true, "had": "2026-03-04"}]
  }
 ]

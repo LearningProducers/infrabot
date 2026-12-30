@@ -579,10 +579,11 @@ Every check in `tests/` runs standalone from the repo root against the real
   month of its first send, and the card shows the days since the latest one.
   Before, the second send took the first out of its month. A follow-up on an
   old card adds nothing to its own month: a card counts once. SENT straight
-  from REPLIED, went quiet or closed now takes today, as it does from a draft.
-  One case is still open: a first send logged straight as REPLIED or WENT QUIET
-  has no SENT in its history, and a second send of that card reads as before.
-  `reconcile.py` reads the first send the same way.
+  from REPLIED, went quiet or closed asks whether it is a new send: OK takes
+  today, Cancel keeps the day on the card. One case is still open: a first
+  send logged straight as REPLIED or WENT QUIET has no SENT in its history,
+  and a second send of that card reads as before. `reconcile.py` reads the
+  first send the same way.
 
 ## Licenses
 

@@ -5600,7 +5600,7 @@ function renderComms(){
 // statusHistory entry when the status differs from the last one, sets the status
 // and updatedAt, and stamps sentDate (the home-zone date) on a card that is SENT
 // with none. Returns whether anything moved.
-// v0.23.16 A PLANNED DAY IS NOT THE SEND DAY. A card that is marked SENT (v0.23.19: from any status)
+// v0.23.16 A PLANNED DAY IS NOT THE SEND DAY. A card that is marked SENT (v0.23.19: from any status; after an answer or a close the page asks first)
 // takes today when the day on it is still ahead, or is the day of an earlier send
 // that stood (it was answered, went quiet or was closed, and the card came back).
 // The day it had is kept on the row (had), and comes back when the send is taken
@@ -5627,7 +5627,7 @@ function setCommStatus(k,status,when,keepDay){
   let row=null,had='';
   if(st==='sent'&&k.status!=='sent'&&!keepDay&&/^\d{4}-\d{2}-\d{2}/.test(k.sentDate)){
     const day=k.sentDate.slice(0,10),before=sendWalk(k.statusHistory).last,at=before?new Date(before.timestamp):null;
-    if(day>homeDate(new Date(ts))||(at&&!isNaN(at)&&day<=homeDate(at))){had=k.sentDate;k.sentDate='';}
+    if(day>homeDate(new Date(ts))||(at&&!isNaN(at)&&day<=homeDate(at)&&(['draft','scheduled'].includes(k.status)||day===homeDate(new Date(ts))||confirm(`Is this a new send of "${k.title}"?\n\nOK: sent again, and the card takes today.\nCancel: not a new send, and the day stays ${day}.`)))){had=k.sentDate;k.sentDate='';}
   }
   if(st!==last){row={status:st,timestamp:ts};k.statusHistory.push(row);moved=true;}
   if(k.status!==st){k.status=st;moved=true;}

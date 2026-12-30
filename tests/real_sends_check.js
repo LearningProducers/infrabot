@@ -267,6 +267,11 @@ attempt('S5 a day still ahead on a card that is not a draft or a plan: SENT take
   var bad=[];[['replied',TWICE],['ghosted',QUIET]].forEach(function(w){var p=open([stub.book().comms.filter(function(c){return c.id==='k1';})[0]]);plan(p,w[0],day(p,5),w[1]);mark(p,'sent',true);p.run('closeCommModal()');
     if(rec(p,'k1').sentDate!==day(p,0)||since(p)!=='0')bad.push(w[0]+' '+rec(p,'k1').sentDate+' '+since(p));});return !bad.length||bad.join('; ');
 });
+attempt('S6 REPLIED pressed by mistake and put back to SENT: the page asks once, CANCEL keeps the day and OK takes today; a draft and a send of today are not asked about',function(){
+  var bad=[];[[false,-3,'sent',-3,1],[true,-3,'sent',0,1],[false,0,'sent',0,0],[false,-3,'draft',0,0]].forEach(function(w){var p=open([stub.book().comms.filter(function(c){return c.id==='k1';})[0]]);p.answer=w[0];plan(p,'sent',day(p,w[1]),[past('draft',4),past('sent',-w[1])]);
+    mark(p,'replied',true);if(w[2]==='draft'){type(p,'k-status','draft');p.runTimers(600);}type(p,'k-status','sent');p.runTimers(600);p.run('closeCommModal()');
+    var got=[rec(p,'k1').sentDate,since(p),p.confirms.length].join(' '),want=[day(p,w[3]),-w[3],w[4]].join(' ');if(got!==want)bad.push(w.join(',')+': '+got+', not '+want);});return !bad.length||bad.join('; ');
+});
 attempt('S4 the first month\'s file lists it once, with the first send\'s day in both lines',function(){
   var p=open([stub.book().comms.filter(function(c){return c.id==='k1';})[0]]);plan(p,'draft',day(p,-70),TWICE.concat([past('draft',10)]));mark(p,'sent',true);p.run('closeCommModal()');
   p.run("var file='';Blob=function(parts){file=parts.join('');};URL={createObjectURL:function(){return '';},revokeObjectURL:function(){}};downloadMonthReport('"+day(p,-70).slice(0,7)+"');");
