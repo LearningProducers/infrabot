@@ -180,7 +180,7 @@ function open(html,opts){
     location:{protocol:opts.fetch?'http:':'file:'},navigator:{clipboard:{writeText:function(t){page.copied=String(t);return Promise.resolve();}}},
     fetch:opts.fetch||function(){return Promise.reject(new Error('no request here'));},
     setTimeout:timer,clearTimeout:function(n){timers.delete(n);},setInterval:function(){return 0;},clearInterval:function(){},requestAnimationFrame:function(){},
-    confirm:function(m){stands(m);return page.answer;},prompt:function(m,d){if(opts.asking)stands(m);return d;},addEventListener:function(){},
+    confirm:function(m){stands(m);return page.answer;},prompt:function(m,d){if(opts.asking)stands(m);return d;},performance:performance,addEventListener:function(){},
     FileReader:function(){this.readAsText=function(f){this.onload({target:{result:f.text}});};},
     Event:function(type,o){this.type=type;this.bubbles=!!(o&&o.bubbles);},URL:URL,TextEncoder:TextEncoder,btoa:btoa,Blob:function(parts){this.text=parts.join('');}};
   if(opts.indexedDB)win.indexedDB=opts.indexedDB;

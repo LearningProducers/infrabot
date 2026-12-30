@@ -2350,12 +2350,12 @@ function loadState(){
 // v0.23.21 ONE WAIT. A tab that waits in the browser's own question goes on reading the store as it was when the question opened, and would save
 // over what another tab saved since. Its save is held till the first store shows the newest save's instant, which the second store tells, two seconds at most.
 let _storeWait=null,_saveOwed=false;
-['confirm','prompt'].forEach(n=>{const ask=window[n];window[n]=function(){const from=Date.now(),said=ask.apply(window,arguments);if(Date.now()-from>=50)awaitNewest();return said;};});
+['confirm','prompt'].forEach(n=>{const ask=window[n];window[n]=function(){const from=performance.now(),said=ask.apply(window,arguments);if(performance.now()-from>=50)awaitNewest();return said;};});
 function awaitNewest(){
-  const until=Date.now()+2000,soon=ms=>new Promise(r=>setTimeout(()=>r(0),Math.max(0,ms))),shown=()=>{try{return Number(localStorage.getItem(LOCK_KEY))||0;}catch(_){return Infinity;}};
+  const until=performance.now()+2000,soon=ms=>new Promise(r=>setTimeout(()=>r(0),Math.max(0,ms))),shown=()=>{try{return Number(localStorage.getItem(LOCK_KEY))||0;}catch(_){return Infinity;}};
   const mine=_storeWait=(async()=>{
-    let newest;do{await soon(50);newest=Number(await Promise.race([idbRead(IDB_AT_KEY),soon(until-Date.now())]))||0;}while(shown()<newest&&Date.now()<until);
-    if(mine!==_storeWait)return;
+    let newest;do{await soon(50);newest=Number(await Promise.race([idbRead(IDB_AT_KEY),soon(until-performance.now())]))||0;}while(shown()<newest&&performance.now()<until);
+    if(mine!==_storeWait)return _storeWait;
     _storeWait=null;if(_saveOwed)saveState();
   })();
 }
