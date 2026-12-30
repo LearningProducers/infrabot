@@ -3,7 +3,7 @@
 infrabot is a single-file HTML console for outreach, built so your AI agent
 does the researching and drafting and you do the sending. It runs on your
 machine: one HTML file, one small Python server, no build step, no
-dependencies beyond Python 3 and a browser. This README describes v0.23.18.
+dependencies beyond Python 3 and a browser. This README describes v0.23.19.
 
 ## What it does
 
@@ -575,6 +575,15 @@ Every check in `tests/` runs standalone from the repo root against the real
   took away the line about records the other tab had kept since, and nobody had
   answered it. Those are now asked about next. The records themselves were
   never lost.
+- **v0.23.19.** The first send. A card you send a second time stays in the
+  month of its first send, and the card shows the days since the latest one.
+  Before, the second send took the first out of its month. A follow-up on an
+  old card adds nothing to its own month: a card counts once. SENT straight
+  from REPLIED, went quiet or closed asks whether it is a new send: OK takes
+  today, Cancel keeps the day on the card. One case is still open: a first
+  send logged straight as REPLIED or WENT QUIET has no SENT in its history,
+  and a second send of that card reads as before. `reconcile.py` reads the
+  first send the same way.
 
 ## Licenses
 

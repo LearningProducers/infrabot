@@ -192,15 +192,19 @@ def derive_sent(comm, history):
     back = status in ("draft", "scheduled")
     live = stood = end = prev = None
     ever = on_next = False
+    again, kept = [], 0
     for row in rows + ([{"status": status}] if back else []):
         now = row.get("status")
         if now == "sent":
-            ever, on_next, live = True, False, live or row
+            ever, on_next = True, False
+            again += [row] if stood else []
+            live = live or row
         elif now in ("draft", "scheduled"):
             on_next = True
             if prev == "sent":
-                live = stood
+                live, again = stood, again[:kept]
         elif now in ("replied", "ghosted", "dead"):
+            kept = len(again)
             if prev == "sent" and not stood:
                 stood, end = live, row.get("timestamp")
         else:
@@ -208,9 +212,12 @@ def derive_sent(comm, history):
         prev = now
     if live:
         begins, ends = starts.astimezone() if starts else instant(given), instant(end)
-        if day and not (on_next and status != "sent" and begins and ends and begins > ends):
+        later = (on_next or again) and begins and ends and begins > ends
+        if day and not later and day not in [local_date(r.get("timestamp")) for r in again]:
             return day
-        return local_date(live.get("timestamp"))
+        had = str(again[0].get("had")) if again else ""  # the first send's day, put aside by the next one
+        kept_day = len(had) == 10 and ends and instant(had) and instant(had) <= ends
+        return had if kept_day else local_date(live.get("timestamp"))
     if history_is_whole(comm, rows):
         # No sent row stands. A reply says that something was sent, and so does a
         # card first logged as quiet or closed: the day on the card is that send's,
