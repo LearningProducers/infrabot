@@ -14,6 +14,8 @@
 //               and half the cost of an open, in a check that opens many
 // opts.indexedDB  a stand-in for the browser's second store; without one the
 //               page has none
+// opts.asking   what goes on elsewhere while a question of the browser stands. The page then reads its store as a tab
+//               does: as it was when the question opened, and fresh only once opts.staleFor ms of its timers have fired
 // Timers are held, never waited on: runTimers() fires what is due.
 
 var vm=require('vm');
@@ -170,13 +172,15 @@ function open(html,opts){
   doc.querySelectorAll=function(s){return doc.body.querySelectorAll(s);};
   doc.addEventListener=function(k,f){(doc.on[k]=doc.on[k]||[]).push(f);};
   var timer=function(f,ms){timers.set(++lastTimer,{f:f,ms:ms||0});return lastTimer;};
+  var old=null,waited=0; // the store as a waiting tab still sees it
+  var stands=function(m){page.confirms.push(String(m));if(opts.asking){old=new Map(storage);waited=0;for(var t=Date.now();Date.now()-t<60;);opts.asking(m);}};
   var said=function(){page.warnings.push([].slice.call(arguments).join(' '));};
   var win={document:doc,console:{log:said,warn:said,error:said},
-    localStorage:{getItem:function(k){return storage.has(k)?storage.get(k):null;},setItem:function(k,v){storage.set(k,String(v));},removeItem:function(k){storage.delete(k);}},
+    localStorage:{getItem:function(k){var s=old||storage;return s.has(k)?s.get(k):null;},setItem:function(k,v){if(old)old.set(k,String(v));storage.set(k,String(v));},removeItem:function(k){if(old)old.delete(k);storage.delete(k);}},
     location:{protocol:opts.fetch?'http:':'file:'},navigator:{clipboard:{writeText:function(t){page.copied=String(t);return Promise.resolve();}}},
     fetch:opts.fetch||function(){return Promise.reject(new Error('no request here'));},
     setTimeout:timer,clearTimeout:function(n){timers.delete(n);},setInterval:function(){return 0;},clearInterval:function(){},requestAnimationFrame:function(){},
-    confirm:function(m){page.confirms.push(String(m));return page.answer;},prompt:function(m,d){return d;},addEventListener:function(){},
+    confirm:function(m){stands(m);return page.answer;},prompt:function(m,d){if(opts.asking)stands(m);return d;},addEventListener:function(){},
     FileReader:function(){this.readAsText=function(f){this.onload({target:{result:f.text}});};},
     Event:function(type,o){this.type=type;this.bubbles=!!(o&&o.bubbles);},URL:URL,TextEncoder:TextEncoder,btoa:btoa,Blob:function(parts){this.text=parts.join('');}};
   if(opts.indexedDB)win.indexedDB=opts.indexedDB;
@@ -186,7 +190,7 @@ function open(html,opts){
   // Every timer held now fires, or only those of ms or less; the rest stay held.
   page.runTimers=function(ms){
     var due=Array.from(timers).filter(function(t){return ms===undefined||t[1].ms<=ms;});
-    due.forEach(function(t){if(timers.delete(t[0]))t[1].f();});
+    due.forEach(function(t){if(!timers.delete(t[0]))return;if(old&&(waited+=t[1].ms)>=(opts.staleFor||50))old=null;t[1].f();});
   };
   page.held=function(){return Array.from(timers.values()).map(function(t){return t.ms;});};
   page.el=doc.getElementById;page.body=doc.body;page.shape=shape;
