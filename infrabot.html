@@ -9690,8 +9690,8 @@ function leftOutLine(){
   if(sure.length)return `<div class="merge-ask"><div>DELETE ${sure.length===1?'THIS RECORD':'THESE '+sure.length+' RECORDS'}? This cannot be undone.<div class="merge-text">${esc(sure.slice(0,30).map(x=>mergeName(x.list,x.rec)).join('\n')+(more>0?'\nand '+more+' more':''))}</div></div><button class="btn muted sm" data-act="left-yes" data-key="left-out">YES</button><button class="btn muted sm" data-act="left-no" data-key="left-out">NO, GO BACK</button></div>`;
   return n?`<div class="merge-ask"><div>THE STATE FILE LEFT OUT ${n} RECORD${n===1?'':'S'}. ${n===1?'It was':'They were'} kept.</div><button class="btn muted sm" data-act="left-keep" data-key="left-out">KEEP THEM</button><button class="btn muted sm" data-act="left-delete" data-key="left-out">DELETE THEM</button></div>`:'';
 }
-// After any save: the line follows a record deleted by hand, and an answer given in another tab.
-function followLeftOut(){if(leftOutHere().length!==_leftOutShown)renderMergeAsks();}
+// After any save: the line follows a record deleted by hand, and an answer given in another tab. DELETE THEM's question is drawn each time: a name in it may have changed.
+function followLeftOut(){if(_leftOutSure.length||leftOutHere().length!==_leftOutShown)renderMergeAsks();}
 // Both answers read the stored set again: an old line in a second tab acts on nothing.
 function answerLeftOut(act){
   if(act==='left-keep'){setLeftOut(leftOut().filter(k=>!_leftOutAsked.includes(k)));renderMergeAsks();return;} // what another tab added since is asked about next

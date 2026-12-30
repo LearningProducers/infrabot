@@ -209,6 +209,14 @@ var DELETE={comms:"editingCommId='#';deleteComm()",network:"editingContactId='#'
       return up===''&&kept&&a.line()===LINE(3)||[at,up,kept,a.line()].join(' / ');
     });
   })(drawn);
+  for(var how of ['a backup is imported','it is renamed here','it is renamed in the file'])await (async function(how){
+    await attempt('T7 a named card has another name when '+how+' while the question stands: the question names it as it now is',async function(){
+      [a]=await browsers(1);rewrite(three);await a.read();await a.save();a.press('DELETE THEM');var to=function(s){s.comms.find(function(c){return c.id==='k2';}).title='Another name';return s;};
+      if(how==='a backup is imported')a.page.pick('import-file',JSON.stringify(to(start())));else if(how==='it is renamed here')a.run("state.comms.find(function(c){return c.id==='k2';}).title='Another name';saveState()");
+      else{rewrite(function(s){to(s).comms.find(function(c){return c.id==='k2';}).updatedAt=new Date().toISOString();});await a.read();}
+      await a.quiet();return a.line()===ASK(['Card "Another name"'].concat(CARDS.slice(1)))||a.line()+' held: '+a.run("state.comms.map(function(c){return c.title;}).join()");
+    });
+  })(how);
   // Both lines set their buttons in one fixed-width font, so as many letters is as wide.
   await attempt('T6 a double press on DELETE THEM deletes nothing: NO, GO BACK stands there and is as wide, and YES is no wider than KEEP THEM',async function(){
     [a]=await browsers(1);all=a.ids();rewrite(short);await a.read();await a.save();var row=function(){return a.page.el('merge-asks').querySelectorAll('button');},was=row(),now;was[1].click();now=row();now[1].click();await a.save();
