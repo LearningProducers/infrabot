@@ -2346,8 +2346,23 @@ function loadState(){
   return s;
 }
 
+// v0.23.21 ONE WAIT. A tab that waits in the browser's own question goes on reading the store as it was when the question opened, and would save
+// over what another tab saved since. Its save is held till the first store shows the newest save's instant, which the second store tells, two seconds at most.
+let _storeWait=null,_saveOwed=false;
+['confirm','prompt'].forEach(n=>{const ask=window[n];window[n]=function(){const from=Date.now(),said=ask.apply(window,arguments);if(Date.now()-from>=50)awaitNewest();return said;};});
+function awaitNewest(){
+  const until=Date.now()+2000,soon=ms=>new Promise(r=>setTimeout(()=>r(0),Math.max(0,ms))),shown=()=>{try{return Number(localStorage.getItem(LOCK_KEY))||0;}catch(_){return Infinity;}};
+  const mine=_storeWait=(async()=>{
+    let newest;do{await soon(50);newest=Number(await Promise.race([idbRead(IDB_AT_KEY),soon(until-Date.now())]))||0;}while(shown()<newest&&Date.now()<until);
+    if(mine!==_storeWait)return;
+    _storeWait=null;if(_saveOwed)saveState();
+  })();
+}
+function saveNow(){_storeWait=null;saveState();} // the book is replaced on purpose: nothing to wait for
 function saveState(){
   if(!state)return false;
+  if(_storeWait){_saveOwed=true;_saveOk=false;_saveWent=_storeWait.then(()=>'');return true;}
+  _saveOwed=false;
   joinStoredBook(); // v0.23.8: another tab's book in the store is joined, never written over
   const payload=JSON.stringify(state),at=nextInstant();
   let ok=false;
@@ -10188,7 +10203,7 @@ function snapshotLoad(file){
     if(!Array.isArray(state.network))state.network=[];
     if(!Array.isArray(state.insights))state.insights=[];
     state.comms.forEach(c=>{if(!Array.isArray(c.history))c.history=[];if(!Array.isArray(c.statusHistory))c.statusHistory=[{status:c.status||'draft',timestamp:c.createdAt||new Date().toISOString()}];});
-    saveState();          // mirror into localStorage for the live session
+    saveNow();            // mirror into localStorage for the live session
     clearSnapshotDirty(); // freshly loaded == matches a file
     renderAll();
     toast('SNAPSHOT LOADED · '+commCount+' COMM'+(commCount===1?'':'S'),'green');
@@ -10351,7 +10366,7 @@ function importJson(file){
     // rows this book held before, as one list; a blocked host's open rooms
     // the file brings in are skipped, and none renders.
     state.blockedHosts=unionBlockedHosts(priorBlocks,parsed.blockedHosts);applyBlockToEvents();
-    saveSyncedIds({});bookAsRead();saveState();renderAll();toast('IMPORTED','green'); // new here, all of it: a file that lacks a record drops none
+    saveSyncedIds({});bookAsRead();saveNow();renderAll();toast('IMPORTED','green'); // new here, all of it: a file that lacks a record drops none
   };
   reader.readAsText(file);
 }
@@ -10573,7 +10588,7 @@ function wipeAll(){
   if(!confirm('WIPE ALL DATA?'))return;
   if(!confirm('Final confirmation. Wipe everything?'))return;
   localStorage.removeItem(STATE_KEY);localStorage.removeItem(BACKUP_KEY);localStorage.removeItem(LOCK_KEY);localStorage.removeItem(SYNCED_IDS_KEY);_syncedIds=null;localStorage.removeItem(SYNC_BASE_KEY);localStorage.removeItem(MERGE_ASKS_KEY);setLeftOut([]);setLetGo([]);_syncBase={seen:{},gone:{}};renderMergeAsks();
-  FILE_LISTS.forEach(l=>(state[l]||[]).forEach(r=>{markGone(l,r.id);syncBase().gone[l+':'+r.id].wipe=1;}));state=freshState();state.wipedAt=new Date().toISOString();saveState();closeDrawer();renderAll(); // each deletion marked: a save refused as stale takes nothing back
+  FILE_LISTS.forEach(l=>(state[l]||[]).forEach(r=>{markGone(l,r.id);syncBase().gone[l+':'+r.id].wipe=1;}));state=freshState();state.wipedAt=new Date().toISOString();saveNow();closeDrawer();renderAll(); // each deletion marked: a save refused as stale takes nothing back
   toast('DATA WIPED','amber');
 }
 
