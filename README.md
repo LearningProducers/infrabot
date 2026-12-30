@@ -154,9 +154,9 @@ DELETE THEM. So another program that means to delete three or more records
 will see them come back until you press DELETE THEM, and so will a second
 browser that still holds an old copy. With two tabs open, KEEP THEM answers for
 the records its own line counted, and any the other tab kept since are asked
-about next. DELETE THEM asks first, in the same line and with the names. YES,
-DELETE takes the records it named that are still kept, and no others. NO brings
-the line back.
+about next. DELETE THEM asks first, in the same line and with the names. YES
+deletes the records it named that are still kept, and no others. NO, GO BACK
+brings the line back.
 
 WIPE ALL DATA holds in a second browser too. The state file keeps the instant
 of the wipe (`wipedAt`), and a browser that reads a later one than its own lets
@@ -587,8 +587,8 @@ Every check in `tests/` runs standalone from the repo root against the real
 - **v0.23.20.** Asked in the page. DELETE THEM asks in its own line, and no
   longer in the browser's window. A tab that waits in that window does not see
   what another tab stores. So a yes there could clear a question that only the
-  other tab had shown, and delete records you had just kept in that tab. NO
-  stands where DELETE THEM stood, so a double press deletes nothing.
+  other tab had shown, and delete records you had just kept in that tab. NO,
+  GO BACK stands where DELETE THEM stood, so a double press deletes nothing.
 
 ## Licenses
 

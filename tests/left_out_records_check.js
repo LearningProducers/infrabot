@@ -63,11 +63,11 @@ function browser(storage){
   b.type=function(id,text){var el=b.page.el(id);el.value=text;el.dispatchEvent({type:'input',bubbles:true});};
   b.line=function(){var el=b.page.el('merge-asks').querySelectorAll('.merge-ask').filter(function(x){return /LEFT OUT|DELETE TH/.test(x.textContent);});return el.length>1?'two lines':el.length?el[0].textContent:'';};
   b.press=function(label){var x=b.page.el('merge-asks').querySelectorAll('button').filter(function(x){return x.textContent===label;})[0];if(!x)throw new Error('no button '+label);x.click();};
-  b.answer=function(label){b.press(label);if(/^DELETE TH/.test(b.line()))b.press('YES, DELETE');}; // DELETE THEM with its YES
+  b.answer=function(label){b.press(label);if(/^DELETE TH/.test(b.line()))b.press('YES');}; // DELETE THEM with its YES
   return b;
 }
 var LINE=function(n){return 'THE STATE FILE LEFT OUT '+n+' RECORDS. They were kept.KEEP THEMDELETE THEM';};
-var ASK=function(names){return 'DELETE THESE '+names.length+' RECORDS? This cannot be undone.'+names.join('\n')+'YES, DELETENO';},CARDS=['Card "Card k2"','Card "Card k3"','Card "Card k4"'];
+var ASK=function(names){return 'DELETE THESE '+names.length+' RECORDS? This cannot be undone.'+names.join('\n')+'YESNO, GO BACK';},CARDS=['Card "Card k2"','Card "Card k3"','Card "Card k4"'];
 // Four cards, three people, and one or two of the rest, written an hour ago.
 function start(){
   var b=stub.book();b.councilHistory={};b.commsView='pipeline';b.comms=b.comms.slice(0,4);
@@ -141,7 +141,7 @@ var DELETE={comms:"editingCommId='#';deleteComm()",network:"editingContactId='#'
 
   // --- D: DELETE THEM --------------------------------------------------------------------
   await attempt('D1 DELETE THEM asks once in the page, with the names; NO changes nothing and brings the line back',async function(){
-    [a]=await browsers(1);all=a.ids();rewrite(short);await a.read();await a.save();a.page.confirms.length=0;a.press('DELETE THEM');await a.save();var q=a.line();a.press('NO');await a.save();
+    [a]=await browsers(1);all=a.ids();rewrite(short);await a.read();await a.save();a.page.confirms.length=0;a.press('DELETE THEM');await a.save();var q=a.line();a.press('NO, GO BACK');await a.save();
     return q===ASK(CARDS.concat(['Person "Person p1"','Person "Person p2"','Person "Person p3"']))&&!a.page.confirms.length&&a.ids()===all&&ids(file())===all&&a.line()===LINE(6)||q+a.page.confirms.join()+a.line();
   });
   await attempt('D2 a yes takes each out of its list, the browser and the file, marks each deletion and saves once; a deleted person leaves the rooms',async function(){
@@ -152,7 +152,7 @@ var DELETE={comms:"editingCommId='#';deleteComm()",network:"editingContactId='#'
   });
   await attempt('D3 the count and the question name only what is still in the page',async function(){
     [a]=await browsers(1);rewrite(short);await a.read();await a.save();a.run(DELETE.comms.replace('#','k2'));a.run(DELETE.network.replace('#','p1'));await a.save();var at=a.line();
-    a.press('DELETE THEM');var q=a.line();a.press('YES, DELETE');await a.save();return at===LINE(4)&&!/k2|p1/.test(q)&&/k3/.test(q)&&file().comms.length+file().network.length===1||at+' / '+q;
+    a.press('DELETE THEM');var q=a.line();a.press('YES');await a.save();return at===LINE(4)&&!/k2|p1/.test(q)&&/k3/.test(q)&&file().comms.length+file().network.length===1||at+' / '+q;
   });
   await attempt('D4 deleted rooms, artifacts, calls and hosts go too, and the people lose those rooms',async function(){
     [a]=await browsers(1);rewrite(function(s){s.events=[];s.artifacts=[];s.calls=[];s.blockedHosts=[];});await a.read();await a.save();var at=a.line();a.answer('DELETE THEM');await a.save();
@@ -199,19 +199,20 @@ var DELETE={comms:"editingCommId='#';deleteComm()",network:"editingContactId='#'
     [a]=await browsers(1);all=a.ids();b=browser(a.storage);await b.open();await b.save();await a.read();await a.save();rewrite(three);await a.read();await a.save();await b.read();await b.save();a.press('DELETE THEM');return a.line()+b.line()===ASK(CARDS)+LINE(3);
   };
   await attempt('T4 DELETE THEM\'s question about three stands while the other tab keeps three more: YES deletes the ones it named, and the rest are asked about in both tabs',async function(){
-    if(!await stands())return 'no question: '+a.line()+b.line();rewrite(more);await b.read();await b.save();await a.save();var q=a.line();a.press('YES, DELETE');var at=a.line();await a.save();await b.read();await b.save();await a.read();
+    if(!await stands())return 'no question: '+a.line()+b.line();rewrite(more);await b.read();await b.save();await a.save();var q=a.line();a.press('YES');var at=a.line();await a.save();await b.read();await b.save();await a.read();
     return q===ASK(CARDS)&&at===LINE(3)&&a.line()+b.line()===LINE(3)+LINE(3)&&file().comms.length===1&&file().network.length===3||[q,at,a.line(),b.line(),ids(file())].join(' / ');
   });
   for(var drawn of [false,true])await (async function(drawn){
     await attempt('T5 KEEP THEM in the other tab while the question stands: '+(drawn?'the question goes':'a YES deletes nothing')+', and the next short file gets the line, not the question',async function(){
-      if(!await stands())return 'no question: '+a.line()+b.line();b.press('KEEP THEM');if(drawn)a.run('saveState()');else a.press('YES, DELETE');var at=a.line();await a.save();await b.save();await a.read();await b.read();
+      if(!await stands())return 'no question: '+a.line()+b.line();b.press('KEEP THEM');if(drawn)a.run('saveState()');else a.press('YES');var at=a.line();await a.save();await b.save();await a.read();await b.read();
       var up=at+a.line()+b.line(),kept=[a.ids(),b.ids(),ids(file())].every(function(x){return x===all;});rewrite(three);await a.read();
       return up===''&&kept&&a.line()===LINE(3)||[at,up,kept,a.line()].join(' / ');
     });
   })(drawn);
-  await attempt('T6 a double press on DELETE THEM deletes nothing: NO stands where it stood',async function(){
-    [a]=await browsers(1);all=a.ids();rewrite(short);await a.read();await a.save();var last=function(){var x=a.page.el('merge-asks').querySelectorAll('button');x[x.length-1].click();return x[x.length-1].textContent;},was=last()+last();await a.save();
-    return was==='DELETE THEMNO'&&a.ids()===all&&ids(file())===all&&a.line()===LINE(6)||was+a.line();
+  // Both lines set their buttons in one fixed-width font, so as many letters is as wide.
+  await attempt('T6 a double press on DELETE THEM deletes nothing: NO, GO BACK stands there and is as wide, and YES is no wider than KEEP THEM',async function(){
+    [a]=await browsers(1);all=a.ids();rewrite(short);await a.read();await a.save();var row=function(){return a.page.el('merge-asks').querySelectorAll('button');},was=row(),now;was[1].click();now=row();now[1].click();await a.save();
+    was=was.concat(now).map(function(x){return x.textContent;});return was.join()==='KEEP THEM,DELETE THEM,YES,NO, GO BACK'&&was[3].length>=was[1].length&&was[2].length<=was[0].length&&a.ids()===all&&ids(file())===all&&a.line()===LINE(6)||was+a.line();
   });
 
   // --- B: two browsers ----------------------------------------------------------------------

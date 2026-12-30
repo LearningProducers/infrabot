@@ -9686,8 +9686,8 @@ function keepLeftOut(file){
 }
 function leftOutLine(){
   const here=leftOutHere(),n=_leftOutShown=here.length,sure=here.filter(x=>_leftOutSure.includes(x.key)),more=sure.length-30;_leftOutAsked=here.map(x=>x.key);_leftOutSure=sure.map(x=>x.key);
-  // v0.23.20: asked in the page. A tab that waits in the browser's own question does not see what another tab stores. NO stands where DELETE THEM stood.
-  if(sure.length)return `<div class="merge-ask"><div>DELETE ${sure.length===1?'THIS RECORD':'THESE '+sure.length+' RECORDS'}? This cannot be undone.<div class="merge-text">${esc(sure.slice(0,30).map(x=>mergeName(x.list,x.rec)).join('\n')+(more>0?'\nand '+more+' more':''))}</div></div><button class="btn muted sm" data-act="left-yes" data-key="left-out">YES, DELETE</button><button class="btn muted sm" data-act="left-no" data-key="left-out">NO</button></div>`;
+  // v0.23.20: asked in the page. A tab that waits in the browser's own question does not see what another tab stores. NO, GO BACK stands where DELETE THEM stood and is as wide, so a double press meets no YES.
+  if(sure.length)return `<div class="merge-ask"><div>DELETE ${sure.length===1?'THIS RECORD':'THESE '+sure.length+' RECORDS'}? This cannot be undone.<div class="merge-text">${esc(sure.slice(0,30).map(x=>mergeName(x.list,x.rec)).join('\n')+(more>0?'\nand '+more+' more':''))}</div></div><button class="btn muted sm" data-act="left-yes" data-key="left-out">YES</button><button class="btn muted sm" data-act="left-no" data-key="left-out">NO, GO BACK</button></div>`;
   return n?`<div class="merge-ask"><div>THE STATE FILE LEFT OUT ${n} RECORD${n===1?'':'S'}. ${n===1?'It was':'They were'} kept.</div><button class="btn muted sm" data-act="left-keep" data-key="left-out">KEEP THEM</button><button class="btn muted sm" data-act="left-delete" data-key="left-out">DELETE THEM</button></div>`:'';
 }
 // After any save: the line follows a record deleted by hand, and an answer given in another tab.
