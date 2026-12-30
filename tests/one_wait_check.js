@@ -29,8 +29,7 @@ function has(list,title){return [one,two].every(function(p){return get(p,'state.
 function type(p,id,v){var el=p.el(id);el.value=v;el.dispatchEvent({type:'input',bubbles:true});p.runTimers(600);}
 function types(p){p.run('openInsightModal()');type(p,'i-title','Typed insight');p.run("hideModal('modal-insight');editingInsightId=null;openCommModal()");type(p,'k-title','Typed card');p.run('closeCommModal()');}
 function edit(id,field,v){return function(p){p.run("openCommModal('"+id+"')");type(p,field,v);p.run('closeCommModal()');};}
-function rec(p,id){return get(p,"state.comms.find(function(r){return r.id==='"+id+"';})||null");}
-var del=function(id){return "editingCommId='"+id+"';deleteComm()";},lines=function(p){return p.el('merge-asks').textContent;};
+function rec(p,id){return get(p,"state.comms.find(function(r){return r.id==='"+id+"';})||null");}  var del=function(id){return "editingCommId='"+id+"';deleteComm()";},lines=function(p){return p.el('merge-asks').textContent;};
 var ASKS={ // every question that changes the book: how it is pressed, and what is true once the yes is saved
   deleteComm:[del('k3'),"!state.comms.some(function(r){return r.id==='k3';})"],deleteContact:["editingContactId='p1';deleteContact()","!state.network.some(function(r){return r.id==='p1';})"],
   deleteEvent:["editingEventId='e1';deleteEvent()","!state.events.some(function(r){return r.id==='e1';})"],deleteCall:["editingCallId='c1';deleteCall()","!state.calls.some(function(r){return r.id==='c1';})"],
@@ -79,5 +78,6 @@ var ASKS={ // every question that changes the book: how it is pressed, and what 
   await attempt('W9 WIPE ALL DATA and IMPORT JSON replace the book at once, as before',async function(){
     await tabs(function(){});one.run('wipeAll()');var wiped=book().comms.length;await tabs(function(){});var b=stub.book();b.comms[0].title='From the backup';one.pick('import-file',JSON.stringify(b));return wiped===0&&book().comms[0].title==='From the backup'||[wiped,book().comms[0].title].join();
   });
+  await attempt('W10 a yes inside 50 ms saves at once, and one after it waits',async function(){await tabs(types);two.run(del('k4'));var at=book().comms.some(function(r){return r.id==='k4';});one.run(del('k3'));return !at&&!kept()||[at,kept()].join();});
   console.log('\n'+(failures?'FAILURES: '+failures+' of '+checks:'ALL GREEN: '+checks+' checks'));if(failures)process.exit(1);
 })();
