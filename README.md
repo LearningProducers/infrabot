@@ -3,7 +3,7 @@
 infrabot is a single-file HTML console for outreach, built so your AI agent
 does the researching and drafting and you do the sending. It runs on your
 machine: one HTML file, one small Python server, no build step, no
-dependencies beyond Python 3 and a browser. This README describes v0.23.20.
+dependencies beyond Python 3 and a browser. This README describes v0.23.21.
 
 ## What it does
 
@@ -157,6 +157,11 @@ the records its own line counted, and any the other tab kept since are asked
 about next. DELETE THEM asks first, in the same line and with the names. YES
 deletes the records it named that are still kept, and no others. NO, GO BACK
 brings the line back.
+
+With two tabs open you can type in one while a question of the browser, such as
+Delete this card, stands in the other. After your answer the page looks for the
+newest book first, so what you typed stays. That takes a moment: a tab closed
+within it has not saved the answer, and the card is still there.
 
 WIPE ALL DATA holds in a second browser too. The state file keeps the instant
 of the wipe (`wipedAt`), and a browser that reads a later one than its own lets
@@ -589,6 +594,11 @@ Every check in `tests/` runs standalone from the repo root against the real
   what another tab stores. So a yes there could clear a question that only the
   other tab had shown, and delete records you had just kept in that tab. NO,
   GO BACK stands where DELETE THEM stood, so a double press deletes nothing.
+- **v0.23.21.** One wait. While a question of the browser stood in one tab, what
+  you typed and saved in another tab was lost after the answer, with no word.
+  Now a save that follows such a question waits until the page sees the newest
+  book, two seconds at most, and joins it first. A wipe and an import replace
+  the book at once, as before.
 
 ## Licenses
 
