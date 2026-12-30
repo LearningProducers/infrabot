@@ -61,11 +61,13 @@ function browser(storage){
   b.ids=function(){return ids(b.get('state'));};
   b.stored=function(key){return ids(JSON.parse(b.storage.get(key)));};
   b.type=function(id,text){var el=b.page.el(id);el.value=text;el.dispatchEvent({type:'input',bubbles:true});};
-  b.line=function(){var el=b.page.el('merge-asks').querySelectorAll('.merge-ask').filter(function(x){return /LEFT OUT/.test(x.textContent);});return el.length>1?'two lines':el.length?el[0].textContent:'';};
+  b.line=function(){var el=b.page.el('merge-asks').querySelectorAll('.merge-ask').filter(function(x){return /LEFT OUT|DELETE TH/.test(x.textContent);});return el.length>1?'two lines':el.length?el[0].textContent:'';};
   b.press=function(label){var x=b.page.el('merge-asks').querySelectorAll('button').filter(function(x){return x.textContent===label;})[0];if(!x)throw new Error('no button '+label);x.click();};
+  b.answer=function(label){b.press(label);if(/^DELETE TH/.test(b.line()))b.press('YES, DELETE');}; // DELETE THEM with its YES
   return b;
 }
 var LINE=function(n){return 'THE STATE FILE LEFT OUT '+n+' RECORDS. They were kept.KEEP THEMDELETE THEM';};
+var ASK=function(names){return 'DELETE THESE '+names.length+' RECORDS? This cannot be undone.'+names.join('\n')+'YES, DELETENO';},CARDS=['Card "Card k2"','Card "Card k3"','Card "Card k4"'];
 // Four cards, three people, and one or two of the rest, written an hour ago.
 function start(){
   var b=stub.book();b.councilHistory={};b.commsView='pipeline';b.comms=b.comms.slice(0,4);
@@ -138,26 +140,26 @@ var DELETE={comms:"editingCommId='#';deleteComm()",network:"editingContactId='#'
   });
 
   // --- D: DELETE THEM --------------------------------------------------------------------
-  await attempt('D1 DELETE THEM asks once with the names; NO changes nothing',async function(){
-    [a]=await browsers(1);all=a.ids();rewrite(short);await a.read();await a.save();a.page.confirms.length=0;a.page.answer=false;a.press('DELETE THEM');await a.save();var q=a.page.confirms;
-    return q.length===1&&['Card "Card k2"','Card "Card k3"','Card "Card k4"','Person "Person p1"','Person "Person p2"','Person "Person p3"'].every(function(n){return q[0].indexOf(n)>=0;})&&q[0].indexOf('Card k1')<0&&a.ids()===all&&ids(file())===all&&a.line()===LINE(6)||q.join(' // ')+a.line();
+  await attempt('D1 DELETE THEM asks once in the page, with the names; NO changes nothing and brings the line back',async function(){
+    [a]=await browsers(1);all=a.ids();rewrite(short);await a.read();await a.save();a.page.confirms.length=0;a.press('DELETE THEM');await a.save();var q=a.line();a.press('NO');await a.save();
+    return q===ASK(CARDS.concat(['Person "Person p1"','Person "Person p2"','Person "Person p3"']))&&!a.page.confirms.length&&a.ids()===all&&ids(file())===all&&a.line()===LINE(6)||q+a.page.confirms.join()+a.line();
   });
   await attempt('D2 a yes takes each out of its list, the browser and the file, marks each deletion and saves once; a deleted person leaves the rooms',async function(){
-    a.page.answer=true;a.run('var saves_=0,save_=saveState;saveState=function(){saves_++;return save_();}');a.press('DELETE THEM');var marks=Object.keys(a.get('syncBase().gone')).sort().join(),n=a.run('saves_');await a.save();
+    a.run('var saves_=0,save_=saveState;saveState=function(){saves_++;return save_();}');a.answer('DELETE THEM');var marks=Object.keys(a.get('syncBase().gone')).sort().join(),n=a.run('saves_');await a.save();
     var got=[a.get('state.comms.length'),a.get('state.network.length'),file().comms.length,file().network.length,JSON.stringify(file().events.map(function(e){return e.met;})),n,a.line()].join(' ');
     if(marks!=='comms:k2,comms:k3,comms:k4,network:p1,network:p2,network:p3')return 'marked: '+marks;
     await a.open();await a.save();return got==='1 0 1 0 [[],[]] 1 '&&a.get('state.comms.length+state.network.length')===1&&a.line()===''||got;
   });
   await attempt('D3 the count and the question name only what is still in the page',async function(){
     [a]=await browsers(1);rewrite(short);await a.read();await a.save();a.run(DELETE.comms.replace('#','k2'));a.run(DELETE.network.replace('#','p1'));await a.save();var at=a.line();
-    a.page.confirms.length=0;a.press('DELETE THEM');await a.save();return at===LINE(4)&&!/k2|p1/.test(a.page.confirms[0])&&/k3/.test(a.page.confirms[0])&&file().comms.length+file().network.length===1||at+' / '+a.page.confirms[0];
+    a.press('DELETE THEM');var q=a.line();a.press('YES, DELETE');await a.save();return at===LINE(4)&&!/k2|p1/.test(q)&&/k3/.test(q)&&file().comms.length+file().network.length===1||at+' / '+q;
   });
   await attempt('D4 deleted rooms, artifacts, calls and hosts go too, and the people lose those rooms',async function(){
-    [a]=await browsers(1);rewrite(function(s){s.events=[];s.artifacts=[];s.calls=[];s.blockedHosts=[];});await a.read();await a.save();var at=a.line();a.press('DELETE THEM');await a.save();
+    [a]=await browsers(1);rewrite(function(s){s.events=[];s.artifacts=[];s.calls=[];s.blockedHosts=[];});await a.read();await a.save();var at=a.line();a.answer('DELETE THEM');await a.save();
     var f=file(),n=[f.events,f.artifacts,f.calls,f.blockedHosts].map(function(l){return l.length;}).join(),met=f.network.map(function(p){return p.metAt.length;}).join();return at===LINE(7)&&n==='0,0,0,0'&&met==='0,0,0'||[at,n,met].join(' / ');
   });
   await attempt('D5 what DELETE THEM let go is remembered here, and never kept a second time',async function(){
-    [a]=await browsers(1);var was=file();rewrite(short);await a.read();await a.save();a.press('DELETE THEM');await a.save();
+    [a]=await browsers(1);var was=file();rewrite(short);await a.read();await a.save();a.answer('DELETE THEM');await a.save();
     var t=JSON.parse(a.storage.get(GO)).sort().join();if(t!=='comms:k2,comms:k3,comms:k4,network:p1,network:p2,network:p3')return 'remembered '+t;
     rewrite(function(s){s.comms=was.comms;s.network=was.network;});await a.read();if(a.get('state.comms.length')!==4)return 'they did not come in';await a.open();rewrite(short);await a.read();await a.save();
     return a.get('state.comms.length+state.network.length')===1&&file().comms.length===1&&a.line()===''||a.ids()+a.line();
@@ -168,7 +170,7 @@ var DELETE={comms:"editingCommId='#';deleteComm()",network:"editingContactId='#'
     await attempt('T1 '+first+' in one tab, then '+then+' on the old line in the other: the first answer stands',async function(){
       [a]=await browsers(1);all=a.ids();b=browser(a.storage);await b.open();await b.save();await a.read();rewrite(short);await a.read();await a.save();await b.read();await b.save();
       if(a.line()!==LINE(6)||b.line()!==LINE(6))return 'the lines: '+a.line()+' / '+b.line();
-      a.press(first);b.press(then);await a.save();await b.save();await a.read();await b.read();await a.open();await b.open();await a.save();await b.save();
+      a.answer(first);b.answer(then);await a.save();await b.save();await a.read();await b.read();await a.open();await b.open();await a.save();await b.save();
       var want=first==='KEEP THEM'?all:ids(file()),n=file().comms.length+file().network.length;
       return n===(first==='KEEP THEM'?7:1)&&[a.ids(),b.ids(),ids(file())].every(function(x){return x===want;})&&a.line()+b.line()===''||[n,a.ids(),b.ids(),a.line(),b.line()].join('  ');
     });
@@ -192,15 +194,34 @@ var DELETE={comms:"editingCommId='#';deleteComm()",network:"editingContactId='#'
     return up.join()===[LINE(3),LINE(6),LINE(3),LINE(3)].join()&&[a.ids(),b.ids(),ids(file())].every(function(x){return x===all;})||JSON.stringify(up);
   });
 
+  // The question stands in the page, so this tab still sees what the other one stores (v0.23.20).
+  var stands=async function(){
+    [a]=await browsers(1);all=a.ids();b=browser(a.storage);await b.open();await b.save();await a.read();await a.save();rewrite(three);await a.read();await a.save();await b.read();await b.save();a.press('DELETE THEM');return a.line()+b.line()===ASK(CARDS)+LINE(3);
+  };
+  await attempt('T4 DELETE THEM\'s question about three stands while the other tab keeps three more: YES deletes the ones it named, and the rest are asked about in both tabs',async function(){
+    if(!await stands())return 'no question: '+a.line()+b.line();rewrite(more);await b.read();await b.save();await a.save();var q=a.line();a.press('YES, DELETE');var at=a.line();await a.save();await b.read();await b.save();await a.read();
+    return q===ASK(CARDS)&&at===LINE(3)&&a.line()+b.line()===LINE(3)+LINE(3)&&file().comms.length===1&&file().network.length===3||[q,at,a.line(),b.line(),ids(file())].join(' / ');
+  });
+  for(var drawn of [false,true])await (async function(drawn){
+    await attempt('T5 KEEP THEM in the other tab while the question stands: '+(drawn?'the question goes':'a YES deletes nothing'),async function(){
+      if(!await stands())return 'no question: '+a.line()+b.line();b.press('KEEP THEM');if(drawn)a.run('saveState()');else a.press('YES, DELETE');var at=a.line();await a.save();await b.save();await a.read();await b.read();
+      return at+a.line()+b.line()===''&&[a.ids(),b.ids(),ids(file())].every(function(x){return x===all;})||[at,a.line(),b.line(),ids(file())].join(' / ');
+    });
+  })(drawn);
+  await attempt('T6 a double press on DELETE THEM deletes nothing: NO stands where it stood',async function(){
+    [a]=await browsers(1);all=a.ids();rewrite(short);await a.read();await a.save();var last=function(){var x=a.page.el('merge-asks').querySelectorAll('button');x[x.length-1].click();return x[x.length-1].textContent;},was=last()+last();await a.save();
+    return was==='DELETE THEMNO'&&a.ids()===all&&ids(file())===all&&a.line()===LINE(6)||was+a.line();
+  });
+
   // --- B: two browsers ----------------------------------------------------------------------
   var settle=async function(){for(var i=0;i<4;i++){await a.read();await a.save();await b.read();await b.save();}};
   await attempt('B1 DELETE THEM in one browser: the other still holds them, puts them back and asks; DELETE THEM there ends it, everywhere',async function(){
-    [a,b]=await browsers(2);all=a.ids();rewrite(short);await a.read();await a.save();a.press('DELETE THEM');await a.save();if(file().comms.length!==1)return 'the first browser did not delete';
-    await settle();var mid=[a.ids()===all,b.ids()===all,ids(file())===all,a.line()===''?'':'a line in the first',b.line()].join();b.press('DELETE THEM');await b.save();await settle();var rev=file().rev;await settle();
+    [a,b]=await browsers(2);all=a.ids();rewrite(short);await a.read();await a.save();a.answer('DELETE THEM');await a.save();if(file().comms.length!==1)return 'the first browser did not delete';
+    await settle();var mid=[a.ids()===all,b.ids()===all,ids(file())===all,a.line()===''?'':'a line in the first',b.line()].join();b.answer('DELETE THEM');await b.save();await settle();var rev=file().rev;await settle();
     return mid==='true,true,true,,'+LINE(6)&&[a,b].every(function(p){return p.get('state.comms.length+state.network.length')===1&&p.line()==='';})&&file().comms.length===1&&file().rev===rev||mid+' then '+[a.ids(),b.ids(),a.line(),b.line(),file().rev-rev].join('  ');
   });
   await attempt('B2 KEEP THEM in the other browser instead: both keep them, and nothing goes round',async function(){
-    [a,b]=await browsers(2);all=a.ids();rewrite(short);await a.read();await a.save();a.press('DELETE THEM');await a.save();await settle();b.press('KEEP THEM');await settle();var rev=file().rev;await settle();
+    [a,b]=await browsers(2);all=a.ids();rewrite(short);await a.read();await a.save();a.answer('DELETE THEM');await a.save();await settle();b.press('KEEP THEM');await settle();var rev=file().rev;await settle();
     return a.ids()===all&&b.ids()===all&&ids(file())===all&&a.line()+b.line()===''&&file().rev===rev||[a.ids(),b.ids(),a.line(),b.line(),file().rev-rev].join('  ');
   });
 
@@ -259,12 +280,12 @@ var DELETE={comms:"editingCommId='#';deleteComm()",network:"editingContactId='#'
   // --- R: the browser's room, and a wipe ---------------------------------------------------------
   await attempt('R1 a browser that refuses to store the set: the line is up until the tab closes, and its buttons work',async function(){
     [a]=await browsers(1);all=a.ids();var set=a.storage.set.bind(a.storage);a.storage.set=function(k,v){if(k===LEFT||k===GO)throw new Error('QuotaExceededError');return set(k,v);};
-    rewrite(short);await a.read();await a.save();var at=a.line();if(a.storage.has(LEFT))return 'it was stored';a.press('DELETE THEM');await a.save();var n=file().comms.length;
+    rewrite(short);await a.read();await a.save();var at=a.line();if(a.storage.has(LEFT))return 'it was stored';a.answer('DELETE THEM');await a.save();var n=file().comms.length;
     var gone=a.line();rewrite(function(s){s.comms=start().comms;s.network=start().network;});await a.read();rewrite(short);await a.read();await a.save();
     return at===LINE(6)&&n===1&&gone===''&&a.line()===''&&file().comms.length===1||[at,n,gone,a.line()].join(' / ');
   });
   await attempt('R2 WIPE ALL DATA clears both sets',async function(){
-    [a]=await browsers(1);rewrite(short);await a.read();await a.save();a.press('DELETE THEM');await a.save();rewrite(function(s){s.events=[];s.calls=[];});await a.read();await a.save();if(!a.storage.has(LEFT)||!a.storage.has(GO))return 'nothing to clear: '+Array.from(a.storage.keys()).join();
+    [a]=await browsers(1);rewrite(short);await a.read();await a.save();a.answer('DELETE THEM');await a.save();rewrite(function(s){s.events=[];s.calls=[];});await a.read();await a.save();if(!a.storage.has(LEFT)||!a.storage.has(GO))return 'nothing to clear: '+Array.from(a.storage.keys()).join();
     a.run('wipeAll()');return !a.storage.has(LEFT)&&!a.storage.has(GO)&&a.line()===''&&a.run('leftOut().length+letGo().length')===0||Array.from(a.storage.keys()).join();
   });
 
