@@ -263,6 +263,10 @@ attempt('S2 the second send taken back: the first one\'s day is back on the card
 attempt('S3 REVIVE keeps a day the person typed, an earlier send\'s too',function(){
   var p=open();plan(p,'ghosted',day(p,-70),QUIET);p.run("prompt=function(){return homeDate(new Date(Date.now()-75*86400000));};reviveComm('k1')");return rec(p,'k1').sentDate===day(p,-75)||rec(p,'k1').sentDate;
 });
+attempt('S5 a day still ahead on a card that is not a draft or a plan: SENT takes today there too',function(){
+  var bad=[];[['replied',TWICE],['ghosted',QUIET]].forEach(function(w){var p=open([stub.book().comms.filter(function(c){return c.id==='k1';})[0]]);plan(p,w[0],day(p,5),w[1]);mark(p,'sent',true);p.run('closeCommModal()');
+    if(rec(p,'k1').sentDate!==day(p,0)||since(p)!=='0')bad.push(w[0]+' '+rec(p,'k1').sentDate+' '+since(p));});return !bad.length||bad.join('; ');
+});
 attempt('S4 the first month\'s file lists it once, with the first send\'s day in both lines',function(){
   var p=open([stub.book().comms.filter(function(c){return c.id==='k1';})[0]]);plan(p,'draft',day(p,-70),TWICE.concat([past('draft',10)]));mark(p,'sent',true);p.run('closeCommModal()');
   p.run("var file='';Blob=function(parts){file=parts.join('');};URL={createObjectURL:function(){return '';},revokeObjectURL:function(){}};downloadMonthReport('"+day(p,-70).slice(0,7)+"');");

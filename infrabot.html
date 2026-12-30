@@ -64,28 +64,28 @@
 ║  L  3176– 4939  switchTab, renderAll, renderOverview, renderNetwork          ║
 ║  L  4940– 5061  getCommBucket + age helpers, setCommsView                    ║
 ║  L  5062– 5434  AUTO_ARCHIVE_DAYS + autoArchiveStaleComms (v3.2)             ║
-║  L  5435– 5680  renderComms — full status/triage rendering                   ║
-║  L  5681– 5716  archiveComm + reviveComm                                     ║
-║  L  5717– 5911  renderReportsPanel + computeMonthStats                       ║
-║  L  5912– 6129  *** v3.3 downloadMonthReport — slim format ***               ║
-║  L  6130– 6403  MAP_W: map data — MAP_W/H, projection, polys, coords         ║
-║  L  6404– 6454  resolveStateFallback, resolveCity, pointInPolygon            ║
-║  L  6455– 6735  *** v3.3 buildMap: map render — pin builders ***             ║
-║  L  6736– 6887  showModal, hideModal, contact CRUD, logTouch, openComm       ║
-║  L  6888– 6955  *** openCityPopup (v3.3) + updateCityHint ***                ║
-║  L  6956– 7248  commitCommRecord, closeCommModal, deleteComm,                ║
+║  L  5435– 5679  renderComms — full status/triage rendering                   ║
+║  L  5680– 5715  archiveComm + reviveComm                                     ║
+║  L  5716– 5910  renderReportsPanel + computeMonthStats                       ║
+║  L  5911– 6128  *** v3.3 downloadMonthReport — slim format ***               ║
+║  L  6129– 6402  MAP_W: map data — MAP_W/H, projection, polys, coords         ║
+║  L  6403– 6453  resolveStateFallback, resolveCity, pointInPolygon            ║
+║  L  6454– 6734  *** v3.3 buildMap: map render — pin builders ***             ║
+║  L  6735– 6886  showModal, hideModal, contact CRUD, logTouch, openComm       ║
+║  L  6887– 6954  *** openCityPopup (v3.3) + updateCityHint ***                ║
+║  L  6955– 7247  commitCommRecord, closeCommModal, deleteComm,                ║
 ║                 commPlainText / COPY ALL helpers                             ║
 ║                 + councilTranscriptText / downloadCouncilTranscript (v4.1.0) ║
-║  L  7249– 7363  *** INSIGHT VAULT *** — render/open/save/delete              ║
-║  L  7364– 7394  saveProfile + clock save/remove                              ║
-║  L  7395– 7548  openCouncil, closeCouncil, refreshUI, renderStream           ║
-║  L  7549– 7786  buildCouncilContext (system+profile+body+intel)              ║
-║  L  7787– 8041  callGroq, fireSlot, clearCouncilHistory, wipeMem             ║
-║  L  8042– 8460  TTS (Web Speech) + Memory Inspector modal                    ║
-║  L  8461– 8824  EXPAND TO FULLSCREEN OVERLAY — open/close/render/size        ║
-║  L  8825– 8836  initCrewBlock, drawer toggle, crew status                    ║
-║  L  8837– 8882  saveGroqKey, clearGroqKey                                    ║
-║  L  8883– 10577  exportAll, importJson, wipeAll                              ║
+║  L  7248– 7362  *** INSIGHT VAULT *** — render/open/save/delete              ║
+║  L  7363– 7393  saveProfile + clock save/remove                              ║
+║  L  7394– 7547  openCouncil, closeCouncil, refreshUI, renderStream           ║
+║  L  7548– 7785  buildCouncilContext (system+profile+body+intel)              ║
+║  L  7786– 8040  callGroq, fireSlot, clearCouncilHistory, wipeMem             ║
+║  L  8041– 8459  TTS (Web Speech) + Memory Inspector modal                    ║
+║  L  8460– 8823  EXPAND TO FULLSCREEN OVERLAY — open/close/render/size        ║
+║  L  8824– 8835  initCrewBlock, drawer toggle, crew status                    ║
+║  L  8836– 8881  saveGroqKey, clearGroqKey                                    ║
+║  L  8882– 10576  exportAll, importJson, wipeAll                              ║
 ║  ·  v4.7.0 READ LOOP: parseDossierText + additiveImportComms +              ║
 ║      importDraftsFile + fetchDossierOnLoad (before wipeAll; grep by name)    ║
 ║  ·  v0.2.0 STATUS MIRROR: buildStatusMirror + exportStatusMirror            ║
@@ -555,7 +555,7 @@
 ║  ·  v0.23.17 A WIPE HOLDS: the file carries its instant (wipedAt, takeWipe). ║
 ║  ·  v0.23.18 A KEPT QUESTION: KEEP THEM clears what its line asked about.    ║
 ║  ·  v0.23.19 THE FIRST SEND: a card sent again stays in its first month.     ║
-║  L 10578– 10941  wireEvents + DOMContentLoaded boot                          ║
+║  L 10577– 10940  wireEvents + DOMContentLoaded boot                          ║
 ║                                                                              ║
 ║  ── DOCTRINE LOCK ───────────────────────────────────────────────────        ║
 ║  · L ranges computed by tests/file_map_check.js --write on every ship        ║
@@ -5610,7 +5610,6 @@ function setCommStatus(k,status,when,keepDay){
   const st=String(status||'');
   if(!st)return false;
   if(!Array.isArray(k.statusHistory))k.statusHistory=[];
-  const planned=k.status==='draft'||k.status==='scheduled';
   beforeMove(k,st);
   const lastEntry=k.statusHistory.length?k.statusHistory[k.statusHistory.length-1]:null;
   const last=lastEntry?lastEntry.status:null;
@@ -5628,7 +5627,7 @@ function setCommStatus(k,status,when,keepDay){
   let row=null,had='';
   if(st==='sent'&&k.status!=='sent'&&!keepDay&&/^\d{4}-\d{2}-\d{2}/.test(k.sentDate)){
     const day=k.sentDate.slice(0,10),before=sendWalk(k.statusHistory).last,at=before?new Date(before.timestamp):null;
-    if((planned&&day>homeDate(new Date(ts)))||(at&&!isNaN(at)&&day<=homeDate(at))){had=k.sentDate;k.sentDate='';}
+    if(day>homeDate(new Date(ts))||(at&&!isNaN(at)&&day<=homeDate(at))){had=k.sentDate;k.sentDate='';}
   }
   if(st!==last){row={status:st,timestamp:ts};k.statusHistory.push(row);moved=true;}
   if(k.status!==st){k.status=st;moved=true;}
