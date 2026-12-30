@@ -10579,7 +10579,7 @@ function wipeAll(){
 
 function wireEvents(){
   g('btn-drawer').addEventListener('click',openDrawer);
-  g('merge-asks').addEventListener('click',e=>{const btn=e.target.closest('[data-key]');if(btn)answerMergeAsk(btn.dataset.act,btn.dataset.key);});
+  g('merge-asks').addEventListener('click',e=>{const btn=e.target.closest('[data-key]');if(btn&&!(e.detail>1&&btn.dataset.key==='left-out'))answerMergeAsk(btn.dataset.act,btn.dataset.key);}); // the second press of a double lands on a button nobody has read
   document.querySelectorAll('nav.tabs button').forEach(b=>b.addEventListener('click',()=>switchTab(b.dataset.tab)));
   g('add-clock-link').addEventListener('click',openClockModal);
   g('edit-profile-link').addEventListener('click',openProfileModal);

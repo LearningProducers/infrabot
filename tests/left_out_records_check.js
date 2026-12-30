@@ -198,8 +198,8 @@ var DELETE={comms:"editingCommId='#';deleteComm()",network:"editingContactId='#'
   var stands=async function(){
     [a]=await browsers(1);all=a.ids();b=browser(a.storage);await b.open();await b.save();await a.read();await a.save();rewrite(three);await a.read();await a.save();await b.read();await b.save();a.press('DELETE THEM');return a.line()+b.line()===ASK(CARDS)+LINE(3);
   };
-  await attempt('T4 DELETE THEM\'s question about three stands while the other tab keeps three more: YES deletes the ones it named, and the rest are asked about in both tabs',async function(){
-    if(!await stands())return 'no question: '+a.line()+b.line();rewrite(more);await b.read();await b.save();await a.save();var q=a.line();a.press('YES');var at=a.line();await a.save();await b.read();await b.save();await a.read();
+  await attempt('T4 DELETE THEM\'s question about three stands while the other tab keeps three more: YES deletes the ones it named, and the rest are asked about in both tabs, a second press of a double answering nothing',async function(){
+    if(!await stands())return 'no question: '+a.line()+b.line();rewrite(more);await b.read();await b.save();await a.save();var q=a.line();a.press('YES');a.page.el('merge-asks').querySelectorAll('button')[0].dispatchEvent({type:'click',bubbles:true,detail:2});var at=a.line();await a.save();await b.read();await b.save();await a.read();
     return q===ASK(CARDS)&&at===LINE(3)&&a.line()+b.line()===LINE(3)+LINE(3)&&file().comms.length===1&&file().network.length===3||[q,at,a.line(),b.line(),ids(file())].join(' / ');
   });
   for(var drawn of [false,true])await (async function(drawn){
