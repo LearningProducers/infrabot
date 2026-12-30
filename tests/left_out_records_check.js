@@ -203,9 +203,10 @@ var DELETE={comms:"editingCommId='#';deleteComm()",network:"editingContactId='#'
     return q===ASK(CARDS)&&at===LINE(3)&&a.line()+b.line()===LINE(3)+LINE(3)&&file().comms.length===1&&file().network.length===3||[q,at,a.line(),b.line(),ids(file())].join(' / ');
   });
   for(var drawn of [false,true])await (async function(drawn){
-    await attempt('T5 KEEP THEM in the other tab while the question stands: '+(drawn?'the question goes':'a YES deletes nothing'),async function(){
+    await attempt('T5 KEEP THEM in the other tab while the question stands: '+(drawn?'the question goes':'a YES deletes nothing')+', and the next short file gets the line, not the question',async function(){
       if(!await stands())return 'no question: '+a.line()+b.line();b.press('KEEP THEM');if(drawn)a.run('saveState()');else a.press('YES, DELETE');var at=a.line();await a.save();await b.save();await a.read();await b.read();
-      return at+a.line()+b.line()===''&&[a.ids(),b.ids(),ids(file())].every(function(x){return x===all;})||[at,a.line(),b.line(),ids(file())].join(' / ');
+      var up=at+a.line()+b.line(),kept=[a.ids(),b.ids(),ids(file())].every(function(x){return x===all;});rewrite(three);await a.read();
+      return up===''&&kept&&a.line()===LINE(3)||[at,up,kept,a.line()].join(' / ');
     });
   })(drawn);
   await attempt('T6 a double press on DELETE THEM deletes nothing: NO stands where it stood',async function(){

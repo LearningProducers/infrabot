@@ -9636,7 +9636,7 @@ function answerMergeAsk(act,key){
 // puts them back in the file, and one line asks. Each entry is a list and an ID,
 // 'comms:id_1'. What the browser refuses to store is held until the tab closes.
 const LEFT_OUT_MANY=3,LEFT_OUT_EMPTIED=2;
-let _leftOutHeld=[],_letGoHeld=[],_leftOutShown=0,_leftOutAsked=[]; // _leftOutAsked: what the line on the screen stands for
+let _leftOutHeld=[],_letGoHeld=[],_leftOutShown=0,_leftOutAsked=[],_leftOutSure=[]; // _leftOutAsked: what the line on the screen stands for; _leftOutSure: what DELETE THEM's question names
 function readIdSet(key,held){
   let a=[];try{a=JSON.parse(localStorage.getItem(key));}catch(_){}
   return Array.from(new Set((Array.isArray(a)?a:[]).filter(x=>typeof x==='string').concat(held)));
@@ -9684,7 +9684,9 @@ function keepLeftOut(file){
   setLeftOut(leftOut().concat(out.map(x=>x.key)));
 }
 function leftOutLine(){
-  const n=_leftOutShown=leftOutHere().length;_leftOutAsked=leftOutHere().map(x=>x.key);
+  const here=leftOutHere(),n=_leftOutShown=here.length,sure=here.filter(x=>_leftOutSure.includes(x.key)),more=sure.length-30;_leftOutAsked=here.map(x=>x.key);_leftOutSure=sure.map(x=>x.key);
+  // v0.23.20: asked in the page. A tab that waits in the browser's own question does not see what another tab stores. NO stands where DELETE THEM stood.
+  if(sure.length)return `<div class="merge-ask"><div>DELETE ${sure.length===1?'THIS RECORD':'THESE '+sure.length+' RECORDS'}? This cannot be undone.<div class="merge-text">${esc(sure.slice(0,30).map(x=>mergeName(x.list,x.rec)).join('\n')+(more>0?'\nand '+more+' more':''))}</div></div><button class="btn muted sm" data-act="left-yes" data-key="left-out">YES, DELETE</button><button class="btn muted sm" data-act="left-no" data-key="left-out">NO</button></div>`;
   return n?`<div class="merge-ask"><div>THE STATE FILE LEFT OUT ${n} RECORD${n===1?'':'S'}. ${n===1?'It was':'They were'} kept.</div><button class="btn muted sm" data-act="left-keep" data-key="left-out">KEEP THEM</button><button class="btn muted sm" data-act="left-delete" data-key="left-out">DELETE THEM</button></div>`:'';
 }
 // After any save: the line follows a record deleted by hand, and an answer given in another tab.
@@ -9692,17 +9694,17 @@ function followLeftOut(){if(leftOutHere().length!==_leftOutShown)renderMergeAsks
 // Both answers read the stored set again: an old line in a second tab acts on nothing.
 function answerLeftOut(act){
   if(act==='left-keep'){setLeftOut(leftOut().filter(k=>!_leftOutAsked.includes(k)));renderMergeAsks();return;} // what another tab added since is asked about next
+  if(act==='left-no'){_leftOutSure=[];renderMergeAsks();return;}
   flushAutosaveNow();joinStoredBook();
-  const asked=leftOutHere();
-  if(!asked.length){renderMergeAsks();return;}
-  const names=asked.slice(0,30).map(x=>mergeName(x.list,x.rec)),more=asked.length-names.length;
-  if(!confirm('Delete '+(asked.length===1?'this record':'these '+asked.length+' records')+'? Cannot be undone.\n\n'+names.join('\n')+(more?'\nand '+more+' more':'')))return;
-  const still=new Set(leftOut()),go=asked.filter(x=>still.has(x.key)),ids=list=>new Set(go.filter(x=>x.list===list).map(x=>x.id)),now=new Date().toISOString();
+  if(act==='left-delete'){_leftOutSure=leftOutHere().map(x=>x.key);renderMergeAsks();return;}
+  const asked=_leftOutSure,go=leftOutHere().filter(x=>asked.includes(x.key));_leftOutSure=[];
+  if(!go.length){renderMergeAsks();return;}
+  const ids=list=>new Set(go.filter(x=>x.list===list).map(x=>x.id)),now=new Date().toISOString();
   FILE_LISTS.forEach(list=>{const gone=ids(list);if(gone.size)state[list]=state[list].filter(r=>!gone.has(r.id));gone.forEach(id=>markGone(list,id));});
   const people=ids('network');
   eventsList().forEach(e=>{if(Array.isArray(e.met)&&e.met.some(id=>people.has(id))){e.met=e.met.filter(id=>!people.has(id));e.updatedAt=now;}});
   if(ids('events').size)syncMetLinks(now);
-  setLetGo(letGo().concat(go.map(x=>x.key)));setLeftOut([]);
+  setLetGo(letGo().concat(go.map(x=>x.key)));setLeftOut(leftOut().filter(k=>!asked.includes(k)));
   saveState();renderAll();renderMapPins();renderBlockedHosts();renderMergeAsks();
   if(go.length)toast(go.length+' RECORD'+(go.length===1?'':'S')+' DELETED','amber');
 }
